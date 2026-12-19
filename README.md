@@ -183,7 +183,8 @@ Add a YouTube Data API key and a Gemini key to `feed/.env` to turn on the search
 ## What's where
 
 ```
-feed/           the app: server/ (Node, SQLite), web/ (React), android/ (phone and watch), scripts/ums/ (portal)
+feed/           the app: Node server, React web app, phone and watch apps
+feed/scripts/   the searches, the AI check and the portal visit
 lecture-hub/    recordings → NotebookLM → Shorts → YouTube (Python)
 explainer/      the explainer videos (Remotion, Three.js)
 music_video/    the three songs (Three.js, cut to the beat)
