@@ -1,0 +1,68 @@
+2.0|4.9|in|Hey Slab. It's Beam. I'm just hanging here.
+5.5|7.6|in|He's always hanging!
+8.0|11.6|in|That's the problem, Beam. We're over.
+15.2|19.35|v1|Beam, you hang so low, people bump their head! Ow!
+19.3|22.95|v1|Pipes want to run straight, they go round you instead
+22.6|26.75|v1|So I packed up your stirrups, put them out the door
+26.2|30.5|v1|Quick build, easy formwork, room for one more floor!
+30.0|37.5|v1|Slab on the columns, nobody in between
+30.0|37.5|v1|Clause thirty one point one, best clause I've ever seen
+37.0|45.1|v1|Then Column got pointy, right after lunch
+37.0|45.1|v1|Came straight up through me! That shear's called PUNCH!
+44.8|48.2|p1|Who makes me thicker? Drop! Drop panel!
+47.5|51.0|p1|A third of the span, each way!
+50.9|55.0|p1|Who spreads out Column? Head! Column head!
+54.5|57.0|p1|Ninety degree cone, okay!
+56.6|64.6|p1|How thin can I go? One twenty five!
+56.6|64.6|p1|Millimetres, honey! And I'm still alive!
+64.3|72.3|c1|No beam! No beam! I'm flat and I'm free!
+64.3|72.3|c1|Straight on my columns, nothing hanging off me!
+71.9|76.5|c1|Double you ell en by eight! Come on, say it slow!
+71.9|76.5|c1|Sixty five up top, thirty five down low!
+76.0|83.8|c1|No beam! No beam! Living the dream!
+76.0|83.8|c1|I'm a flat slab, baby! I don't need a beam!
+83.4|88.3|v2|Order! Order! Let's divide up this slab!
+83.4|88.3|v2|Column strip, middle strip, see what they grab!
+88.0|92.1|v2|A quarter of the short span, each side of his line
+88.0|92.1|v2|That's Column's strip. And the rest? It's mine!
+91.9|99.2|v2|Over the column, the top steel's due:
+91.9|99.2|v2|Seventy five for Column, twenty five for you!
+91.9|99.2|v2|Down at the midspan, now don't get naughty:
+91.9|99.2|v2|Sixty for Column, Middle gets forty!
+98.9|100.2|v2|Case closed!
+99.9|104.0|p2|Direct Design's picky! Five rules to get through!
+103.8|107.95|p2|Three spans each way! Long by short, max two!
+107.5|111.5|p2|Columns off line? Ten percent, no more!
+111.2|115.1|p2|Live load over three times dead? There's the door!
+114.9|119.2|p2|Neighbour spans differ? By a third, that's the game!
+118.9|122.8|p2|Break any rule? Equivalent frame!
+122.5|130.1|c2|No beam! No beam! I'm flat and I'm free!
+122.5|130.1|c2|Straight on my columns, nothing hanging off me!
+129.8|134.3|c2|Double you ell en by eight! Come on, say it slow!
+129.8|134.3|c2|Sixty five up top, thirty five down low!
+133.9|141.5|c2|No beam! No beam! Living the dream!
+133.9|141.5|c2|I'm a flat slab, baby! I don't need a beam!
+144.2|152.4|br|But the wind came at midnight, I started to sway
+144.2|152.4|br|The ground gave a rumble, and you were away
+152.1|156.3|br|No beams to hold me, can't do this alone
+156.0|159.5|br|Beam, are you there?
+159.8|163.4|br|Evening, ma'am. The name's Shear Wall.
+163.0|167.0|br|Wind from the side? Quake? I'll take it all.
+167.0|170.5|bd|Now Column, hold still while I measure you right!
+167.0|170.5|bd|Dee by two from your face,
+169.8|174.95|bd|draw the box tight!
+169.8|174.95|bd|Vee over bee nought dee, that's your punch today
+169.8|174.95|bd|Keep it under point two five root eff see kay!
+174.7|178.9|bd|A little bit over? Stirrups, come home!
+174.7|178.9|bd|Past one point five? Redesign the zone!
+181.6|189.4|c3|No beam! No beam! I'm flat and I'm free!
+181.6|189.4|c3|Straight on my columns, nothing hanging off me!
+189.0|193.5|c3|Double you ell en by eight! Come on, say it slow!
+189.0|193.5|c3|Sixty five up top, thirty five down low!
+193.1|200.7|c3|No beam! No beam! I've got my own team!
+193.1|200.7|c3|I'm a flat slab, baby! I don't need a beam!
+200.4|204.6|o|Total moment? Double you ell en by eight!
+204.4|208.0|o|Support? Sixty five! Midspan? Thirty five!
+207.9|211.6|o|Punching line? Dee by two! Beams? None!
+213.3|216.2|o|Hey Slab. It's Beam. Heard you need stirrups?
+216.3|218.3|o|Who gave him my number?

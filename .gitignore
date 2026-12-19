@@ -1,0 +1,37 @@
+node_modules
+readme-video/out/
+venv/
+.venv/
+__pycache__/
+.DS_Store
+*.log
+# keys and personal data: never commit these
+.env
+feed/data/*.db*
+feed/data/taste.json
+feed/data/ums/
+feed/data/watch/
+feed/data/lthumbs/
+feed/data/thumbs/
+feed/data/news_img/
+feed/data/news_audio/
+feed/data/infotext.json
+syllabus/
+# made by the build
+feed/dist/
+explainer/out/
+explainer/public/audio/
+models/
+videos/
+stills/
+feed/scripts/ocr-bin
+feed/android/**/build/
+feed/android/.gradle/
+feed/android/.kotlin/
+feed/android/local.properties
+feed/android/app/src/main/assets/public/
+music_video/*/app.js
+music_video/*/stems/
+*.wav
+*.mp3
+!readme-video/public/audio/*.wav

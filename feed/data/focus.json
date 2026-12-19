@@ -1,0 +1,11 @@
+{
+  "_about": "What the feed leans towards (server/study.mjs). credits: from the syllabus PDFs (DRCS 4+2, PPV 3+2) and the planner's guesses for the electives; a subject's credits / the top credits lift its topics. hard: topics that usually cost marks in MCQs (judged from the syllabus, edit freely). Each topic's focus also grows with your wrong quiz answers, flashcards you marked 'again', the box of topics you don't know, and lectures from the last few days.",
+  "credits": {"drcs": 6, "ppv": 5, "bad": 5, "bum": 5, "es": 3},
+  "hard": [
+    "d1.combos", "d1.g3", "d2.stability", "d2.counterfort", "d3.circular", "d3.underground", "d3.intze",
+    "d4.ddm", "d4.strips", "d4.transfer", "d4.efm", "d5.coeff", "d5.capacity", "d5.ductile",
+    "p1.is1200", "p2.steel", "p2.bbs", "p2.earthwork", "p3.rate", "p4.equiv", "p4.tax", "p4.inflation", "p4.bc",
+    "p5.depreciation", "p5.sinking", "p5.capvalue", "p5.methods"
+  ],
+  "weights": {"credit": 1, "hard": 1, "quiz": 2, "again": 0.75, "weak": 3, "lecture": 3, "lectureHalfLifeDays": 2}
+}

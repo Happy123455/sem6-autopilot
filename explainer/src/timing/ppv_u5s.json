@@ -1,0 +1,247 @@
+{
+ "video": "ppv_u5s",
+ "title": "PPV Unit 5: Valuation (short)",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "hook",
+   "dur": 530,
+   "beats": [
+    18,
+    169,
+    296
+   ],
+   "ends": [
+    157,
+    285,
+    500
+   ],
+   "caps": [
+    "Imagine you've owned this house for twenty years, and now you need to sell it. Fast.",
+    "So you add up every bill since you bought the plot. Fourteen lakh.",
+    "Six months later, nobody has bought it. The only offer is nine lakh, from a buyer who knows you're in a hurry."
+   ]
+  },
+  {
+   "id": "vpc",
+   "dur": 433,
+   "beats": [
+    18,
+    211,
+    364
+   ],
+   "ends": [
+    200,
+    352,
+    402
+   ],
+   "caps": [
+    "The mistake? Fourteen lakh is what the house cost you. That's history, and nobody pays for history.",
+    "What a buyer hands over is the price. What it's really worth today is its value.",
+    "So you call a valuer."
+   ]
+  },
+  {
+   "id": "wear",
+   "dur": 714,
+   "beats": [
+    18,
+    169,
+    379,
+    590
+   ],
+   "ends": [
+    157,
+    368,
+    579,
+    683
+   ],
+   "caps": [
+    "He walks around, and the value starts dropping. Cracks, faded paint, rust.",
+    "Value lost to wear is depreciation. Take off the same amount each year, or the same share each year.",
+    "Then he looks inside. Two rooms, no attached bathroom. Nothing's broken, but buyers want more today.",
+    "That's obsolescence: value lost to being out of date."
+   ]
+  },
+  {
+   "id": "roof",
+   "dur": 530,
+   "beats": [
+    18,
+    198,
+    387
+   ],
+   "ends": [
+    186,
+    375,
+    499
+   ],
+   "caps": [
+    "Then the roof. It's due again in three years, at about one and a half lakh, and you've saved nothing.",
+    "A small fixed amount in a jar every year, plus the bank's interest, would have filled it just in time.",
+    "That's a sinking fund. The interest does almost half the saving."
+   ]
+  },
+  {
+   "id": "types",
+   "dur": 818,
+   "beats": [
+    18,
+    179,
+    371,
+    592
+   ],
+   "ends": [
+    168,
+    360,
+    581,
+    787
+   ],
+   "caps": [
+    "Then he asks: what's this valuation for? Because one house has several values.",
+    "For an open sale, it's the market value. In your accounts, it's the book value: cost minus wear.",
+    "For insurance, it's the replacement value: the cost to build it again. And that nine lakh offer? Distress value.",
+    "Even the old pump has two. Sold for its metal, scrap value. Sold still working, salvage value."
+   ]
+  },
+  {
+   "id": "land",
+   "dur": 651,
+   "beats": [
+    18,
+    241,
+    377,
+    546
+   ],
+   "ends": [
+    230,
+    366,
+    535,
+    620
+   ],
+   "caps": [
+    "Now the good news. The council road came past your plot, and your land has doubled. Land is worth its location.",
+    "Across the street, a shop plot sells for half the price. A bargain?",
+    "No. It's leasehold. The buyer can use it only for the nine years left on its lease.",
+    "Yours is freehold. Yours for good."
+   ]
+  },
+  {
+   "id": "path",
+   "dur": 487,
+   "beats": [
+    18,
+    111,
+    341
+   ],
+   "ends": [
+    100,
+    330,
+    457
+   ],
+   "caps": [
+    "Then he spots a dirt path across your back yard.",
+    "For twenty years your neighbour has cut through here, and you never stopped him. Now it's his legal right, whoever owns the house.",
+    "That's an easement. His land gains value, and yours loses it."
+   ]
+  },
+  {
+   "id": "rent",
+   "dur": 685,
+   "beats": [
+    18,
+    227,
+    410
+   ],
+   "ends": [
+    216,
+    398,
+    654
+   ],
+   "caps": [
+    "The valuer's figure: ten and a half lakh. Not fourteen. So you change plan. Keep the house, and rent it out.",
+    "Twelve thousand a month, like the hostel down the road. A year later, you're paying some of it back.",
+    "This town has rent control. The law caps rent at a fair return, plus running costs. That's the standard rent: nine thousand."
+   ]
+  },
+  {
+   "id": "keep",
+   "dur": 428,
+   "beats": [
+    18,
+    254
+   ],
+   "ends": [
+    243,
+    398
+   ],
+   "caps": [
+    "A year of rent is your gross income. But money leaks out first: tax, repairs and insurance. And the roof's jar.",
+    "Those are the outgoings. What's left, about eighty thousand, is your net income."
+   ]
+  },
+  {
+   "id": "worth",
+   "dur": 601,
+   "beats": [
+    18,
+    201,
+    337
+   ],
+   "ends": [
+    190,
+    325,
+    571
+   ],
+   "caps": [
+    "So, is it worth more to sell, or to keep? How much money in a bank pays eighty thousand a year?",
+    "At eight percent, ten lakh. That's the house's capitalized value.",
+    "Ten lakh is twelve and a half years of its income. That's the years' purchase, and valuers read it from valuation tables."
+   ]
+  },
+  {
+   "id": "methods",
+   "dur": 705,
+   "beats": [
+    18,
+    300,
+    487
+   ],
+   "ends": [
+    289,
+    475,
+    675
+   ],
+   "caps": [
+    "The valuer checked it three ways. Comparison: what similar houses sold for. Land and building: land, plus the building minus its wear.",
+    "And rental: net income times years' purchase. All three agree, so the figure can be trusted.",
+    "Other property follows its use. A hostel is valued by its profits, a farm by its crops."
+   ]
+  },
+  {
+   "id": "end",
+   "dur": 669,
+   "beats": [
+    18,
+    158,
+    274,
+    468,
+    543
+   ],
+   "ends": [
+    147,
+    263,
+    457,
+    543,
+    639
+   ],
+   "caps": [
+    "So you kept the house. The rent pays the fees, and the land keeps climbing.",
+    "Valuation isn't what you paid. It's what it's worth today.",
+    "Quick one: a house earns fifty thousand a year, clear, and the bank pays ten percent. What's it worth?",
+    "",
+    "Five lakh. The money in the bank that would earn the same."
+   ]
+  }
+ ]
+}

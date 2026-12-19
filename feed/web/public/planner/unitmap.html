@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit mind map</title>
+<style>
+/* One unit of a subject as a mind map built from the faculty's e-notes (data from feed/scripts/ums/enote_mindmap.py).
+   Each node is coloured by how well you know it (0 red → 50 yellow → 100 green), sums are marked Σ, a tap shows its slides. */
+:root {
+  --bg: #f1f3f1; --surface: #ffffff; --ink: #1d2226; --muted: #59636a; --line: #d3d8d5;
+  --accent: #2a5d8f; --accent-soft: #e2ebf4; --hit: #c2410c;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #14181b; --surface: #1c2125; --ink: #e6e9eb; --muted: #9ba5ac; --line: #2f373c; --accent: #82b2e2; --accent-soft: #1e3144; --hit: #fb923c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #14181b; --surface: #1c2125; --ink: #e6e9eb; --muted: #9ba5ac; --line: #2f373c; --accent: #82b2e2; --accent-soft: #1e3144; --hit: #fb923c; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; display: flex; flex-direction: column; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar .back { text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
+.bar h1 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; flex: 1 1 220px; line-height: 1.2; }
+.bar h1 small { display: block; font-family: var(--font-body); font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.units { display: flex; gap: 4px; }
+.units button { border: 2px solid var(--c, var(--line)); background: color-mix(in srgb, var(--c, transparent) 18%, var(--surface)); border-radius: 8px; min-width: 38px; height: 32px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+.units button[aria-current="true"] { box-shadow: 0 0 0 2px var(--ink) inset; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.search { flex: 1 1 200px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; height: 34px; background: var(--bg); }
+.search input { border: 0; outline: 0; background: none; flex: 1; min-width: 0; height: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); height: 32px; padding: 0 10px; cursor: pointer; font-size: 0.8rem; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tb[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.strip image { cursor: zoom-in; }
+.play circle { fill: #2a5d8f; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.play path { fill: #fff; pointer-events: none; }
+.play.done circle { fill: #1e8449; }
+.play:hover circle { fill: #1f4c78; }
+.xbtn { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 12px; background: #2a5d8f; color: #fff; padding: 11px 14px; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.xbtn small { display: block; font-weight: 400; opacity: .85; }
+.xbtn .pi { font-size: 1.4rem; }
+.strip .sseen { fill: #16a34a; pointer-events: none; }
+.strip .shit { fill: none; stroke: var(--hit); stroke-width: 3; pointer-events: none; }
+.strip .snum { fill: #fff; font-size: 9px; font-weight: 700; font-family: var(--font-mono); paint-order: stroke; stroke: rgba(0,0,0,.65); stroke-width: 2.5px; pointer-events: none; }
+.strip .smore rect { fill: var(--accent-soft); cursor: pointer; }
+.strip .smore text { fill: var(--accent); font-size: 13px; font-weight: 800; pointer-events: none; }
+.tb { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; min-width: 34px; height: 32px; padding: 0 10px; cursor: pointer; font-size: 0.8rem; }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--muted); flex-wrap: wrap; }
+.legend .grad { width: 90px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, hsl(0 62% 46%), hsl(45 75% 48%) 50%, hsl(120 55% 40%)); }
+.legend .nd { width: 14px; height: 9px; border: 1.5px dashed var(--muted); border-radius: 3px; }
+.legend .tag { font-family: var(--font-mono); font-weight: 700; border-radius: 4px; padding: 0 4px; }
+.tag.sum { background: var(--ink); color: var(--surface); }
+.tag.th { border: 1px solid var(--muted); color: var(--muted); }
+
+.stage { flex: 1; position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+.stage svg { width: 100%; height: 100%; display: block; }
+.edge { fill: none; stroke-width: 2; opacity: .5; }
+.node { cursor: pointer; transition: opacity .2s; }
+.node rect.box { stroke-width: 2; }
+.node.nodata rect.box { stroke-dasharray: 5 4; }
+.node.sel rect.box { stroke-width: 4; }
+.node.dim { opacity: .22; }
+.node.hit rect.box { stroke: var(--hit) !important; stroke-width: 4; }
+.node text { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
+.node text.root { font-size: 15px; font-weight: 700; }
+.node text.meta { fill: var(--muted); font-size: 10.5px; font-weight: 400; }
+.node text.score { font-size: 12px; font-weight: 750; font-family: var(--font-mono); }
+.node .ktag text { font-size: 11px; font-weight: 800; font-family: var(--font-mono); }
+.ktag.sum rect { fill: var(--ink); } .ktag.sum text { fill: var(--surface); }
+.ktag.th rect { fill: none; stroke: var(--muted); } .ktag.th text { fill: var(--muted); }
+.tog circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.tog text { fill: var(--ink); font-size: 11px; font-weight: 800; }
+@media (max-width: 700px) {
+  .bar { gap: 5px 6px; padding-top: 6px; padding-bottom: 6px; }
+  .bar h1 { font-size: 1rem; flex-basis: 150px; }
+  .bar h1 small, .legend .w, .tb[data-z] { display: none; }
+  .units button { min-width: 32px; height: 28px; }
+  .search { flex-basis: 100%; order: -1; height: 32px; }
+  .legend .grad { width: 56px; }
+}
+/* a sum with its own step-by-step page: a wide button inside its box */
+.learn rect { fill: #0b7f8c; } .learn text { fill: #fff !important; font-weight: 750 !important; } .learn .lw { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 7; animation: lw .9s linear infinite; }
+@keyframes lw { to { stroke-dashoffset: -16; } }
+.node.nw { animation: nin .35s ease-out both; } @keyframes nin { from { opacity: 0; } }
+.edge.live { opacity: .9; stroke-dasharray: 7 7; animation: lw .9s linear infinite; }
+.ktag.num rect { fill: #0b7f8c; } .ktag.num text { fill: #fff; }
+.cp .node text { font-size: 15.5px; } .cp .node text.root { font-size: 18px; } .cp .node text.meta { font-size: 12.5px; } .cp .node text.score { font-size: 14px; } .cp .node .ktag text { font-size: 12px; } .cp .tog text { font-size: 14px; } .cp .edge { stroke-width: 3; }
+@media (prefers-reduced-motion: reduce) { .node.nw, .edge.live, .learn .lw { animation: none; } }
+@media (max-width: 700px) { .legend { display: none; } .tools { gap: 8px; } .seg button, .tb { height: 38px; font-size: 0.88rem; padding: 0 13px; } .search { height: 40px; } .units button { height: 38px; min-width: 40px; } }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); padding: 20px; text-align: center; }
+
+/* side panel (bottom sheet on a phone) */
+.panel { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: 55%; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.28); display: flex; flex-direction: column; gap: 10px; }
+.panel[hidden] { display: none; }
+@media (min-width: 900px) { .panel { left: auto; width: 420px; top: 10px; bottom: 10px; max-height: none; } }
+.px { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+.panel h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 26px 0 0; line-height: 1.2; }
+.crumb { font-size: 0.72rem; color: var(--muted); }
+.big { display: flex; align-items: center; gap: 10px; }
+.big b { font-family: var(--font-mono); font-size: 1.6rem; color: var(--c); }
+.meter { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--c); }
+.why { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; color: var(--muted); }
+.why b { color: var(--ink); font-weight: 600; }
+.marks { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 0.8rem; }
+.marks button { border: 1.5px solid var(--c); background: var(--surface); border-radius: 999px; height: 30px; padding: 0 12px; cursor: pointer; font-size: 0.8rem; }
+.marks button[aria-pressed="true"] { background: var(--c); color: #fff; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.thumbs button { border: 2px solid var(--line); border-radius: 6px; padding: 0; background: var(--bg); cursor: pointer; position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.thumbs button.seen { border-color: color-mix(in srgb, hsl(120 55% 40%) 60%, var(--line)); }
+.thumbs button.hit { border-color: var(--hit); }
+.thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumbs span { position: absolute; left: 3px; bottom: 3px; font: 600 10px var(--font-mono); background: rgba(0,0,0,.6); color: #fff; border-radius: 3px; padding: 0 3px; }
+.small { font-size: 0.75rem; color: var(--muted); }
+.results { display: flex; flex-direction: column; gap: 6px; }
+.res { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 8px; cursor: pointer; display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: start; }
+.res img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; }
+.res .rt { font-size: 0.72rem; color: var(--muted); }
+.res .rs { font-size: 0.8rem; }
+mark { background: color-mix(in srgb, var(--hit) 35%, transparent); color: inherit; border-radius: 2px; }
+
+/* slide viewer */
+.viewer { position: fixed; inset: 0; z-index: 50; background: rgba(8,10,12,.96); display: flex; flex-direction: column; }
+.viewer[hidden] { display: none; }
+.vbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #e6e9eb; font-size: 0.82rem; }
+.vbar .vt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vbar button, .vbar a { border: 1px solid #444; background: #1c2125; color: #e6e9eb; border-radius: 999px; height: 32px; min-width: 34px; padding: 0 10px; cursor: pointer; text-decoration: none; display: inline-grid; place-items: center; font-size: 0.8rem; }
+/* the slide is zoomed and moved by the script (two fingers, double tap, drag), not by the browser: the app's frame blocks that */
+.vbody { flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.vwrap { position: relative; width: min(100vw, calc((100vh - 110px) * var(--ar, 1.7778))); transform-origin: 0 0; }
+.vwrap.glide { transition: transform .18s ease-out; }
+.viewer.zoom .vbody { cursor: grab; }
+.vwrap img { width: 100%; display: block; background: #fff; pointer-events: none; -webkit-user-drag: none; }
+.vwrap .hl { position: absolute; border: 2px solid var(--hit); background: color-mix(in srgb, #fb923c 22%, transparent); border-radius: 3px; pointer-events: none; }
+.vnav { display: flex; justify-content: center; gap: 10px; padding: 8px; }
+.vnav button { border: 1px solid #444; background: #1c2125; color: #e6e9eb; border-radius: 999px; height: 36px; min-width: 64px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="map.html" id="back">← Syllabus map</a>
+  <h1 id="title">Unit mind map<small id="sub">Loading…</small></h1>
+  <div class="units" id="units" role="group" aria-label="Units"></div>
+  <div class="tools">
+    <label class="search"><span aria-hidden="true">🔎</span><input type="search" id="q" placeholder="Search the slides (text and pictures)" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="theory" aria-pressed="false">Theory</button>
+      <button type="button" data-f="sum" aria-pressed="false">Σ Sums</button>
+    </div>
+    <button type="button" class="tb" id="slides" aria-pressed="true" title="Show each topic's slides inside its box">🖼 Slides</button>
+    <button type="button" class="tb" id="all">Expand all</button>
+    <button type="button" class="tb" data-z="out" aria-label="Zoom out">−</button>
+    <button type="button" class="tb" data-z="fit">Fit</button>
+    <button type="button" class="tb" data-z="in" aria-label="Zoom in">+</button>
+    <span class="legend"><span class="w">don't know</span><span class="grad"></span><span class="w">know</span> · <span class="nd"></span> no data · <span class="tag sum">Σ</span> sum / example · <span class="tag th">T</span> theory</span>
+  </div>
+</header>
+<main class="stage" id="stage"><svg id="svg"><g id="g"></g></svg><div class="panel" id="panel" hidden></div></main>
+<div class="viewer" id="viewer" hidden>
+  <div class="vbar"><span class="vt" id="vt"></span><button type="button" id="vzoom" title="Zoom: pinch with two fingers, or double-tap the slide" aria-pressed="false">🔍</button><a id="vpdf" target="_blank" rel="noopener" title="Open the PDF at this slide">PDF</a><button type="button" id="vx" aria-label="Close">✕</button></div>
+  <div class="vbody" id="vbody"><div class="vwrap" id="vwrap"><img id="vimg" alt=""></div></div>
+  <div class="vnav"><button type="button" id="vprev">‹ Prev</button><span class="small" id="vn" style="align-self:center;color:#9ba5ac"></span><button type="button" id="vnext">Next ›</button></div>
+</div>
+
+<script>window.MAC_SYNC_KEYS = ["sem6-enote-marks"];</script>
+<script src="mac-store.js"></script>
+<script src="explain.js"></script>
+<script src="songs.js"></script>
+<script src="offline-notes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "sem6-enote-marks";
+  var isApp = false; try { isApp = localStorage.getItem("isApp") === "1"; } catch (e) {}
+  var BASE = isApp ? (localStorage.getItem("macBase") || "") : "";
+  var qs = new URLSearchParams(location.search);
+  var SUBJ = qs.get("s") || "drcs", UNIT = qs.get("u") || "1";
+  var MM = null, KN = {}, TEXT = null, tree = null, shut = {}, selId = null, filter = "all", hits = null, query = "";
+  var store = load();
+  // slides mode: every topic box shows its own slides, stitched into a small grid, ready to tap (remembered on this device)
+  var slidesOn = true; try { slidesOn = localStorage.getItem("unitmap-slides") !== "0"; } catch (e) {}
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return {marks: s.marks || {}, seen: s.seen || {}, played: s.played || {}}; } catch (e) { return {marks: {}, seen: {}, played: {}}; } }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  var getJ = NOTES.getJ;     // the Mac's, or the copy on the phone
+  function kcol(v) { if (v === null || v === undefined) return "var(--line)"; var m = v / 100; return "hsl(" + Math.round(m * 120) + " " + (m > 0.45 && m < 0.75 ? 75 : 62) + "% " + (m >= 0.75 ? 40 : 46) + "%)"; }
+  function slugT(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); }
+  function nkey(n) { return (n.deck || SUBJ) + "|" + (n.p ? n.p[0] + "-" + n.p[1] : "") + "|" + slugT(n.t); }
+  function slideUrl(deck, p, thumb) { return NOTES.url("mindmap/slides/" + deck + "/" + (thumb ? "t" : "s") + String(p).padStart(3, "0") + ".webp"); }
+  function norm(s) { return String(s || "").normalize("NFKC").toLowerCase(); }
+
+  // ---------- how well you know a syllabus topic, 0–100, from what the app has seen you do ----------
+  // Quiz answers and lecture flashcards (Again / Know) weigh most; shorts and explainers watched count up to 45
+  // (watching isn't knowing); a lecture you attended adds a little. Every part is listed in the panel.
+  function topicScore(id) {
+    var t = KN[id];
+    if (!t) return null;
+    var vid = t.v === null || t.v === undefined ? null : t.v * 45, s = null, parts = [];
+    if (t.m !== null && t.m !== undefined) {
+      var w = 0.5 + 0.5 * Math.min(1, t.tested / Math.max(1, t.total));
+      s = w * t.m * 100 + (1 - w) * (vid || 0);
+      parts.push(["Quiz and flashcards", Math.round(t.m * 100) + "% right on " + t.tested + " of " + t.total + " questions"]);
+    } else if (t.total) parts.push(["Quiz and flashcards", "none answered yet (" + t.total + " waiting)"]);
+    if (vid !== null) { s = s === null ? vid : s; parts.push(["Shorts and explainers", t.vn + " watched (" + t.views + " view" + (t.views === 1 ? "" : "s") + ")"]); }
+    else parts.push(["Shorts and explainers", "none watched"]);
+    if (t.stage === "taught" || t.stage === "done") { s = (s === null ? 10 : s + 8); parts.push(["Lecture", "taught in class"]); }
+    var weak = (t.atoms || []).filter(function (a) { return a.kind === "weak"; }).length;
+    if (weak) parts.push(["Marked “don't know”", weak + " time" + (weak > 1 ? "s" : "")]);
+    return {s: s === null ? null : Math.max(0, Math.min(100, s)), name: t.name, parts: parts, hard: t.hard};
+  }
+
+  // node score: its topics (averaged), your own mark, and the share of its slides you've opened
+  function pagesOf(n) { return n.p && n.deck ? n.p[1] - n.p[0] + 1 : 0; }
+  function seenOf(n) { var s = store.seen[n.deck] || {}, k = 0; if (!n.p) return 0; for (var p = n.p[0]; p <= n.p[1]; p++) if (s[p]) k++; return k; }
+  function calc(n) {
+    var kids = n.c || [], kv = [];
+    kids.forEach(function (c) { var v = calc(c); if (v !== null) kv.push(v); });
+    var mark = store.marks[nkey(n)];
+    var ts = (n.topics || []).map(topicScore).filter(function (x) { return x && x.s !== null; });
+    var base;
+    if (kids.length) base = kv.length ? kv.reduce(function (a, b) { return a + b; }, 0) / kv.length : null;
+    else base = ts.length ? ts.reduce(function (a, b) { return a + b.s; }, 0) / ts.length : null;
+    if (mark !== undefined && mark !== null) base = base === null ? mark : 0.6 * mark + 0.4 * base;
+    if (!kids.length && pagesOf(n)) {
+      var r = seenOf(n) / pagesOf(n);
+      if (r) base = base === null ? r * 25 : Math.min(100, base + r * 10);
+    }
+    n._v = base === null ? null : Math.round(base);
+    return n._v;
+  }
+
+  // ---------- layout and drawing (left-to-right tree, folds, pan and pinch) ----------
+  var NS = "http://www.w3.org/2000/svg", COLW = 286, W = 244, GAP = 10, view = {k: 1, x: 20, y: 20};
+  var svg = $("svg"), g = $("g"), stage = $("stage"), panel = $("panel");
+  function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  function wrap(t, n) {
+    var words = String(t).split(/\s+/), lines = [], cur = "";
+    words.forEach(function (w) { if ((cur + " " + w).trim().length > n && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); });
+    if (cur) lines.push(cur);
+    if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].replace(/.{0,2}$/, "…"); }
+    return lines;
+  }
+  function apply(anim) { g.style.transition = anim ? "transform .3s ease" : "none"; g.setAttribute("transform", "translate(" + view.x.toFixed(1) + "," + view.y.toFixed(1) + ") scale(" + view.k.toFixed(3) + ")"); }
+  // sums with a page of their own ("Sum 1" = the e-note's "Example:1")
+  function exNo(n) { var m = /^Example (\d+)/.exec(n.t); return m && n.k === "sum" ? +m[1] : 0; }
+  function lesson(n) { return exNo(n) === 1 && /^drcs-unit-1-1-/.test(n.deck || "") ? "sum1.html" : ""; }
+  // a song video (songs.js): its own box with the picture, first in the unit, and a button on the topic it sings about
+  function songOf(n) { return n.song || Songs.find(SUBJ, UNIT).filter(function (x) { return x.node === n.t; })[0] || null; }
+  function btnOf(n) { return lesson(n) || (songOf(n) ? "song" : ""); }
+  function title(n) { var x = exNo(n); return x ? n.t.replace(/^Example \d+/, "Sum " + x) : n.t; }
+  function shown(n) {
+    if (filter === "all") return n.c || [];
+    var out = [];
+    (n.c || []).forEach(function (c) { if (c.k === filter || c.k === "mixed" && kindOk(c)) out.push(c); else if (kindOk(c)) out = out.concat(shown(c)); });  // a box of the other kind steps aside for its parts
+    return out;
+  }  // Theory / Sums: only those, nothing else
+  function foldSums() { shut = {}; (function walk(n) { if (n.k === "sum" && (n.c || []).some(function (c) { return !exNo(c); })) { shut[n.id] = true; return; } (n.c || []).forEach(walk); })(tree); }
+  function kindOk(n) {
+    if (filter === "all") return true;
+    if (n.k === filter) return true;
+    return (n.c || []).some(kindOk);
+  }
+  function meta(n) {
+    var bits = [];
+    if (n.song) return "music video · " + n.song.len;
+    if (n.k === "sum") bits.push("sum"); else if (n.k === "theory") bits.push("theory");
+    if (n.p && n.deck) bits.push(n.p[0] === n.p[1] ? "slide " + n.p[0] : "slides " + n.p[0] + "–" + n.p[1]);
+    else if (n._depth > 0 && !n.deck && !(n.c || []).length) bits.push("no e-note yet");
+    if (n.p && n.deck && !(n.c || []).length) { var s = seenOf(n); if (s) bits.push(s + "/" + pagesOf(n) + " read"); }
+    return bits.join(" · ");
+  }
+  // the slides of a box: all of a topic's own (up to 18), or the first 6 of a folded branch, then a "+N" tile
+  function stripOf(n) {
+    var all = [], max = (n.c || []).length ? 6 : 18;
+    for (var p = n.p[0]; p <= n.p[1]; p++) all.push(p);
+    var cols = compact() ? 2 : n._w >= 440 ? 4 : 3, show = all.length > max ? all.slice(0, max - 1) : all;
+    var tw = (n._w - 16) / cols, th = tw * 9 / 16, cells = show.length + (show.length < all.length ? 1 : 0);
+    return {pages: show, more: all.length - show.length, cols: cols, tw: tw, th: th, rows: Math.ceil(cells / cols)};
+  }
+  function drawStrip(n, gg) {
+    var s = n._sl, sg = el("g", {"class": "strip", transform: "translate(8," + (n._hh + n._ln - 1) + ")"}, gg), seen = store.seen[n.deck] || {};
+    s.pages.forEach(function (p, i) {
+      var x = (i % s.cols) * s.tw, y = Math.floor(i / s.cols) * s.th;
+      var im = el("image", {href: slideUrl(n.deck, p, true), x: x, y: y, width: s.tw - 1, height: s.th - 1, preserveAspectRatio: "xMidYMid meet", "data-slide": p, "data-deck": n.deck}, sg);
+      el("title", {}, im).textContent = "Slide " + p;
+      if (seen[p]) el("rect", {"class": "sseen", x: x, y: y + s.th - 4, width: s.tw - 1, height: 3}, sg);
+      if (hits && hits.pages[n.deck + ":" + p]) el("rect", {"class": "shit", x: x + 1.5, y: y + 1.5, width: s.tw - 4, height: s.th - 4}, sg);
+      var nt = el("text", {"class": "snum", x: x + 4, y: y + s.th - 6}, sg); nt.textContent = p;
+    });
+    if (s.more) {
+      var i = s.pages.length, x = (i % s.cols) * s.tw, y = Math.floor(i / s.cols) * s.th;
+      var m = el("g", {"class": "smore", "data-more": n.id}, sg);
+      el("rect", {x: x, y: y, width: s.tw - 1, height: s.th - 1}, m);
+      var t = el("text", {x: x + s.tw / 2, y: y + s.th / 2 + 5, "text-anchor": "middle"}, m); t.textContent = "+" + s.more;
+    }
+  }
+  // wide screens: a left-to-right tree; phones (compact): an indented outline, one full-width row per node
+  function compact() { return stage.clientWidth < 700; }
+  function render() {
+    g.textContent = "";
+    calc(tree);
+    var cur = 0, nodes = [], cp = compact(), IND = cp ? 14 : 16, SW = stage.clientWidth, LH = cp ? 20 : 15, GP = cp ? 14 : 6, was = render._ids || {}, ids = {}, born = 0;
+    svg.classList.toggle("cp", cp);
+    var Wn = slidesOn && !cp ? 372 : W, colw = slidesOn && !cp ? 414 : COLW;
+    (function place(n, depth) {
+      n._depth = depth;
+      n._w = cp ? Math.max(170, SW - 16 - depth * IND) : Wn;
+      n._lines = wrap(title(n), cp ? Math.floor((n._w - 84) / 8.1) : slidesOn ? Math.floor((n._w - 70) / 6.9) : depth === 0 ? 24 : 28);
+      n._meta = meta(n);
+      n._hh = (cp ? 22 : 14) + n._lines.length * LH + (n._meta ? (cp ? 20 : 14) : 0);
+      n._ln = n.song ? Math.round((n._w - 16) * 9 / 16) + 6 : btnOf(n) ? (cp ? 52 : 40) : 0;
+      n._sl = slidesOn && n.deck && n.p && (!(n.c || []).length || shut[n.id]) ? stripOf(n) : null;
+      n._h = n._hh + n._ln + (n._sl ? n._sl.rows * n._sl.th + 8 : 0);
+      n._x = depth * (cp ? IND : colw);
+      var kids = shut[n.id] ? [] : shown(n);
+      if (cp) { n._y = cur + n._h / 2; cur += n._h + GP; kids.forEach(function (c) { place(c, depth + 1); }); }
+      else if (!kids.length) { n._y = cur + n._h / 2; cur += n._h + GAP; }
+      else { kids.forEach(function (c) { place(c, depth + 1); }); n._y = (kids[0]._y + kids[kids.length - 1]._y) / 2; }
+      nodes.push(n);
+    })(tree, 0);
+    nodes.forEach(function (n) {
+      if (shut[n.id]) return;
+      shown(n).forEach(function (c) {
+        var lv = lesson(c) ? " live" : "";
+        if (cp) { el("path", {d: "M" + (n._x + 7) + "," + (n._y + n._h / 2) + " V" + c._y + " H" + c._x, "class": "edge" + lv, stroke: kcol(c._v)}, g); return; }
+        var x1 = n._x + n._w, y1 = n._y, x2 = c._x, y2 = c._y, mx = (x1 + x2) / 2;
+        el("path", {d: "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2, "class": "edge" + lv, stroke: kcol(c._v)}, g);
+      });
+    });
+    nodes.forEach(function (n) {
+      var v = n._v, col = kcol(v), cls = "node" + (v === null ? " nodata" : "") + (selId === n.id ? " sel" : "") + (kindOk(n) ? "" : " dim") + (hits && hits.nodes[n.id] ? " hit" : "");
+      ids[n.id] = 1;
+      var fresh = !was[n.id], gg = el("g", {transform: "translate(" + n._x + "," + (n._y - n._h / 2) + ")", "class": cls + (fresh ? " nw" : ""), "data-id": n.id}, g);
+      if (fresh) gg.style.animationDelay = Math.min(born++ * 0.03, 0.6) + "s";
+      el("rect", {"class": "box", width: n._w, height: n._h, rx: 9, fill: v === null ? "var(--surface)" : "color-mix(in srgb, " + col + " 24%, var(--surface))", stroke: col}, gg);
+      var tx0 = 10;
+      if (n.k === "sum" || n.k === "theory") {
+        var kt = el("g", {"class": "ktag " + (n.k === "sum" ? "sum" : "th"), transform: "translate(8,7)"}, gg);
+        el("rect", {width: 18, height: 16, rx: 4}, kt);
+        var tt = el("text", {x: 9, y: 12.5, "text-anchor": "middle"}, kt);
+        tt.textContent = n.k === "sum" ? "Σ" : "T";
+        tx0 = cp ? 36 : 32;
+        if (exNo(n)) kt.setAttribute("class", "ktag num");
+        if (cp) kt.setAttribute("transform", "translate(10,11)");
+      }
+      var tx = el("text", {x: tx0, y: cp ? 25 : 20}, gg);
+      n._lines.forEach(function (ln, i) { var ts = el("tspan", {x: i ? 10 : tx0, dy: i ? LH : 0}, tx); ts.textContent = ln; });
+      if (n._depth === 0) tx.setAttribute("class", "root");
+      if (n._meta) { var mt = el("text", {x: 10, y: cp ? 14 + n._lines.length * LH + 13 : 14 + n._lines.length * 15 + 6, "class": "meta"}, gg); mt.textContent = n._meta; }
+      if (n._ln) {
+        var sg0 = songOf(n), at0 = {"class": "learn", transform: "translate(8," + (n._hh - 2) + ")"}; at0[sg0 ? "data-song" : "data-learn"] = sg0 ? sg0.id : lesson(n);
+        var lg = el("g", at0, gg), lh = n._ln - 6;
+        el("rect", {width: n._w - 16, height: lh, rx: 10}, lg);
+        if (n.song) {
+          el("image", {href: n.song.img, width: n._w - 16, height: lh, preserveAspectRatio: "xMidYMid slice"}, lg);
+          el("circle", {cx: (n._w - 16) / 2, cy: lh / 2, r: 26, fill: "#ffd21f"}, lg);
+          el("path", {d: "M" + ((n._w - 16) / 2 - 8) + "," + (lh / 2 - 12) + " l22,12 l-22,12 Z", fill: "#140f24"}, lg);
+        } else {
+        if (!sg0) el("path", {"class": "lw", d: "M14," + (lh / 2 - 6) + " h24 M10," + lh / 2 + " h30 M14," + (lh / 2 + 6) + " h24"}, lg);
+        el("text", {x: sg0 ? 16 : 50, y: lh / 2 + 5}, lg).textContent = sg0 ? "▶  Watch the song" : "Learn it step by step";
+        }
+      }
+      if (n._sl) drawStrip(n, gg);
+      var xl = window.Explain ? Explain.listFor(n) : [];
+      if (xl.length) {
+        var done = xl.every(function (k) { return store.played[k]; });
+        var pb = el("g", {"class": "play" + (done ? " done" : ""), "data-play": n.id, transform: "translate(" + (n._w - (cp && n.c && n.c.length ? 56 : 18)) + "," + (cp ? 21 : 15) + ")"}, gg);
+        el("circle", {r: 11}, pb); el("path", {d: done ? "M-5,0 L-1.5,4 L5,-4" : "M-3.5,-6 L6,0 L-3.5,6 Z", style: done ? "fill:none;stroke:#fff;stroke-width:2.5" : ""}, pb);
+        el("title", {}, pb).textContent = xl.length > 1 ? "Play the explainers (" + xl.length + ")" : "Play the explainer";
+      }
+      var bx = n._w - (cp && n.c && n.c.length ? 46 : 10), low = n._hh < 46 && window.Explain && Explain.listFor(n).length;  // a short row: the score goes left of the ▶ badge
+      if (v !== null) { var sc = el("text", {x: low ? bx - 30 : bx, y: n._hh - 7, "text-anchor": "end", "class": "score", style: "fill:" + col}, gg); sc.textContent = v; }
+      if (shown(n).length) {
+        var tg = el("g", {transform: "translate(" + (cp ? n._w - 22 : n._w) + "," + (cp ? 21 : n._h / 2) + ")", "class": "tog", "data-tog": n.id}, gg);
+        el("circle", {r: cp ? 15 : 10}, tg);
+        var t2 = el("text", {x: 0, y: cp ? 5 : 4, "text-anchor": "middle"}, tg); t2.textContent = shut[n.id] ? "+" + shown(n).length : "−";
+      }
+    });
+    render._ids = ids;
+    renderUnits();
+  }
+  function fit(anim) {
+    if (compact()) { view.k = 1; view.x = 8; view.y = 10; apply(anim); return; }
+    var bb = g.getBBox(), r = stage.getBoundingClientRect(), wide = r.width >= 900 && !panel.hidden ? 440 : 0;
+    if (!bb.width) return;
+    var w = r.width - wide;
+    view.k = Math.max(slidesOn ? 0.62 : 0.3, Math.min(1.3, Math.min((w - 30) / bb.width, (r.height - 30) / bb.height)));
+    view.x = Math.max(15, (w - bb.width * view.k) / 2) - bb.x * view.k; view.y = Math.max(15, (r.height - bb.height * view.k) / 2) - bb.y * view.k;
+    apply(anim);
+  }
+  function zoomAt(k, cx, cy) { k = Math.max(0.2, Math.min(4, k)); view.x = cx - (cx - view.x) * k / view.k; view.y = cy - (cy - view.y) * k / view.k; view.k = k; apply(); }
+  function find(n, id) { if (n.id === id) return n; for (var i = 0; i < (n.c || []).length; i++) { var f = find(n.c[i], id); if (f) return f; } return null; }
+  function pathTo(n, id, acc) { acc = acc || []; if (n.id === id) return acc.concat([n]); for (var i = 0; i < (n.c || []).length; i++) { var f = pathTo(n.c[i], id, acc.concat([n])); if (f) return f; } return null; }
+  // keep a node out from under the panel (right side on a wide screen, bottom sheet on a phone)
+  function ensureVisible(n) {
+    if (!n || n._x === undefined) return;
+    var r = stage.getBoundingClientRect(), wideP = r.width >= 900 && !panel.hidden, right = r.width - (wideP ? 450 : 10);
+    var bottom = r.height - (!wideP && !panel.hidden ? Math.min(panel.offsetHeight, r.height * 0.55) + 16 : 10);
+    var x0 = view.x + n._x * view.k, x1 = view.x + (n._x + n._w) * view.k, yc = view.y + n._y * view.k, dx = 0, dy = 0;
+    if (x1 > right) dx = right - x1 - 20; if (x0 + dx < 10) dx = 10 - x0;
+    if (yc > bottom - 20) dy = bottom - 40 - yc; else if (yc < 20) dy = 40 - yc;
+    if (dx || dy) { view.x += dx; view.y += dy; apply(true); }
+  }
+  function foldDefault() { shut = {}; (function walk(n, d) { if (d >= 2 && n.c && n.c.length) shut[n.id] = true; (n.c || []).forEach(function (c) { walk(c, d + 1); }); })(tree, 0); }
+  function centerOn(n) {
+    var r = stage.getBoundingClientRect(), wide = r.width >= 900 ? 440 : 0;
+    view.x = compact() ? 8 : (r.width - wide) / 2 - (n._x + n._w / 2) * view.k; view.y = (r.width >= 900 ? r.height / 2 : r.height * 0.25) - n._y * view.k; apply(true);
+  }
+
+  // ---------- panel: score, why, your mark, slides ----------
+  function playBtn(n) {
+    var xl = window.Explain ? Explain.listFor(n) : [];
+    if (!xl.length) return "";
+    var seen = xl.filter(function (k) { return store.played[k]; }).length;
+    return '<button type="button" class="xbtn" data-xplay><span class="pi">▶</span><span>' + (xl.length > 1 ? "Play its " + xl.length + " explainers" : "Play the explainer") +
+      "<small>a short narrated animation of what this topic is about" + (seen ? " · watched " + seen + (xl.length > 1 ? " of " + xl.length : "") : "") + "</small></span></button>";
+  }
+  function playNode(n) {
+    var xl = Explain.listFor(n); if (!xl.length) return;
+    selId = n.id;
+    Explain.open(xl, {onPlayed: function (k) { if (!store.played[k]) { store.played[k] = 1; persist(); } },
+                      onDone: function () { render(); if (!panel.hidden && panel._node) showNode(find(tree, panel._node.id) || panel._node); }});
+  }
+  function unitName(u) { return String(u) === "0" ? "General" : "Unit " + u; }
+  function deckName(d) { return String(d.unit) === "0" ? d.name : d.part + " · " + d.name; }
+  function posted(d) { return [d.cat === "Presentation" ? "Presentation" : "E-note", d.updated ? "posted " + d.updated.split(" ")[0] : "", d.by || ""].filter(Boolean).join(" · "); }
+  function showNode(n) {
+    selId = n.id; render();
+    var v = n._v, col = kcol(v), crumbs = (pathTo(tree, n.id) || []).slice(0, -1).map(function (x) { return esc(x.t); }).join(" › ");
+    var ts = []; (function collect(x) { (x.topics || []).forEach(function (t) { if (ts.indexOf(t) < 0) ts.push(t); }); if (!(x.topics || []).length) (x.c || []).forEach(collect); })(n);
+    var why = ts.map(function (id) {
+      var s = topicScore(id);
+      if (!s) return "";
+      return "<li><b>" + esc(s.name) + "</b>" + (s.s === null ? " · no data yet" : " · " + Math.round(s.s)) + (s.hard ? " · a hard topic" : "") + "</li>" +
+        s.parts.map(function (p) { return "<li>&nbsp;&nbsp;" + esc(p[0]) + ": " + esc(p[1]) + "</li>"; }).join("");
+    }).join("");
+    var mk = store.marks[nkey(n)], kind = n.k === "sum" ? "Σ Sum: a worked example or calculation" : n.k === "theory" ? "Theory" : "";
+    var h = '<button type="button" class="px" aria-label="Close">✕</button>' +
+      (crumbs ? '<div class="crumb">' + crumbs + "</div>" : "") + "<h2>" + esc(title(n)) + "</h2>" + (lesson(n) ? '<button type="button" class="xbtn" style="background:#0b7f8c" data-learn="' + lesson(n) + '"><span class="pi">🌬</span><span>Learn it step by step<small>moving pictures, formulas and the IS code pages</small></span></button>' : "") + (songOf(n) ? Songs.card(songOf(n)) : "") + playBtn(n) +
+      (kind ? '<div class="small">' + kind + (n.p && n.deck ? " · " + (n.p[0] === n.p[1] ? "slide " + n.p[0] : "slides " + n.p[0] + "–" + n.p[1]) + " of " + esc(deckName(MM.decks[n.deck])) : "") + "</div>" : "") +
+      (n.deck && n.id === n.deck ? '<div class="small">' + esc(posted(MM.decks[n.deck])) + "</div>" + (MM.decks[n.deck].desc ? "<div>" + esc(MM.decks[n.deck].desc) + "</div>" : "") : "") +
+      '<div class="big" style="--c:' + col + '"><b>' + (v === null ? "–" : v) + '</b><span class="meter"><i style="width:' + (v || 0) + '%"></i></span><span class="small">' + (v === null ? "no data yet" : "of 100") + "</span></div>" +
+      (why ? '<ul class="why">' + why + "</ul>" : "") +
+      (n.c && n.c.length ? '<div class="small">The score is the average of its ' + n.c.length + " parts" + (mk !== undefined ? ", mixed with your own mark" : "") + ".</div>" : "") +
+      '<div class="marks"><span class="small">How well do you know it?</span>' +
+      [["Don't know", 10, "hsl(0 62% 46%)"], ["Shaky", 50, "hsl(45 75% 48%)"], ["Know it", 90, "hsl(120 55% 40%)"]].map(function (b) {
+        return '<button type="button" data-mark="' + b[1] + '" style="--c:' + b[2] + '" aria-pressed="' + (mk === b[1]) + '">' + b[0] + "</button>";
+      }).join("") + (mk !== undefined ? '<button type="button" data-mark="" style="--c:var(--line)">Clear</button>' : "") + "</div>";
+    if (n.p && n.deck) {
+      var thumbs = "", sn = store.seen[n.deck] || {};
+      for (var p = n.p[0]; p <= n.p[1]; p++) {
+        var hit = hits && hits.pages[n.deck + ":" + p];
+        thumbs += '<button type="button" data-slide="' + p + '" class="' + (sn[p] ? "seen" : "") + (hit ? " hit" : "") + '"><img loading="lazy" src="' + slideUrl(n.deck, p, true) + '" alt="Slide ' + p + '"><span>' + p + "</span></button>";
+      }
+      h += '<div class="small">Slides (tap to open; a green edge = you\'ve read it)</div><div class="thumbs">' + thumbs + "</div>";
+    } else if (!n.c || !n.c.length) h += '<div class="small">No e-note covers this yet. When the faculty posts one on UMS it is downloaded and its slides appear here.</div>';
+    panel.innerHTML = h; panel.hidden = false; panel.scrollTop = 0;
+    panel._node = n;
+    ensureVisible(n);
+  }
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest(".px")) { panel.hidden = true; selId = null; render(); return; }
+    var ln = e.target.closest("[data-learn]"); if (ln) { location.href = ln.getAttribute("data-learn"); return; }
+    if (e.target.closest("[data-xplay]") && panel._node) { playNode(panel._node); return; }
+    var b = e.target.closest("[data-mark]"), n = panel._node;
+    if (b && n) {
+      var v = b.getAttribute("data-mark");
+      if (v === "" || store.marks[nkey(n)] === Number(v)) delete store.marks[nkey(n)]; else store.marks[nkey(n)] = Number(v);
+      persist(); showNode(n); return;
+    }
+    var s = e.target.closest("[data-slide]");
+    if (s && n) { openViewer(n.deck, Number(s.getAttribute("data-slide")), n); return; }
+    var r = e.target.closest("[data-res]");
+    if (r) { var x = hits.list[Number(r.getAttribute("data-res"))]; goTo(x); }
+  });
+
+  // ---------- slide viewer ----------
+  var vw = {deck: null, p: 1, node: null}, viewer = $("viewer");
+  function openViewer(deck, p, node) {
+    vw.deck = deck; vw.node = node || null; vw.p = p;
+    viewer.hidden = false;
+    if (window.parent !== window) parent.postMessage({ssViewer: true}, "*");
+    showSlide();
+  }
+  function showSlide() {
+    var d = MM.decks[vw.deck], p = vw.p;
+    $("vimg").src = slideUrl(vw.deck, p); zoomReset();
+    $("vt").textContent = deckName(d) + (vw.node && vw.node.p && vw.node.id !== vw.deck ? " › " + vw.node.t : "");
+    $("vn").textContent = "Slide " + p + " of " + d.pages;
+    $("vpdf").href = NOTES.url(d.pdf || d.file) + "#page=" + p; $("vpdf").setAttribute("data-note", d.pdf || d.file);
+    $("vprev").disabled = p <= 1; $("vnext").disabled = p >= d.pages;
+    [].slice.call($("vwrap").querySelectorAll(".hl")).forEach(function (x) { x.remove(); });
+    if (query && TEXT && TEXT[vw.deck]) {
+      var words = qwords(query);
+      (TEXT[vw.deck][p - 1] || []).forEach(function (ln) {
+        var t = norm(ln[0]);
+        if (!words.some(function (w) { return t.indexOf(w) >= 0; })) return;
+        var b = document.createElement("div"); b.className = "hl";
+        b.style.left = (ln[1] * 100) + "%"; b.style.top = (ln[2] * 100) + "%"; b.style.width = (ln[3] * 100) + "%"; b.style.height = (ln[4] * 100) + "%";
+        $("vwrap").appendChild(b);
+      });
+    }
+    var s = store.seen[vw.deck] || (store.seen[vw.deck] = {});
+    if (!s[p]) { s[p] = 1; persist(); }
+  }
+  function step(dlt) { var d = MM.decks[vw.deck]; var p = Math.max(1, Math.min(d.pages, vw.p + dlt)); if (p !== vw.p) { vw.p = p; showSlide(); } }
+  function closeViewer() {
+    if (viewer.hidden) return;
+    viewer.hidden = true; fing = {}; zoomReset();
+    if (window.parent !== window) parent.postMessage({ssViewer: false}, "*");
+    render(); if (panel._node && !panel.hidden) showNode(find(tree, panel._node.id) || panel._node);
+  }
+  $("vprev").onclick = function () { step(-1); };
+  $("vnext").onclick = function () { step(1); };
+  $("vx").onclick = closeViewer;
+  // zoom: two fingers (or ctrl + wheel / trackpad pinch), double tap, then drag to move around.
+  // At normal size a sideways swipe changes the slide, as before. The slide is drawn at scale Z.k, moved by Z.x, Z.y.
+  var Z = {k: 1, x: 0, y: 0}, ZMAX = 6, vbody = $("vbody"), vwrap = $("vwrap"), fing = {}, ges = null, tap = null;
+  function zBox() { return {W: vbody.clientWidth, H: vbody.clientHeight, l: vwrap.offsetLeft - vbody.offsetLeft, t: vwrap.offsetTop - vbody.offsetTop, w: vwrap.offsetWidth, h: vwrap.offsetHeight}; }
+  function zApply(glide) {
+    var b = zBox(), w = b.w * Z.k, h = b.h * Z.k;
+    Z.x = w <= b.W ? (b.W - w) / 2 - b.l : Math.min(-b.l, Math.max(b.W - w - b.l, Z.x));   // never past the slide's edges
+    Z.y = h <= b.H ? (b.H - h) / 2 - b.t : Math.min(-b.t, Math.max(b.H - h - b.t, Z.y));
+    vwrap.classList.toggle("glide", !!glide);
+    vwrap.style.transform = Z.k === 1 ? "" : "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.k + ")";
+    viewer.classList.toggle("zoom", Z.k > 1);
+    $("vzoom").textContent = Z.k > 1 ? "Fit" : "🔍"; $("vzoom").setAttribute("aria-pressed", String(Z.k > 1));
+  }
+  function zoomReset(glide) { Z.k = 1; Z.x = Z.y = 0; ges = null; zApply(glide); }
+  /** zoom to k, keeping the part of the slide that was at (fx, fy) under (tx, ty); all in vbody px */
+  function zoomView(k, fx, fy, tx, ty, from, glide) {
+    var b = zBox(), o = from || Z; k = Math.max(1, Math.min(ZMAX, k)); if (k < 1.02) k = 1;
+    var u = (fx - b.l - o.x) / o.k, v = (fy - b.t - o.y) / o.k;
+    Z.k = k; Z.x = tx - b.l - u * k; Z.y = ty - b.t - v * k;
+    if (k === 1) Z.x = Z.y = 0;
+    zApply(glide);
+  }
+  function at(e) { var r = vbody.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function startGesture() {
+    var id = Object.keys(fing), was = ges;
+    if (id.length >= 2) {
+      var a = fing[id[0]], c = fing[id[1]];
+      ges = {two: true, multi: true, d: Math.max(20, Math.hypot(a[0] - c[0], a[1] - c[1])), m: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], from: {k: Z.k, x: Z.x, y: Z.y}};
+    } else if (id.length === 1) ges = {multi: !!(was && was.multi), s: fing[id[0]].slice(), from: {k: Z.k, x: Z.x, y: Z.y}, far: 0, t: Date.now()};
+    else ges = null;
+  }
+  vbody.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!Object.keys(fing).length) ges = null;
+    fing[e.pointerId] = at(e);
+    try { vbody.setPointerCapture(e.pointerId); } catch (err) {}
+    startGesture();
+  });
+  vbody.addEventListener("pointermove", function (e) {
+    if (!fing[e.pointerId] || !ges) return;
+    fing[e.pointerId] = at(e);
+    var id = Object.keys(fing);
+    if (ges.two && id.length >= 2) {
+      var a = fing[id[0]], c = fing[id[1]];
+      zoomView(ges.from.k * Math.hypot(a[0] - c[0], a[1] - c[1]) / ges.d, ges.m[0], ges.m[1], (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, ges.from);
+    } else if (!ges.two) {
+      var f = fing[id[0]], dx = f[0] - ges.s[0], dy = f[1] - ges.s[1];
+      ges.far = Math.max(ges.far, Math.hypot(dx, dy));
+      if (Z.k > 1) { Z.x = ges.from.x + dx; Z.y = ges.from.y + dy; zApply(); }
+    }
+  });
+  function lift(e) {
+    if (!fing[e.pointerId]) return;
+    var f = at(e), g = ges, one = Object.keys(fing).length === 1;
+    delete fing[e.pointerId];
+    if (one && g && !g.two && e.type === "pointerup") {
+      var dx = f[0] - g.s[0], dy = f[1] - g.s[1];
+      if (!g.multi && g.far < 12 && Date.now() - g.t < 350) {      // a tap: two quick ones zoom in there, or back out
+        if (tap && Date.now() - tap.t < 350 && Math.hypot(f[0] - tap.p[0], f[1] - tap.p[1]) < 40) {
+          tap = null;
+          if (Z.k > 1) zoomReset(true); else zoomView(2.5, f[0], f[1], f[0], f[1], null, true);
+        } else tap = {t: Date.now(), p: f};
+      } else if (Z.k === 1 && !g.multi && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }
+    startGesture();
+  }
+  vbody.addEventListener("pointerup", lift); vbody.addEventListener("pointercancel", lift);
+  vbody.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var p = at(e);
+    if (e.ctrlKey || e.metaKey) zoomView(Z.k * Math.exp(-e.deltaY * 0.01), p[0], p[1], p[0], p[1]);
+    else if (Z.k > 1) { Z.x -= e.deltaX; Z.y -= e.deltaY; zApply(); }
+  }, {passive: false});
+  $("vzoom").onclick = function () { var c = [vbody.clientWidth / 2, vbody.clientHeight / 2]; if (Z.k > 1) zoomReset(true); else zoomView(2.5, c[0], c[1], c[0], c[1], null, true); };
+  $("vimg").addEventListener("load", function () { vwrap.style.setProperty("--ar", (this.naturalWidth / this.naturalHeight || 1.7778).toFixed(4)); if (Z.k > 1) zApply(); });
+  window.addEventListener("resize", function () { if (!viewer.hidden) zoomReset(); });
+  window.addEventListener("message", function (e) { if (e.data && e.data.ssViewerClose) closeViewer(); });
+  document.addEventListener("keydown", function (e) {
+    if (!viewer.hidden) { if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") closeViewer(); return; }
+    if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; selId = null; render(); }
+  });
+
+  // ---------- search: slide text (PDF text and OCR of pictures) and node titles, across the subject ----------
+  function qwords(q) { return norm(q).split(/\s+/).filter(function (w) { return w.length > 1 || /\d/.test(w); }); }
+  function deepest(n, deck, p, acc) { // the smallest node whose slides include this one
+    if (n.deck === deck && n.p && p >= n.p[0] && p <= n.p[1]) acc.best = n;
+    (n.c || []).forEach(function (c) { deepest(c, deck, p, acc); });
+    return acc.best;
+  }
+  function runSearch() {
+    query = $("q").value.trim();
+    if (query.length < 2) { hits = null; render(); if (panel._search) { panel.hidden = true; panel._search = false; } return; }
+    if (!TEXT) { getJ("/api/ums-mindmap/text").then(function (t) { TEXT = t || {}; runSearch(); }).catch(function () { TEXT = {}; }); return; }
+    var words = qwords(query), list = [], nodes = {}, pages = {}, units = MM.subjects[SUBJ].units;
+    Object.keys(units).forEach(function (u) {
+      var tr = units[u].tree;
+      (function walk(n) { if (n.id !== tr.id && words.every(function (w) { return norm(n.t).indexOf(w) >= 0; })) list.push({u: u, node: n, title: true}); (n.c || []).forEach(walk); })(tr);
+      Object.keys(MM.decks).forEach(function (deck) {
+        if (String(MM.decks[deck].unit) !== u || !TEXT[deck]) return;
+        TEXT[deck].forEach(function (lines, i) {
+          var all = norm(lines.map(function (l) { return l[0]; }).join(" "));
+          if (!words.every(function (w) { return all.indexOf(w) >= 0; })) return;
+          var n = deepest(tr, deck, i + 1, {});
+          var line = lines.map(function (l) { return l[0]; }).filter(function (t) { return words.some(function (w) { return norm(t).indexOf(w) >= 0; }); }).slice(0, 2).join(" … ");
+          list.push({u: u, deck: deck, p: i + 1, node: n, snip: line});
+        });
+      });
+    });
+    list.forEach(function (x) { if (x.u === UNIT && x.node) { nodes[x.node.id] = 1; } if (x.deck) pages[x.deck + ":" + x.p] = 1; });
+    hits = {list: list, nodes: nodes, pages: pages};
+    // open the branches that hold a match in this unit
+    Object.keys(nodes).forEach(function (id) { (pathTo(tree, id) || []).slice(0, -1).forEach(function (a) { delete shut[a.id]; }); });
+    render();
+    var re = new RegExp("(" + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
+    var h = '<button type="button" class="px" aria-label="Close">✕</button><h2>“' + esc(query) + "”</h2>" +
+      '<div class="small">' + (list.length ? list.length + " match" + (list.length > 1 ? "es" : "") + " in the " + SUBJ.toUpperCase() + " slides and topics" : "No slide or topic has all of these words.") + "</div>" +
+      '<div class="results">' + list.slice(0, 80).map(function (x, i) {
+        var where = unitName(x.u) + (x.deck ? (x.u === "0" ? "" : " · " + MM.decks[x.deck].part) + " · slide " + x.p : " · topic");
+        var path = x.node ? x.node.t : "";
+        return '<button type="button" class="res" data-res="' + i + '">' + (x.deck ? '<img loading="lazy" src="' + slideUrl(x.deck, x.p, true) + '" alt="">' : "<span></span>") +
+          '<span><span class="rt">' + esc(where) + "</span><br><b>" + esc(path).replace(re, "<mark>$1</mark>") + "</b>" + (x.snip ? '<br><span class="rs">' + esc(x.snip.slice(0, 160)).replace(re, "<mark>$1</mark>") + "</span>" : "") + "</span></button>";
+      }).join("") + "</div>";
+    panel.innerHTML = h; panel.hidden = false; panel._search = true; panel._node = null; panel.scrollTop = 0;
+    var first = null; Object.keys(nodes).some(function (id) { first = find(tree, id); return !!first; });
+    if (first) ensureVisible(first);
+  }
+  function goTo(x) {
+    if (x.u !== UNIT) { setUnit(x.u, true); runSearch(); }
+    var n = x.node && find(tree, x.node.id);
+    if (n) { (pathTo(tree, n.id) || []).forEach(function (a) { if (a.id !== n.id) delete shut[a.id]; }); render(); centerOn(n); }
+    if (x.deck) openViewer(x.deck, x.p, n);
+    else if (n) showNode(n);
+  }
+  var qt = null;
+  $("q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(runSearch, 250); });
+  $("q").addEventListener("focus", function () { if (!TEXT) getJ("/api/ums-mindmap/text").then(function (t) { TEXT = t || {}; }).catch(function () {}); });
+
+  // ---------- units, filters, pan / zoom ----------
+  function unitScore(u) { var t = MM.subjects[SUBJ].units[u].tree; return calc(t); }
+  function renderUnits() {
+    var units = MM.subjects[SUBJ].units;
+    $("units").innerHTML = Object.keys(units).sort(function (a, b) { return (+a || 99) - (+b || 99); }).map(function (u) {
+      var v = u === UNIT ? tree._v : unitScore(u);
+      return '<button type="button" data-u="' + u + '" style="--c:' + kcol(v) + '" aria-current="' + (u === UNIT) + '" title="' + (u === "0" ? "Files under no unit" : "Unit " + u + " · " + esc(units[u].name)) + (v === null ? "" : " · " + v + "/100") + '">' + (u === "0" ? "General" : "U" + u) + "</button>";
+    }).join("");
+  }
+  function setUnit(u, keepSearch) {
+    UNIT = String(u);
+    var uu = MM.subjects[SUBJ].units[UNIT];
+    if (!uu) return;
+    tree = uu.tree;
+    Songs.find(SUBJ, UNIT).slice().reverse().forEach(function (x) { if (!(tree.c || []).some(function (c) { return c.song === x; })) (tree.c = tree.c || []).unshift({id: "song-" + x.id, t: "🎵 " + x.title, song: x}); });
+    if (filter === "sum") foldSums(); else foldDefault(); selId = null; render._ids = {};
+    if (!keepSearch) { panel.hidden = true; }
+    $("title").firstChild.nodeValue = SUBJ.toUpperCase() + " · " + uu.tree.t;
+    var nd = Object.keys(MM.decks).filter(function (d) { return d.indexOf(SUBJ + "-") === 0 && String(MM.decks[d].unit) === UNIT; });  // deck ids start with the subject
+    var pres = nd.filter(function (d) { return MM.decks[d].cat === "Presentation"; }).length, what = pres === nd.length ? "presentation" : pres ? "file" : "e-note";
+    $("sub").textContent = nd.length ? nd.length + " " + what + (nd.length > 1 ? "s" : "") + " from UMS · tap a topic for its slides and score" : "No e-note on UMS yet: the topics come from the syllabus";
+    document.title = SUBJ.toUpperCase() + " " + unitName(UNIT) + " · mind map";
+    $("back").href = "map.html#" + SUBJ;
+    history.replaceState(null, "", "?s=" + SUBJ + "&u=" + UNIT);
+    render(); fit(false);
+    if (window.Explain) Explain.load(SUBJ, UNIT).then(function (d) { if (d && UNIT === String(u)) { render(); if (!panel.hidden && panel._node) showNode(panel._node); } });
+  }
+  $("units").addEventListener("click", function (e) { var b = e.target.closest("[data-u]"); if (b) { setUnit(b.getAttribute("data-u"), !!hits); if (hits) runSearch(); } });
+  document.querySelector(".seg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.getAttribute("data-f");
+    [].slice.call(document.querySelectorAll(".seg button")).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    if (filter === "sum") foldSums(); else if (filter === "theory") shut = {}; else foldDefault();
+    $("all").textContent = filter === "theory" ? "Collapse" : "Expand all";
+    panel.hidden = true; selId = null; render(); fit(true);
+  });
+  $("slides").setAttribute("aria-pressed", String(slidesOn));
+  $("slides").addEventListener("click", function () {
+    slidesOn = !slidesOn; this.setAttribute("aria-pressed", String(slidesOn));
+    try { localStorage.setItem("unitmap-slides", slidesOn ? "1" : "0"); } catch (e) {}
+    render(); fit(true);
+  });
+  $("all").addEventListener("click", function () {
+    var open = Object.keys(shut).some(function (k) { return shut[k]; });
+    if (open) { shut = {}; this.textContent = "Collapse"; } else { if (filter === "sum") foldSums(); else foldDefault(); this.textContent = "Expand all"; }
+    render(); fit(true);
+  });
+  document.querySelector(".tools").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-z]"); if (!b) return;
+    var r = stage.getBoundingClientRect(), a = b.getAttribute("data-z");
+    if (a === "fit") fit(true); else zoomAt(view.k * (a === "in" ? 1.3 : 1 / 1.3), r.width / 2, r.height / 2);
+  });
+  svg.addEventListener("click", function (e) {
+    if (moved) return;
+    var tg = e.target.closest("[data-tog]");
+    if (tg) { var id = tg.getAttribute("data-tog"); shut[id] = !shut[id]; render(); return; }
+    if (e.target.closest("[data-song]")) return;     // songs.js plays it
+    var lrn = e.target.closest("[data-learn]"); if (lrn) { location.href = lrn.getAttribute("data-learn"); return; }
+    var nd = e.target.closest(".node"), node = nd && find(tree, nd.getAttribute("data-id"));
+    if (e.target.closest("[data-play]") && node) { playNode(node); return; }
+    var im = e.target.closest("[data-slide]");
+    if (im && node) { selId = node.id; openViewer(im.getAttribute("data-deck"), +im.getAttribute("data-slide"), node); return; }
+    if (e.target.closest("[data-more]") && node) { if ((node.c || []).length) { shut[node.id] = false; render(); ensureVisible(node.c[node.c.length - 1]); ensureVisible(node.c[0]); } else showNode(node); return; }
+    if (node && node.song) { Songs.play(node.song.id); return; }
+    if (node) showNode(node);
+  });
+  var pts = {}, pinch = null, drag = null, moved = false;
+  svg.addEventListener("pointerdown", function (e) {
+    pts[e.pointerId] = [e.clientX, e.clientY]; moved = false;
+    var ids = Object.keys(pts);
+    if (ids.length === 2) { var a = pts[ids[0]], c = pts[ids[1]]; pinch = {d: Math.hypot(a[0] - c[0], a[1] - c[1]), k: view.k}; drag = null; }
+    else drag = {x: e.clientX, y: e.clientY, vx: view.x, vy: view.y};
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    var ids = Object.keys(pts), r = stage.getBoundingClientRect();
+    if (pinch && ids.length === 2) { var a = pts[ids[0]], c = pts[ids[1]]; zoomAt(pinch.k * Math.hypot(a[0] - c[0], a[1] - c[1]) / pinch.d, (a[0] + c[0]) / 2 - r.left, (a[1] + c[1]) / 2 - r.top); moved = true; }
+    else if (drag) {
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); }
+      if (moved) { view.x = drag.vx + dx; view.y = drag.vy + dy; apply(); }
+    }
+  });
+  function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = null; if (!Object.keys(pts).length) { drag = null; setTimeout(function () { moved = false; }, 0); } }
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  svg.addEventListener("wheel", function (e) { e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(view.k * Math.exp(-e.deltaY * 0.0018), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  var lastCp = null;
+  window.addEventListener("resize", function () { if (!tree) return; if (compact() !== lastCp) { lastCp = compact(); render(); } fit(false); });
+
+  // ---------- start ----------
+  Promise.all([getJ("/api/ums-mindmap"), getJ("/api/knowledge").catch(function () { return {topics: []}; })]).then(function (r) {
+    MM = r[0];
+    (r[1].topics || []).forEach(function (t) { KN[t.id] = t; });
+    if (!MM.subjects || !MM.subjects[SUBJ]) { stage.insertAdjacentHTML("beforeend", '<div class="empty">No mind map for ' + esc(SUBJ.toUpperCase()) + " yet: it is built from the e-notes downloaded from UMS.</div>"); $("sub").textContent = ""; return; }
+    if (!Object.keys(MM.subjects[SUBJ].units || {}).length) { stage.insertAdjacentHTML("beforeend", '<div class="empty">Nothing posted on UMS for ' + esc(SUBJ.toUpperCase()) + " yet. UMS is checked twice a day, and the slides of anything new appear here as a mind map.</div>"); $("sub").textContent = ""; return; }
+    if (!MM.subjects[SUBJ].units[UNIT]) UNIT = Object.keys(MM.subjects[SUBJ].units).sort(function (a, b) { return (+a || 99) - (+b || 99); })[0];
+    setUnit(UNIT);
+  }).catch(function () {
+    stage.insertAdjacentHTML("beforeend", '<div class="empty">Couldn\'t reach Syllabus Shorts on the Mac. Is it running?</div>'); $("sub").textContent = "";
+  });
+})();
+</script>
+</body>
+</html>

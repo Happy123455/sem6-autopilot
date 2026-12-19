@@ -1,0 +1,4 @@
+// prints the scene starts used by the page
+import puppeteer from 'puppeteer-core'; import path from 'path'; import fs from 'fs';
+const exe = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'].find((p) => fs.existsSync(p));
+const b = await puppeteer.launch({ executablePath: exe, headless: 'new', args: ['--allow-file-access-from-files', '--use-angle=metal'] }); const p = await b.newPage(); await p.goto('file://' + path.resolve('index.html')); await p.waitForFunction(() => window.CUTS && window.sceneReady); await p.evaluate(() => window.sceneReady); const c = await p.evaluate(() => window.CUTS); fs.writeFileSync('cuts.json', JSON.stringify(c)); console.log(c.map((x) => +x.toFixed(2)).join(',')); await b.close();

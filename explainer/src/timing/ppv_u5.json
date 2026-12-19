@@ -1,0 +1,379 @@
+{
+ "video": "ppv_u5",
+ "title": "PPV Unit 5: Valuation",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 828,
+   "beats": [
+    18,
+    221,
+    397,
+    487,
+    634
+   ],
+   "ends": [
+    209,
+    386,
+    475,
+    622,
+    797
+   ],
+   "caps": [
+    "Year twenty. Their daughter has a college seat in the city, so the family decides to sell the house.",
+    "They add up every bill since the plot was bought. ₹14 lakh. That goes on the board.",
+    "Six months later, the fees are on a loan.",
+    "The only offer is ₹9 lakh, from a buyer who knows they're in a hurry.",
+    "So what is a house actually worth? Not what it cost. That's this unit: valuation."
+   ]
+  },
+  {
+   "id": "vpc",
+   "dur": 1205,
+   "beats": [
+    18,
+    193,
+    431,
+    544,
+    708,
+    924
+   ],
+   "ends": [
+    182,
+    420,
+    533,
+    697,
+    913,
+    1175
+   ],
+   "caps": [
+    "Cost is history. It's what was spent, and a buyer today doesn't pay for your history.",
+    "A phone bought for ₹60,000 three years ago won't sell for ₹60,000 now. Nobody asks what you paid.",
+    "Price is what a buyer actually hands over, on the day.",
+    "Value is what the house is worth today, to the people who might buy it or use it.",
+    "Price can land either side of value. A buyer in a hurry pays more; a seller in a hurry gets less.",
+    "Working out that value is a valuer's job. And every valuation carries a date, because value moves and cost doesn't."
+   ]
+  },
+  {
+   "id": "wear",
+   "dur": 1572,
+   "beats": [
+    18,
+    137,
+    392,
+    664,
+    946,
+    1253
+   ],
+   "ends": [
+    126,
+    381,
+    653,
+    935,
+    1242,
+    1541
+   ],
+   "caps": [
+    "The valuer starts with the building, and marks it down twice.",
+    "First, for wear. Twenty years of sun, rain and use have aged it. Value lost to age and wear is depreciation.",
+    "The simplest way to count it takes off the same amount every year, until only the scrap value is left. That's the straight-line method.",
+    "Some things lose the same share every year instead, so they drop fast at first, like a new car. That's the constant percentage method.",
+    "The second markdown is for things that aren't worn at all. Buyers now want an attached bathroom and a separate kitchen. This two-room plan has neither.",
+    "That's obsolescence: value lost to being out of date, not worn out. The factory behind, now running all night, does the same from outside."
+   ]
+  },
+  {
+   "id": "sink",
+   "dur": 1529,
+   "beats": [
+    18,
+    239,
+    469,
+    780,
+    897,
+    972,
+    1244
+   ],
+   "ends": [
+    228,
+    458,
+    768,
+    885,
+    972,
+    1232,
+    1499
+   ],
+   "caps": [
+    "Then the roof. The membrane from Unit 4 lasts fifteen years, so it's due again in year twenty-three.",
+    "With prices rising six percent a year, that's about one and a half lakh. And not a rupee has been saved for it.",
+    "A sinking fund fixes that. Put the same amount aside every year. With its interest, it reaches the replacement cost just as the roof wears out.",
+    "Pause. Starting in year eight, how much a year would it take?",
+    "",
+    "Dividing one and a half lakh by fifteen gives over ten thousand. But the interest does part of the saving, so it's under six thousand.",
+    "It's a recurring deposit with one job. Valuers use the same idea for the whole building, because no building stands for ever."
+   ]
+  },
+  {
+   "id": "types",
+   "dur": 1508,
+   "beats": [
+    18,
+    248,
+    427,
+    628,
+    791,
+    949,
+    1115
+   ],
+   "ends": [
+    237,
+    416,
+    616,
+    779,
+    938,
+    1104,
+    1478
+   ],
+   "caps": [
+    "First the valuer asks: what is this valuation for? The same house has different values for different jobs.",
+    "For an open sale, between a willing buyer and a willing seller, it's the market value.",
+    "In the family's accounts, it's the book value: what it cost, minus the depreciation so far.",
+    "To insure it, it's the replacement value: what it would cost to build again today.",
+    "That ₹9 lakh offer was a distress value: what a seller in a hurry gets.",
+    "The family's memories are sentimental value. No buyer pays for those.",
+    "Two the exam likes to swap. The contractor's old mixer, sold by weight to a scrap dealer: scrap value. Sold as a working mixer to another site: salvage value."
+   ]
+  },
+  {
+   "id": "land",
+   "dur": 1462,
+   "beats": [
+    18,
+    273,
+    482,
+    628,
+    773,
+    971,
+    1046,
+    1300
+   ],
+   "ends": [
+    262,
+    470,
+    617,
+    762,
+    959,
+    1046,
+    1288,
+    1432
+   ],
+   "caps": [
+    "Then the land, and here the news is good. Since the council road came past the plot, land along it has more than doubled.",
+    "Land is valued mostly by where it is: how easy it is to reach, what's nearby, and what's coming.",
+    "Size, shape and nuisances count too. The full list is on screen.",
+    "But one thing can outweigh the rest: who owns the land, and for how long.",
+    "Across the street, a shop plot is going for less than half of what this one is worth. A bargain?",
+    "",
+    "It's leasehold. The buyer only gets the right to use it for the nine years left on its lease. Then it goes back to its owner.",
+    "The family's plot is freehold: theirs outright, with no end date."
+   ]
+  },
+  {
+   "id": "ease",
+   "dur": 1399,
+   "beats": [
+    18,
+    149,
+    359,
+    587,
+    870,
+    1164
+   ],
+   "ends": [
+    138,
+    348,
+    576,
+    858,
+    1153,
+    1368
+   ],
+   "caps": [
+    "The valuer finds one more markdown, in a corner of the yard.",
+    "For twenty years, the neighbour has cut across it to reach the access road. Nobody ever objected.",
+    "Used openly for that long, the path is now the neighbour's legal right. It stays, whoever owns the house.",
+    "A right like that, over someone else's land, is an easement. The land that enjoys it is called dominant; the land that carries it, servient.",
+    "So the same path raises the neighbour's value and lowers ours. Had the family given written permission, it would have stayed a favour, not a right.",
+    "Paths aren't the only kind. A window can earn a right to light and air, and a drain a right to cross."
+   ]
+  },
+  {
+   "id": "rent",
+   "dur": 1214,
+   "beats": [
+    18,
+    179,
+    310,
+    521,
+    751,
+    987
+   ],
+   "ends": [
+    168,
+    298,
+    510,
+    739,
+    975,
+    1184
+   ],
+   "caps": [
+    "So the family changes plan: keep the house, move to the city, and let it out.",
+    "Rent is what a tenant pays for the use of someone else's property.",
+    "First try: ₹12,000 a month, because the hostel down the road makes that from one room of students.",
+    "A year later, the tenant went to the rent controller. This town is under rent control, and here the law caps the rent.",
+    "That cap is the standard rent: a fair return on the money in the land and building, plus the yearly outgoings.",
+    "For this house it came to ₹9,000. Everything above that, for the whole year, went back to the tenant."
+   ]
+  },
+  {
+   "id": "income",
+   "dur": 1147,
+   "beats": [
+    18,
+    158,
+    335,
+    598,
+    803,
+    937
+   ],
+   "ends": [
+    147,
+    324,
+    587,
+    791,
+    926,
+    1117
+   ],
+   "caps": [
+    "The family planned the fees on the whole year's rent, and fell short again.",
+    "That full amount is the gross income: everything the property brings in during a year.",
+    "Out of it come the outgoings, the yearly costs of keeping that income coming. Tax, repairs and insurance are the big three.",
+    "Two are easy to forget: the roof's sinking fund, and the weeks the house stands empty between tenants.",
+    "What's left is the net income, here about ₹80,000 a year.",
+    "It's like a salary. What counts is what reaches your account, not the figure in the offer letter."
+   ]
+  },
+  {
+   "id": "cap",
+   "dur": 1583,
+   "beats": [
+    18,
+    246,
+    321,
+    552,
+    806,
+    1007,
+    1291
+   ],
+   "ends": [
+    235,
+    321,
+    541,
+    795,
+    996,
+    1280,
+    1552
+   ],
+   "caps": [
+    "Now the family can weigh letting against selling. The house earns ₹80,000 a year, clear. What is it worth?",
+    "",
+    "Ask the bank instead: what deposit earns ₹80,000 a year? At Unit 4's 8%, ₹10 lakh.",
+    "So as an investment, the house is worth ten lakh. That's its capitalized value: the money that would earn the same income.",
+    "Ten lakh is twelve and a half years of its net income. That multiplier is the years' purchase.",
+    "A building doesn't earn for ever, though. Part of each year's income has to go to its sinking fund, so the years' purchase comes out a little smaller.",
+    "Nobody works these out by hand. Valuation tables list the years' purchase and the sinking fund for every rate and every life."
+   ]
+  },
+  {
+   "id": "methods",
+   "dur": 1673,
+   "beats": [
+    18,
+    231,
+    513,
+    792,
+    987,
+    1119,
+    1319
+   ],
+   "ends": [
+    220,
+    502,
+    781,
+    975,
+    1108,
+    1308,
+    1642
+   ],
+   "caps": [
+    "The valuer's final figure comes from more than one method. If two or three agree, it can be trusted.",
+    "First, comparison: what similar houses nearby actually sold for, like the neighbour's last year, adjusted for size and age.",
+    "Second, land and building: the land by comparison, plus what the building would cost to build today, minus its depreciation.",
+    "Third, for property that earns rent, the rental method: net income times years' purchase.",
+    "All three land between ten and eleven lakh. Not fourteen.",
+    "Other property needs other methods. The hostel is a business, so it's valued on its profits.",
+    "The farmland behind is valued on what its crops earn each year. Once it's cut into plots, on what the plots will sell for, minus the cost of developing them."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1979,
+   "beats": [
+    18,
+    180,
+    321,
+    526,
+    658,
+    790,
+    930,
+    1111,
+    1330,
+    1420,
+    1521,
+    1712,
+    1802
+   ],
+   "ends": [
+    168,
+    310,
+    515,
+    646,
+    779,
+    918,
+    1100,
+    1319,
+    1420,
+    1510,
+    1700,
+    1802,
+    1948
+   ],
+   "caps": [
+    "The family kept the house. The rent pays the fees, and the land keeps climbing.",
+    "Here's the whole unit, with the exact figures for your MCQs.",
+    "Cost is what was spent. Value is what it's worth today, and a valuation always has a date.",
+    "Depreciation is wear. Obsolescence is being out of date.",
+    "A sinking fund saves, with interest, for the day something wears out.",
+    "Net income times years' purchase is the capitalized value.",
+    "Easements and leases move land values. And value every property more than one way.",
+    "Quick check. A house earns ₹50,000 a year, clear, and the bank pays 10%. What is it worth?",
+    "",
+    "₹5 lakh: the deposit that would earn the same.",
+    "An old mixer is sold, still working, to another site. Scrap value or salvage value?",
+    "",
+    "Salvage: it's sold to be used again, as it is. That's PPV complete."
+   ]
+  }
+ ]
+}

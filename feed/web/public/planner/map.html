@@ -1,0 +1,694 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Semester 6 Syllabus Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; each subject is a "drawing sheet" opened by an engineering title block. */
+:root {
+  --bg: #f1f3f1;
+  --surface: #ffffff;
+  --ink: #1d2226;
+  --muted: #59636a;
+  --line: #d3d8d5;
+  --accent: #2a5d8f;
+  --accent-soft: #e2ebf4;
+  --ok: #2b7149;
+  --ok-soft: #e0f0e6;
+  --warn: #8a5f00;
+  --warn-soft: #f9eed3;
+  --star: #b3261e;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181b; --surface: #1c2125; --ink: #e6e9eb; --muted: #9ba5ac; --line: #2f373c;
+    --accent: #82b2e2; --accent-soft: #1e3144; --ok: #6cc596; --ok-soft: #183026;
+    --warn: #e2b55c; --warn-soft: #382d15; --star: #f2837a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181b; --surface: #1c2125; --ink: #e6e9eb; --muted: #9ba5ac; --line: #2f373c;
+  --accent: #82b2e2; --accent-soft: #1e3144; --ok: #6cc596; --ok-soft: #183026;
+  --warn: #e2b55c; --warn-soft: #382d15; --star: #f2837a; color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 700; letter-spacing: 0.005em; }
+h2 { font-size: 1.65rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* Header */
+.top { padding-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lead { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.86rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Status pills */
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.star { color: var(--star); font-weight: 600; }
+
+/* Summary table */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td a { font-weight: 500; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Weekly timetable (Batch 2) */
+table.week { min-width: 760px; table-layout: fixed; font-size: 0.84rem; }
+table.week th, table.week td { padding: 8px 8px; border-left: 1px solid var(--line); }
+table.week th:first-child, table.week td:first-child { border-left: 0; width: 76px; }
+table.week td.t { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+table.week td.c { border-left: 3px solid var(--sc, var(--line)); }
+table.week td.c b { display: block; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.2; }
+table.week td.c span { display: block; color: var(--muted); font-size: 0.76rem; line-height: 1.35; }
+table.week td.c em { font-style: normal; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sc); }
+table.week td.free { color: var(--muted); font-size: 0.78rem; }
+table.week tr.brk td { background: var(--bg); color: var(--muted); font-size: 0.74rem; padding: 4px 8px; text-align: center; }
+table.week tr.brk td.t { text-align: left; }
+.c.drcs { --sc: #2a78d6; } .c.ppv { --sc: #eb6834; } .c.bad { --sc: #1baf7a; } .c.bum { --sc: #c98500; }
+.c.es { --sc: #e05a8c; } .c.sw { --sc: #6b7780; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--sc); margin-right: 6px; vertical-align: -1px; }
+
+/* Subject sheet */
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; scroll-margin-top: 16px; }
+.sheet-head { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 8px; }
+.sheet-head .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.sheet-head .note { color: var(--muted); font-size: 0.93rem; max-width: 64ch; }
+
+.titleblock { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
+.titleblock div { padding: 8px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.titleblock div:last-child { border-right: 0; }
+.titleblock dt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.titleblock dd { margin: 0; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.sheet-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 22px; }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+ol.units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+ol.units li { border-bottom: 1px solid var(--line); }
+ol.units label { display: grid; grid-template-columns: 22px 2.4rem 1fr; gap: 10px; padding: 12px 2px; cursor: pointer; align-items: start; }
+ol.units input { margin: 4px 0 0; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.u-no { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.u-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.u-title { font-weight: 600; }
+.u-desc { color: var(--muted); font-size: 0.92rem; }
+li.done .u-title { text-decoration: line-through; text-decoration-color: var(--muted); }
+
+ol.units.expected label { grid-template-columns: 2.4rem 1fr; cursor: default; }
+
+ul.plain { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+ul.plain li::marker { color: var(--muted); }
+.books li span { color: var(--muted); }
+
+.codes { display: flex; flex-wrap: wrap; gap: 8px; }
+.codes span { font-family: var(--font-mono); font-size: 0.8rem; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+
+.links-inline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.material-note { color: var(--muted); font-size: 0.9rem; }
+.callout { border: 1px dashed var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 12px 14px; font-size: 0.92rem; color: var(--ink); }
+
+/* Footer sections */
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.sources ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.fine { color: var(--muted); font-size: 0.85rem; }
+/* link to the unit's mind map (unitmap.html), under each DRCS unit */
+a.umap { display: inline-block; margin: -6px 0 10px calc(22px + 2.4rem + 20px); font-size: 0.85rem; font-weight: 500; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+@media (max-width: 640px) { a.umap { margin-left: calc(20px + 2rem + 16px); } }
+/* faculty e-notes from UMS, under each unit (filled in by the script at the end) */
+ul.enotes { list-style: none; margin: -4px 0 12px calc(22px + 2.4rem + 20px); padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+ul.enotes a { font-weight: 500; text-decoration: none; }
+ul.enotes a::before { content: "PDF"; font-family: var(--font-mono); font-size: 0.68rem; padding: 1px 5px; margin-right: 7px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); vertical-align: 1px; }
+ul.enotes a[data-ext="pptx"]::before, ul.enotes a[data-ext="ppt"]::before { content: "PPT"; }
+ul.enotes .fine { margin-left: 6px; }
+ul.enotes .said { display: block; color: var(--muted); font-size: 0.85rem; }
+/* subjects whose units come from UMS itself (BAD, BUM, Entrepreneurship): one group per unit */
+.ums-unit { margin: 14px 0 0; }
+.ums-unit h4 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.ums-unit h4 a.umap { margin: 0; }
+.ums-unit ul.enotes { margin: 0; }
+p.umaps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 10px 0 0; font-size: 0.9rem; }
+p.umaps span { color: var(--muted); margin-right: 2px; }
+p.umaps a.umap { margin: 0; }
+.u-desc i { font-style: normal; color: var(--muted); white-space: nowrap; }
+@media (max-width: 640px) { ul.enotes { margin-left: calc(20px + 2rem + 16px); } }
+
+@media (max-width: 520px) {
+  .sheet-head, .sheet-body { padding-left: 16px; padding-right: 16px; }
+  ol.units label { grid-template-columns: 20px 2rem 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Darshan University · B.Tech Civil · Semester 6</div>
+    <h1>Semester 6 Syllabus Map</h1>
+    <p class="lead">Five subjects and a software training, from the class timetable (division CV-6, from 7 December 2026). You are in Batch 2 and take the architecture-side electives: Basic Architectural Design and Building Utilities Management.</p>
+    <div class="legend">
+      <span><span class="pill ok">Published</span> Topics from Darshan's study-material page (earlier GTU version)</span>
+      <span><span class="pill ok">From faculty</span> Units from your faculty's own slides on UMS</span>
+      <span><span class="pill warn">Expected</span> No public syllabus; likely topics only</span>
+      <span><span class="star">*</span> Darshan's own industry-oriented subject</span>
+    </div>
+  </header>
+
+  <section class="block" aria-labelledby="overview-h">
+    <h3 id="overview-h">Your subjects</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Code</th><th>Slot</th><th>Faculty</th><th>Per week</th><th class="num">Credits</th><th>Syllabus</th><th class="num">Units</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="c drcs" href="#drcs"><span class="swatch"></span>Design of Reinforced Concrete Structure</a></td><td class="num">2301CV601</td><td>Compulsory</td><td>DKJ, DDH</td><td>4 lect + 2 tut</td><td class="num">6</td><td><span class="pill ok">Published</span></td><td class="num">5</td></tr>
+          <tr><td><a class="c ppv" href="#ppv"><span class="swatch"></span>Professional Practice and Valuation</a></td><td class="num">2301CV602</td><td>Compulsory</td><td>CSR</td><td>3 lect + 1 tut</td><td class="num">5</td><td><span class="pill ok">Published</span></td><td class="num">7</td></tr>
+          <tr><td><a class="c bad" href="#bad"><span class="swatch"></span>Basic Architectural Design</a> <span class="star">*</span></td><td class="num">2301CV621</td><td>Prof. Elective II</td><td>SGG</td><td>3 lect + 1 tut</td><td class="num">~5</td><td><span class="pill warn">Expected</span></td><td class="num">–</td></tr>
+          <tr><td><a class="c bum" href="#bum"><span class="swatch"></span>Building Utilities Management</a></td><td class="num">2301CV631</td><td>Prof. Elective III</td><td>MAJ</td><td>3 lect + 1 tut</td><td class="num">~5</td><td><span class="pill ok">From faculty</span></td><td class="num">5</td></tr>
+          <tr><td><a class="c es" href="#es"><span class="swatch"></span>Entrepreneurship</a></td><td class="num">2301MN522</td><td>Compulsory</td><td>DMD</td><td>3 lect</td><td class="num">~3</td><td><span class="pill ok">From faculty</span></td><td class="num">5</td></tr>
+          <tr><td><span class="c sw"><span class="swatch"></span>Software</span> Training</td><td class="num">–</td><td>Batch 2, Monday</td><td>SGG</td><td>2 hours</td><td class="num">–</td><td>–</td><td class="num">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Not yours: Highway Construction Technology (2301CV623) runs in the same slots as Basic Architectural Design, and Traffic Engineering and Transportation Planning (2301CV634) in the same slots as Building Utilities Management. IoT &amp; Applications is not on the timetable. Construction Equipment and Techniques (2501CV611) and Construction Contracting and Billing (2501CV612) are optional extra subjects you did not choose; they fill Saturday and Wednesday afternoon. Tick off units as you finish them; ticks are saved in this browser only. Credits for DRCS and PPV are from the syllabus PDFs, where credits = lecture + tutorial hours a week; the ~ values are guesses with the same rule from the timetable hours.</p>
+  </section>
+
+  <section class="block" aria-labelledby="week-h">
+    <h3 id="week-h">Your week · Batch 2</h3>
+    <div class="table-scroll">
+      <table class="week">
+        <thead>
+          <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="t">07:45<br>08:40</td>
+            <td class="c ppv"><b>PPV</b><span>G-304 · CSR</span></td>
+            <td class="c ppv"><b>PPV</b><span>G-304 · CSR</span></td>
+            <td class="c drcs"><b>DRCS</b><span>G-302 · DKJ</span></td>
+            <td class="c ppv"><b>PPV</b><span>G-304 · CSR</span></td>
+            <td class="c bad"><b>BAD</b><span>G-304 · SGG</span></td></tr>
+          <tr><td class="t">08:40<br>09:35</td>
+            <td class="c bum"><b>BUM</b><span>G-304 · MAJ</span></td>
+            <td class="c bum"><b>BUM</b><span>G-304 · MAJ</span></td>
+            <td class="c drcs"><b>DRCS</b><span>G-302 · DKJ</span></td>
+            <td class="c bad"><b>BAD</b><span>G-304 · SGG</span></td>
+            <td class="c bad"><b>BAD</b><span>G-304 · SGG</span></td></tr>
+          <tr class="brk"><td class="t">09:35</td><td colspan="5">Break</td></tr>
+          <tr><td class="t">09:50<br>10:40</td>
+            <td class="c sw" rowspan="2"><b>Software Training</b><span>G-204 · SGG</span><em>2 hours</em></td>
+            <td class="c drcs"><b>DRCS</b><span>G-304 · DDH</span></td>
+            <td class="c drcs" rowspan="2"><b>DRCS</b><span>G-304 · DDH</span><em>Tutorial · 100 min</em></td>
+            <td class="c es"><b>ES</b><span>G-304 · DMD</span></td>
+            <td class="c es"><b>ES</b><span>G-304 · DMD</span></td></tr>
+          <tr><td class="t">10:40<br>11:30</td>
+            <td class="c drcs"><b>DRCS</b><span>G-304 · DDH</span></td>
+            <td class="c bum"><b>BUM</b><span>G-304 · MAJ</span></td>
+            <td class="c es"><b>ES</b><span>G-304 · DMD</span></td></tr>
+          <tr class="brk"><td class="t">11:30</td><td colspan="5">Break</td></tr>
+          <tr><td class="t">12:10<br>13:00</td>
+            <td class="c bum" rowspan="2"><b>BUM</b><span>G-304 · MAJ</span><em>Tutorial · 100 min</em></td>
+            <td class="c drcs" rowspan="2"><b>DRCS</b><span>G-302 · DDH</span><em>Tutorial · 100 min</em></td>
+            <td class="free">Free</td>
+            <td class="c ppv" rowspan="2"><b>PPV</b><span>G-304 · CSR</span><em>Tutorial · 100 min</em></td>
+            <td class="c bad" rowspan="2"><b>BAD</b><span>G-304 · SGG</span><em>Tutorial · 100 min</em></td></tr>
+          <tr><td class="t">13:00<br>13:50</td>
+            <td class="free">Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Lectures unless marked. The free periods are when Batch 1 has its tutorials, the other electives have their lab, or (Wednesday afternoon) the optional extra subjects run. Saturday is left out: it only has those optional subjects. Faculty: CSR Chintan S Teacher A · DDH Deepkumar D Teacher B · DKJ Teacher C · DMD Dhruval M Teacher D · MAJ Maulik A Teacher E · SGG Sagar G Teacher F.</p>
+  </section>
+
+  <!-- 1. DRCS -->
+  <article class="sheet" id="drcs" data-subject="drcs">
+    <div class="sheet-head">
+      <div class="row">
+        <h2>Design of Reinforced Concrete Structure</h2>
+        <span class="pill ok">Published</span>
+      </div>
+      <p class="note">This is the second part of the Elementary Structural Design you studied in Semester 5. It moves from single members to whole structures: a full building, retaining walls, water tanks and flat slabs.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Slot</dt><dd>Compulsory</dd></div>
+      <div><dt>Code</dt><dd>2301CV601</dd></div>
+      <div><dt>L–T–P</dt><dd>4–2–0</dd></div>
+      <div><dt>Credits</dt><dd>6</dd></div>
+      <div><dt>Marks</dt><dd>100</dd></div>
+    </dl>
+    <div class="sheet-body">
+      <div data-songs="drcs"></div>
+      <div class="block">
+        <div class="block-head"><h3>Modules</h3><span class="progress" data-progress></span></div>
+        <ol class="units">
+          <li><label><input type="checkbox" id="drcs-1"><span class="u-no">M1</span><span class="u-text"><span class="u-title">Building layout and design</span><span class="u-desc">Loads as per IS, how loads flow, wind and seismic lateral loads, load combinations, structural layout guidelines. Full analysis, design and ductile detailing of a G+3 RC framed residential or commercial building.</span></span></label><a class="umap" href="unitmap.html?s=drcs&amp;u=1">🧠 Mind map of the unit</a></li>
+          <li><label><input type="checkbox" id="drcs-2"><span class="u-no">M2</span><span class="u-text"><span class="u-title">Retaining walls</span><span class="u-desc">Types and behaviour, stability criteria, design and detailing of cantilever and counterfort walls for different ground conditions.</span></span></label><a class="umap" href="unitmap.html?s=drcs&amp;u=2">🧠 Mind map of the unit</a></li>
+          <li><label><input type="checkbox" id="drcs-3"><span class="u-no">M3</span><span class="u-text"><span class="u-title">Water tanks</span><span class="u-desc">Classification, permissible stresses, code provisions. Circular and rectangular underground tanks. Elevated Intze tank with frame or shaft staging and foundation, including earthquake and wind effects.</span></span></label><a class="umap" href="unitmap.html?s=drcs&amp;u=3">🧠 Mind map of the unit</a></li>
+          <li><label><input type="checkbox" id="drcs-4"><span class="u-no">M4</span><span class="u-text"><span class="u-title">Flat slabs</span><span class="u-desc">Direct design method, moments in column and middle strips, moment and shear transfer to columns, one-way and two-way shear checks, limits of the direct method, introduction to the equivalent frame method.</span></span></label><a class="umap" href="unitmap.html?s=drcs&amp;u=4">🧠 Mind map of the unit</a></li>
+          <li><label><input type="checkbox" id="drcs-5"><span class="u-no">M5</span><span class="u-text"><span class="u-title">Earthquake-resistant design of buildings</span><span class="u-desc">Design philosophy, capacity design, the four virtues (strength, stiffness, ductility, configuration), irregularities, torsionally coupled and uncoupled systems, seismic coefficient method, ductile detailing to IS 13920.</span></span></label><a class="umap" href="unitmap.html?s=drcs&amp;u=5">🧠 Mind map of the unit</a></li>
+        </ol>
+      </div>
+      <div class="block">
+        <h3>IS codes you will use</h3>
+        <div class="codes"><span>IS 456:2000</span><span>IS 875 (Parts 1–3)</span><span>IS 1893 (Part 1)</span><span>IS 13920</span><span>IS 3370</span></div>
+      </div>
+      <div class="block">
+        <h3>Reference books</h3>
+        <ul class="plain books">
+          <li>Illustrated Design of Reinforced Concrete Buildings <span>· S. R. Karve and V. L. Shah · Structures Publishers</span></li>
+          <li>Advanced Reinforced Concrete Design <span>· N. Krishna Raju · CBS Publishers</span></li>
+          <li>Reinforced Concrete Design <span>· S. Unnikrishna Pillai and Devdas Menon · Tata McGraw Hill</span></li>
+          <li>Reinforced Concrete, Vol. I and II <span>· H. J. Shah · Charotar Publishing</span></li>
+          <li>R.C.C. Design <span>· B. C. Punmia · Laxmi Publications</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>By the end you should be able to</h3>
+        <ul class="plain">
+          <li>Assess loads, prepare a layout, and analyse, design and detail an RC framed building up to G+3.</li>
+          <li>Identify typical failure modes of RC buildings, retaining walls, water tanks, flat slabs and prestressed sections.</li>
+          <li>Apply current Indian code requirements to analysis and design.</li>
+          <li>Design and detail retaining walls, water tanks and flat slabs.</li>
+          <li>Apply earthquake-resistant design concepts to a building.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. PPV -->
+  <article class="sheet" id="ppv" data-subject="ppv">
+    <div class="sheet-head">
+      <div class="row">
+        <h2>Professional Practice and Valuation</h2>
+        <span class="pill ok">Published</span>
+      </div>
+      <p class="note" data-with-ums="ppv" hidden>Estimating, specifications and rate analysis, construction economics, and valuation of land and buildings.</p>
+      <p class="note" data-until-ums="ppv">The money and paperwork side of civil engineering: measuring quantities, writing specifications, working out rates, handling contracts and tenders, and valuing land and buildings.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Slot</dt><dd>Compulsory</dd></div>
+      <div><dt>Code</dt><dd>2301CV602</dd></div>
+      <div><dt>L–T–P</dt><dd>3–2–0</dd></div>
+      <div><dt>Credits</dt><dd>5</dd></div>
+      <div><dt>Marks</dt><dd>100</dd></div>
+    </dl>
+    <div class="sheet-body">
+      <div class="block" data-with-ums="ppv" hidden>
+        <div class="block-head"><h3>Units</h3><span class="progress" data-progress></span></div>
+        <ol class="units">
+          <li data-unit="1"><label><input type="checkbox" id="ppv-u1"><span class="u-no">U1</span><span class="u-text"><span class="u-title">Introduction to estimation</span><span class="u-desc">Definition, measurement units, types of approximate estimates, estimation terminology, accuracy and deductions as per IS 1200. Detailed estimates by the centre line and long wall–short wall methods; measurement sheet and abstract sheet. <i>12 h · 20%</i></span></span></label><a class="umap" href="unitmap.html?s=ppv&amp;u=1">🧠 Mind map of the unit</a></li>
+          <li data-unit="2"><label><input type="checkbox" id="ppv-u2"><span class="u-no">U2</span><span class="u-text"><span class="u-title">Quantities of structural elements</span><span class="u-desc">Quantities of foundation, column, beam, slab, staircase and lintel. Reinforcement quantity and bar bending schedule. Cutting and filling for road and canal work, asphalt road, culvert. <i>8 h · 20%</i></span></span></label><a class="umap" href="unitmap.html?s=ppv&amp;u=2">🧠 Mind map of the unit</a></li>
+          <li data-unit="3"><label><input type="checkbox" id="ppv-u3"><span class="u-no">U3</span><span class="u-text"><span class="u-title">Specification and rate analysis</span><span class="u-desc">Specification: definition, objectives, importance, types, drafting general and detailed specifications of materials and works. Rate analysis: factors affecting it, overheads, schedule of rates, manpower and materials for a given quantity, rates for civil work items. <i>8 h · 20%</i></span></span></label><a class="umap" href="unitmap.html?s=ppv&amp;u=3">🧠 Mind map of the unit</a></li>
+          <li data-unit="4"><label><input type="checkbox" id="ppv-u4"><span class="u-no">U4</span><span class="u-text"><span class="u-title">Construction economics</span><span class="u-desc">Economic decision making, time value of money, cash flow diagram, comparing alternatives by equivalence, effect of taxation and of inflation, evaluating public projects, benefit cost ratio. <i>6 h · 20%</i></span></span></label><a class="umap" href="unitmap.html?s=ppv&amp;u=4">🧠 Mind map of the unit</a></li>
+          <li data-unit="5"><label><input type="checkbox" id="ppv-u5"><span class="u-no">U5</span><span class="u-text"><span class="u-title">Valuation</span><span class="u-desc">Value, price and cost; depreciation, sinking fund, obsolescence; types of value and factors affecting it; rent and standard rent; leasehold and freehold; gross income, outgoings, net income; capitalised value and years' purchase; valuation tables; easements; methods of valuing buildings and land. <i>11 h · 20%</i></span></span></label><a class="umap" href="unitmap.html?s=ppv&amp;u=5">🧠 Mind map of the unit</a></li>
+        </ol>
+      </div>
+      <div class="block" data-until-ums="ppv">
+        <div class="block-head"><h3>Modules</h3><span class="progress" data-progress></span></div>
+        <ol class="units">
+          <li><label><input type="checkbox" id="ppv-1"><span class="u-no">M1</span><span class="u-text"><span class="u-title">Areas and volumes</span><span class="u-desc">Cylinder, cone, frustum of cone and pyramid, sector and segment of a circle, sphere and its segment, ellipse. Units of measurement.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-2"><span class="u-no">M2</span><span class="u-text"><span class="u-title">Estimates</span><span class="u-desc">Types of estimates and methods of taking quantities. IS 1200 rules for measurement and deductions. Quantity sheet for residential, commercial and industrial buildings. Market rates, schedule of rates, abstract sheet and estimated cost.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-3"><span class="u-no">M3</span><span class="u-text"><span class="u-title">Specifications</span><span class="u-desc">Importance and types of specifications, care in drafting, writing general and detailed specifications for civil work items.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-4"><span class="u-no">M4</span><span class="u-text"><span class="u-title">Rate analysis</span><span class="u-desc">Task work, labour and material needed for a given quantity, current wages, material prices and equipment hire. Rates for items such as 10 m² plaster, 10 m³ of 1:2:4 PCC and RCC, and 10 m³ brickwork.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-5"><span class="u-no">M5</span><span class="u-text"><span class="u-title">Contracts</span><span class="u-desc">Legal requirements of a valid contract, types of contract, conditions of contract, subcontracts, disputes and arbitration.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-6"><span class="u-no">M6</span><span class="u-text"><span class="u-title">Tenders and tender notice</span><span class="u-desc">Bidding and prequalification, drafting a tender notice, bid submission, analysing and accepting tenders, letter of intent, work order, agreement.</span></span></label></li>
+          <li><label><input type="checkbox" id="ppv-7"><span class="u-no">M7</span><span class="u-text"><span class="u-title">Valuation</span><span class="u-desc">Value, price and cost. Depreciation, sinking fund, rent and standard rent, years' purchase, valuation tables. Easements and their effect on value. Methods of valuing land and buildings.</span></span></label></li>
+        </ol>
+        <p class="umaps"><span>🧠 Mind maps of the units in the 2301CV602 syllabus:</span><a class="umap" href="unitmap.html?s=ppv&amp;u=1">U1 · Introduction to estimation</a><a class="umap" href="unitmap.html?s=ppv&amp;u=2">U2 · Quantities of structural elements</a><a class="umap" href="unitmap.html?s=ppv&amp;u=3">U3 · Specification and rate analysis</a><a class="umap" href="unitmap.html?s=ppv&amp;u=4">U4 · Construction economics</a><a class="umap" href="unitmap.html?s=ppv&amp;u=5">U5 · Valuation</a></p>
+      </div>
+      <div class="block" data-until-ums="ppv">
+        <h3>Presentations from Darshan</h3>
+        <ul class="plain">
+          <li><a href="https://drive.google.com/file/d/1MJBVHDxL5BBmUkVBdXkWq6jk2v6mP2OS" target="_blank" rel="noopener">Unit 1 · Computation of Areas &amp; Volumes</a></li>
+          <li><a href="https://drive.google.com/file/d/1k0wI_kx3srtWYLMTlOUG0En_QafKeE7J" target="_blank" rel="noopener">Unit 2 · Estimates</a></li>
+          <li><a href="https://drive.google.com/file/d/1u_HE712lfWKko83qqvWfKmmONMrbRV4p" target="_blank" rel="noopener">Unit 4 · Rate Analysis</a></li>
+          <li><a href="https://drive.google.com/file/d/1PYpVcfHYGfA3_78oIy49seeGhuhIZV1P" target="_blank" rel="noopener">Unit 5 · Contracts</a></li>
+          <li><a href="https://drive.google.com/file/d/1jXJ_jY5QdFlVTdTiN_Akd8qw_VxeTpVV" target="_blank" rel="noopener">Unit 6 · Tender &amp; Tender Notice</a></li>
+          <li><a href="https://drive.google.com/file/d/1mXqYdzz5hyYd5ALYc19cCchbHrTNsQrK" target="_blank" rel="noopener">Unit 7 · Valuation</a></li>
+        </ul>
+        <p class="material-note">No slides are posted for Unit 3, Specifications. Posted 2020.</p>
+      </div>
+      <div class="block" data-until-ums="ppv">
+        <h3>Formats and notes from Darshan</h3>
+        <ul class="links-inline">
+          <li><a href="https://drive.google.com/file/d/1fLYN_8xWpd8Ad58-8aMCjobDdn73bIRk" target="_blank" rel="noopener">Quantity Sheet</a></li>
+          <li><a href="https://drive.google.com/file/d/1vroEOiALq-f8sbEv8F4pABucjADqBp5C" target="_blank" rel="noopener">Abstract Sheet</a></li>
+          <li><a href="https://drive.google.com/file/d/1qqZOCEgX7LHfZRi2G6AmqSdoyMFUaKyP" target="_blank" rel="noopener">Rate Analysis Format</a></li>
+          <li><a href="https://drive.google.com/file/d/1B_D696Sa_7LA8_klcUS67nrnBLGKO5wB" target="_blank" rel="noopener">Bar Bending Schedule</a></li>
+          <li><a href="https://drive.google.com/file/d/12tmrRQ-KfhW9qHI8JEKVzJkMVVWbPTeQ" target="_blank" rel="noopener">Unit Conversion (e-note)</a></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>IS code you will use</h3>
+        <div class="codes"><span>IS 1200</span></div>
+      </div>
+      <div class="block" data-with-ums="ppv" hidden>
+        <h3>Reference books</h3>
+        <ul class="plain books">
+          <li>Elements of Estimating and Costing (Professional Practice) <span>· S. C. Rangwala · Charotar Publication</span></li>
+          <li>Estimating and Costing in Civil Engineering <span>· B. N. Dutta · CBS Publishers</span></li>
+          <li>Textbook of Estimates and Costing (Civil Engg.) <span>· G. S. Birdi · Dhanpat Rai and Sons</span></li>
+          <li>Elements of Valuation of Immovable Properties <span>· R. K. Gandhi · Kirit P. Budhbhatti</span></li>
+          <li>Valuation of Real Properties <span>· S. C. Rangwala · Charotar Publication</span></li>
+        </ul>
+      </div>
+      <div class="block" data-until-ums="ppv">
+        <h3>Reference books</h3>
+        <ul class="plain books">
+          <li>Estimating and Costing <span>· S. C. Rangwala · Charotar Publishing House</span></li>
+          <li>Textbook of Estimating &amp; Costing <span>· G. S. Birdi · Dhanpat Rai and Sons</span></li>
+          <li>Estimating, Costing, Specification and Valuation <span>· M. Chakraborti</span></li>
+          <li>Professional Practice and Valuation <span>· A. S. Kotadia · Mahajan Publication</span></li>
+        </ul>
+      </div>
+      <div class="block" data-with-ums="ppv" hidden>
+        <h3>By the end you should be able to</h3>
+        <ul class="plain">
+          <li>Make approximate and detailed estimates of civil engineering structures.</li>
+          <li>Work out material quantities for foundation, column, beam, slab, staircase and lintel.</li>
+          <li>Analyse rates of civil work items from market rates and the schedule of rates.</li>
+          <li>Compare construction project alternatives by equivalence methods.</li>
+          <li>Work out depreciation and the value of real estate.</li>
+        </ul>
+      </div>
+      <div class="block" data-until-ums="ppv">
+        <h3>By the end you should be able to</h3>
+        <ul class="plain">
+          <li>Work out the estimated cost of a proposed civil engineering structure, and the value of an existing one.</li>
+          <li>Use software to work out quantities of civil work items.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. BAD -->
+  <article class="sheet" id="bad" data-subject="bad">
+    <div class="sheet-head">
+      <div class="row">
+        <h2>Basic Architectural Design <span class="star">*</span></h2>
+        <span class="pill warn">Expected</span>
+      </div>
+      <p class="note">Darshan marks this as one of its own industry-oriented subjects, so no other university has the same course and there is no public syllabus. It follows Theory of Architecture from Semester 5 (Professional Elective I). Your choice for this slot; the other option is Highway Construction Technology (2301CV623).</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Slot</dt><dd>Prof. Elective II</dd></div>
+      <div><dt>Code</dt><dd>2301CV621</dd></div>
+      <div><dt>Faculty</dt><dd>Sagar G Teacher F</dd></div>
+      <div><dt>Per week</dt><dd>3 lect + 1 tut</dd></div>
+      <div><dt>Credits</dt><dd>~5 (guess)</dd></div>
+    </dl>
+    <div class="sheet-body">
+      <p class="callout">These topics are a likely outline, not the official syllabus. Replace them with the real units once you get the PDF.</p>
+      <div class="block">
+        <h3>Likely topics</h3>
+        <ol class="units expected">
+          <li><label><span class="u-no">·</span><span class="u-text"><span class="u-title">Elements and principles of design</span><span class="u-desc">Point, line, plane, form, colour and texture; balance, proportion, scale, rhythm and hierarchy.</span></span></label></li>
+          <li><label><span class="u-no">·</span><span class="u-text"><span class="u-title">Form, space and order</span><span class="u-desc">How spaces are defined, organised and connected.</span></span></label></li>
+          <li><label><span class="u-no">·</span><span class="u-text"><span class="u-title">Human scale and space standards</span><span class="u-desc">Anthropometry, furniture sizes, minimum room sizes and circulation.</span></span></label></li>
+          <li><label><span class="u-no">·</span><span class="u-text"><span class="u-title">Planning small buildings</span><span class="u-desc">Functional zoning, orientation, light and ventilation, design brief to plan.</span></span></label></li>
+          <li><label><span class="u-no">·</span><span class="u-text"><span class="u-title">Architectural drawing and presentation</span><span class="u-desc">Plans, elevations, sections, views and presentation sheets.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="block" data-until-ums="bad">
+        <h3>Closest slides from Darshan</h3>
+        <p class="material-note">There are no slides for this subject. These building-planning decks from Darshan's Building and Town Planning page cover related ground (posted 2021).</p>
+        <ul class="plain">
+          <li><a href="https://drive.google.com/file/d/1ISVsKyrla2yYjDvJgbgRpS93PdXPyjB5" target="_blank" rel="noopener">Introduction to Building Planning</a></li>
+          <li><a href="https://drive.google.com/file/d/1EFUoPApvhL9yFn6YO87OVBUsE4uUd1kW" target="_blank" rel="noopener">Principles of Planning</a></li>
+          <li><a href="https://drive.google.com/file/d/1D74v2TAa_-YYR0B9LCKUjA_kdj1xLxNg" target="_blank" rel="noopener">Building Bye-laws</a></li>
+          <li><a href="https://drive.google.com/file/d/1-K0smC49v-SubnMJl-dGq-v25633Wf3b" target="_blank" rel="noopener">Planning of Building</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. BUM -->
+  <article class="sheet" id="bum" data-subject="bum">
+    <div class="sheet-head">
+      <div class="row">
+        <h2>Building Utilities Management</h2>
+        <span class="pill ok">From faculty</span>
+      </div>
+      <p class="note">Covers the permanently installed equipment and internal systems that keep a building working, safe and comfortable. Units, hours and weightage are from the course content in your faculty's Unit 1 slides. Your choice for this slot; the other option is Traffic Engineering and Transportation Planning (2301CV634).</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Slot</dt><dd>Prof. Elective III</dd></div>
+      <div><dt>Code</dt><dd>2301CV631</dd></div>
+      <div><dt>Faculty</dt><dd>Maulik A Teacher E</dd></div>
+      <div><dt>Per week</dt><dd>3 lect + 1 tut</dd></div>
+      <div><dt>Credits</dt><dd>~5 (guess)</dd></div>
+      <div><dt>Hours</dt><dd>45</dd></div>
+    </dl>
+    <div class="sheet-body">
+      <div class="block">
+        <div class="block-head"><h3>Units</h3><span class="progress" data-progress></span></div>
+        <ol class="units">
+          <li data-unit="1"><label><input type="checkbox" id="bum-1"><span class="u-no">U1</span><span class="u-text"><span class="u-title">Introduction</span><span class="u-desc">Concept, types of building services, importance of repairing building services, costs related to their maintenance and repair. <i>8 h · 20%</i></span></span></label></li>
+          <li data-unit="2"><label><input type="checkbox" id="bum-2"><span class="u-no">U2</span><span class="u-text"><span class="u-title">Electrical services</span><span class="u-desc">Types of electrical wiring, building accessories for the electrical system, electrical layout preparation and general selection criteria, installation. Control and safety devices: fuse, circuit breakers, lightning arresters. Heavy-load items: installation and wiring. Architectural aspect of lighting. <i>10 h · 20%</i></span></span></label></li>
+          <li data-unit="3"><label><input type="checkbox" id="bum-3"><span class="u-no">U3</span><span class="u-text"><span class="u-title">Plumbing, drainage and fire safety services</span><span class="u-desc">Types of plumbing materials, storage and distribution of water in buildings, layout of the plumbing system, test and use criteria. Drainage system: components, types and design concept. Fire safety system: concept and requirement criteria. <i>10 h · 20%</i></span></span></label></li>
+          <li data-unit="4"><label><input type="checkbox" id="bum-4"><span class="u-no">U4</span><span class="u-text"><span class="u-title">Mechanical services</span><span class="u-desc">Types of services, installation requirements for elevators, inspection criteria, layout preparation, installation of escalators in commercial buildings. Heating, ventilation and air-conditioning system: planning and designing. <i>9 h · 20%</i></span></span></label></li>
+          <li data-unit="5"><label><input type="checkbox" id="bum-5"><span class="u-no">U5</span><span class="u-text"><span class="u-title">Building security and automation</span><span class="u-desc">CCTV system design and installation criteria, types of security systems, sensors and installation procedures, modern automation tools for buildings. <i>8 h · 20%</i></span></span></label></li>
+        </ol>
+      </div>
+      <div class="block">
+        <h3>Books</h3>
+        <ul class="plain books">
+          <li>A Text Book on Building Services <span>· R. Uday Kumar · Eswar Press</span></li>
+          <li>Building Services <span>· R. P. Rethaliya · Atul Prakashan</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. New on the timetable (7 Dec 2026) -->
+  <article class="sheet" id="es" data-subject="es">
+    <div class="sheet-head">
+      <div class="row">
+        <h2>Entrepreneurship</h2>
+        <span class="pill ok">From faculty</span>
+      </div>
+      <p class="note">Units, marks and books are from your faculty's syllabus orientation slides. Taken by the whole division. IoT &amp; Applications, the open elective in the old plan, is not on the timetable.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Slot</dt><dd>Compulsory</dd></div>
+      <div><dt>Code</dt><dd>2301MN522</dd></div>
+      <div><dt>Faculty</dt><dd>Dhruval M Teacher D</dd></div>
+      <div><dt>Per week</dt><dd>3 lect</dd></div>
+      <div><dt>Credits</dt><dd>~3 (guess)</dd></div>
+      <div><dt>Marks</dt><dd>100</dd></div>
+    </dl>
+    <div class="sheet-body">
+      <div class="block">
+        <div class="block-head"><h3>Units</h3><span class="progress" data-progress></span></div>
+        <ol class="units">
+          <li data-unit="1"><label><input type="checkbox" id="es-1"><span class="u-no">U1</span><span class="u-text"><span class="u-title">Introduction</span><span class="u-desc">Concept, myths and realities of entrepreneurship, types of entrepreneurs, models for and process of entrepreneurial development, entrepreneurial qualities, managerial vs entrepreneurial approach, value proposition, business model canvas and business model generation, role in economic development, factors driving success and failure of ventures.</span></span></label></li>
+          <li data-unit="2"><label><input type="checkbox" id="es-2"><span class="u-no">U2</span><span class="u-text"><span class="u-title">New venture creation</span><span class="u-desc">Mobility of entrepreneurs, models for opportunity evaluation, sources and methods of generating new ideas, creative problem solving, opportunity recognition, environment scanning, competitor and industry analysis. Feasibility study: market, technical/operational, financial. Presenting a business plan, procedure for setting up enterprises, institutions' initiatives, lean start-up, legal forms of business.</span></span></label></li>
+          <li data-unit="3"><label><input type="checkbox" id="es-3"><span class="u-no">U3</span><span class="u-text"><span class="u-title">Functional plans</span><span class="u-desc">Marketing research for a new venture, steps in a marketing plan, contingency planning, product costing and pricing. Organisational plan: form of ownership, organisation structure, job design, manpower planning. Financial plan: cash budget, working capital, pro forma income statement, cash flow and balance sheet, break-even and cost-volume-profit analysis, margin of safety, degree of operating leverage, capital budgeting.</span></span></label></li>
+          <li data-unit="4"><label><input type="checkbox" id="es-4"><span class="u-no">U4</span><span class="u-text"><span class="u-title">Managing marketing and growth of enterprises</span><span class="u-desc">Marketing mix of services, key success factors in service marketing, cost and pricing, branding, new techniques in marketing, international trade, strategic growth, valuation challenges, final harvest of new ventures, business incubation, strategies to develop women entrepreneurs and institutions supporting them in India.</span></span></label></li>
+          <li data-unit="5"><label><input type="checkbox" id="es-5"><span class="u-no">U5</span><span class="u-text"><span class="u-title">Customer discovery</span><span class="u-desc">Need for customer feedback, product–market fit, the customer discovery process and validation, business model canvas presentations, business narrative, from business model to a complete business plan, start-up team and communication, barriers to communication, personal selling, risk-taking and resilience, negotiation.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="block">
+        <h3>How it is marked</h3>
+        <ul class="plain">
+          <li>Theory exam at the end of the semester: 40</li>
+          <li>MCQ test: 30</li>
+          <li>Internal: 30 = business plan 10, presentation 5, assignments 10, class notes 5</li>
+        </ul>
+        <p class="material-note">Planned dates (tentative): business plan and presentation from 27 February to 10 April 2027; assignments and class notes from 7 December 2026 to 10 April 2027.</p>
+      </div>
+      <div class="block">
+        <h3>Reference books</h3>
+        <ul class="plain books">
+          <li>Entrepreneurship Development and Small Business Enterprises <span>· Poornima M. Charantimath · Pearson (textbook)</span></li>
+          <li>Entrepreneurship, a South-Asian Perspective <span>· D. F. Kuratko and T. V. Rao · Cengage (textbook)</span></li>
+          <li>Entrepreneurship <span>· Arya Kumar · Pearson (textbook)</span></li>
+          <li>The Dynamics of Entrepreneurial Development and Management <span>· Vasant Desai · Himalaya Publishing House</span></li>
+          <li>Effective Entrepreneurial Management <span>· Robert D. Hisrich and Veland Ramadani · Springer</span></li>
+          <li>Entrepreneurship: Theory, Process, Practice <span>· Kuratko and Hodgetts · Thomson South-Western</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>By the end you should be able to</h3>
+        <ul class="plain">
+          <li>Tell entrepreneur and entrepreneurship apart, and do a feasibility study for a start.</li>
+          <li>Discuss the entrepreneurial process from the idea to an established business.</li>
+          <li>Show a functional plan with its source of finance and legal issues.</li>
+          <li>Summarise the stages of technology evolution, product and business life cycles, and the business functions a technology enterprise needs.</li>
+          <li>Explain why customer feedback, marketing and management matter in a business venture.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="block steps" aria-labelledby="official-h">
+    <h3 id="official-h">Getting the official syllabus</h3>
+    <p>Darshan University's own syllabus PDFs are not on its public website. The Building Utilities Management and Entrepreneurship units come from your faculty's slides on UMS. The published topics above come from Darshan's study-material pages for the earlier GTU subjects with the same names, so units, credits and marks may differ slightly in your version.</p>
+    <ul class="plain">
+      <li>Check the student portal (UMS) for course syllabi.</li>
+      <li>Ask your class coordinator or subject teacher. The first lecture usually covers the syllabus.</li>
+    </ul>
+    <p class="fine">DRCS and PPV marks are from the official syllabus: 100 = theory exam 40 + theory internal 30 + practical exam 20 + practical internal 10.</p>
+  </section>
+
+  <section class="block sources" aria-labelledby="src-h">
+    <h3 id="src-h">Sources</h3>
+    <ul>
+      <li>Class timetable, division CV-6, w.e.f. 7 December 2026 (printed 6 December 2026)</li>
+      <li><a href="https://darshan.ac.in/program/btech-civil" target="_blank" rel="noopener">Darshan University · B.Tech Civil curriculum</a></li>
+      <li data-until-ums="ppv"><a href="https://darshan.ac.in/gtu-study-material/2170610-Professional-Practices-And-Valuation" target="_blank" rel="noopener">Darshan · 2170610 Professional Practices and Valuation</a></li>
+      <li><a href="https://darshan.ac.in/gtu-study-material/3130609-Building-and-Town-Planning" target="_blank" rel="noopener">Darshan · 3130609 Building and Town Planning</a></li>
+      <li><a href="https://darshan.ac.in/gtu-study-material/2160607-Elementary-Structural-Design" target="_blank" rel="noopener">Darshan · 2160607 Elementary Structural Design</a></li>
+      <li>UMS · Building Utilities Management, Unit 1 Introduction, slides 2–4 (Maulik A Teacher E, 9 December 2026)</li>
+      <li>UMS · Entrepreneurship, Syllabus Orientation S27 BTech (Dhruval M Teacher D, 10 December 2026)</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>window.MAC_SYNC_KEYS = ["sem6-syllabus-progress"];</script>
+<script src="mac-store.js"></script>
+<script src="songs.js"></script>
+<script>
+(function () {
+  var KEY = "sem6-syllabus-progress";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  function updateSheet(sheet) {
+    var boxes = [].filter.call(sheet.querySelectorAll('ol.units input[type="checkbox"]'), function (b) { return !b.closest("[hidden]"); });
+    var done = 0;
+    boxes.forEach(function (b) {
+      var li = b.closest("li");
+      if (b.checked) { done++; li.classList.add("done"); } else { li.classList.remove("done"); }
+    });
+    var out = [].filter.call(sheet.querySelectorAll("[data-progress]"), function (o) { return !o.closest("[hidden]"); })[0];
+    if (out) out.textContent = done + " / " + boxes.length + " done";
+  }
+
+  document.querySelectorAll("article[data-subject]").forEach(function (sheet) {
+    sheet.querySelectorAll('ol.units input[type="checkbox"]').forEach(function (b) {
+      if (saved[b.id]) b.checked = true;
+      b.addEventListener("change", function () {
+        if (b.checked) saved[b.id] = true; else delete saved[b.id];
+        save();
+        updateSheet(sheet);
+      });
+    });
+    updateSheet(sheet);
+  });
+  window.syllabusProgress = function () { document.querySelectorAll("article[data-subject]").forEach(updateSheet); };
+})();
+</script>
+
+<script src="offline-notes.js"></script>
+<script>
+// Faculty e-notes downloaded from Darshan UMS (feed/scripts/ums/ums_enotes.py): links under each unit,
+// and a short "from UMS" block for notes that belong to no single unit (ready reckoners and the like)
+(function () {
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function day(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined, {day: "numeric", month: "short"}); }
+  function link(it) {
+    // a PowerPoint opens as the PDF made from it (smaller, and it opens on the phone)
+    var file = it.pdf || it.file, li = el("li"), a = el("a", null, it.title);
+    a.href = NOTES.url(file); a.setAttribute("data-note", file);
+    a.target = "_blank"; a.rel = "noopener";
+    a.dataset.ext = (file.split(".").pop() || "").toLowerCase();
+    li.appendChild(a);
+    var when = (it.updated || "").split(" ")[0];
+    li.appendChild(el("span", "fine", [it.cat === "Presentation" ? (it.pages ? it.pages + " slides" : "slides") : /^(Assignment|Lab Manual)$/.test(it.cat) ? (it.cat === "Assignment" ? "📝 Assignment" : "🧪 Lab manual") : "", it.due ? "due " + it.due : "", it.due ? "" : when, it.by || ""].filter(Boolean).join(" · ")));
+    if (it.desc) li.appendChild(el("span", "said", it.desc));
+    return li;
+  }
+  function mindmap(key, u) { var m = el("a", "umap", "🧠 Mind map of the slides"); m.href = "unitmap.html?s=" + key + "&u=" + u; return m; }
+  function heading(it) { return (it.unit_text || "").replace(/^unit\s*:?\s*\d+\s*[-–:.]*\s*/i, ""); }
+  NOTES.getJ("/api/ums-notes").then(function (d) {
+    document.querySelectorAll("article[data-subject]").forEach(function (sheet) {
+      var key = sheet.getAttribute("data-subject"), sub = (d.subjects || {})[key];
+      var own = !sheet.querySelector('ol.units input[type="checkbox"]');   // no official units in this page: UMS's own units are shown
+      if (!sub && !own) return;
+      sub = sub || {items: []};
+      var items = (sub.items || []).filter(function (it) { return it.file; }), loose = [];
+      if (items.length) {  // the faculty has posted notes: show the syllabus PDF's own units, books and outcomes, not the old GTU material
+        document.querySelectorAll('[data-until-ums="' + key + '"]').forEach(function (e) { e.hidden = true; });
+        document.querySelectorAll('[data-with-ums="' + key + '"]').forEach(function (e) { e.hidden = false; });
+        if (window.syllabusProgress) window.syllabusProgress();
+      }
+      var block = el("div", "block"), checked = sub.checked ? " Checked " + day(sub.checked) + "." : "";
+      var none = sub.checked ? "Nothing posted on UMS yet." + checked + " It is looked at twice a day; anything new appears here."
+        : sub.missing ? "This subject's page was not found on UMS yet. It is looked for again at every check."
+        : "Not checked on UMS yet. The next automatic check fills this in.";
+      if (own) {
+        block.appendChild(el("h3", null, "From your faculty (UMS)"));
+        block.appendChild(el("p", "material-note", items.length ? items.length + " file" + (items.length > 1 ? "s" : "") + " posted." + checked : none));
+        var units = {};
+        items.forEach(function (it) { (units[it.unit || 0] = units[it.unit || 0] || []).push(it); });
+        Object.keys(units).map(Number).sort(function (a, b) { return (a || 99) - (b || 99); }).forEach(function (u) {
+          var g = el("div", "ums-unit"), name = units[u].map(heading).filter(Boolean)[0] || "";
+          var h = el("h4", null, u ? "Unit " + u + (name ? " · " + name : "") : "General");
+          if (units[u].some(function (it) { return it.deck; })) {
+            h.appendChild(mindmap(key, u));
+          }
+          var ul = el("ul", "enotes");
+          units[u].forEach(function (it) { ul.appendChild(link(it)); });
+          g.appendChild(h); g.appendChild(ul); block.appendChild(g);
+        });
+        var body = sheet.querySelector(".sheet-body"); body.insertBefore(block, body.firstChild);
+        return;
+      }
+      items.forEach(function (it) {
+        var li = it.unit && sheet.querySelector('ol.units li[data-unit="' + it.unit + '"]:not([hidden] li)');
+        if (!li) { var box = it.unit && document.getElementById(key + "-" + it.unit); li = box && !box.closest("[hidden]") && box.closest("li"); }
+        if (!li) { loose.push(it); return; }
+        var ul = li.querySelector("ul.enotes");
+        if (it.deck && !li.querySelector("a.umap")) li.appendChild(mindmap(key, it.unit));   // BUM and ES: once the unit has slides
+        if (!ul) { ul = el("ul", "enotes"); li.appendChild(ul); }
+        ul.appendChild(link(it));
+      });
+      var mods = [].filter.call(sheet.querySelectorAll("ol.units"), function (o) { return !o.closest("[hidden]"); })[0], after = mods && mods.closest(".block");
+      if (!after) return;
+      block.appendChild(el("h3", null, "Faculty e-notes (UMS)"));
+      block.appendChild(el("p", "material-note", items.length
+        ? items.length + " file" + (items.length > 1 ? "s" : "") + (loose.length < items.length ? ": unit notes are listed under their unit above" : "") + (loose.length ? (loose.length < items.length ? "; " : ": ") + (loose.length > 1 ? "these belong" : "this one belongs") + " to no single unit" : "") + "." + checked
+        : none));
+      if (loose.length) { var ul = el("ul", "enotes"); ul.style.marginLeft = "0"; loose.forEach(function (it) { ul.appendChild(link(it)); }); block.appendChild(ul);
+        if (loose.some(function (it) { return it.deck && !it.unit; })) { var m = mindmap(key, 0); m.style.margin = "8px 0 0"; m.style.alignSelf = "flex-start"; m.style.justifySelf = "start"; block.appendChild(m); } }
+      after.parentNode.insertBefore(block, after.nextSibling);
+    });
+  }).catch(function () {});
+})();
+</script>
+
+</body></html>

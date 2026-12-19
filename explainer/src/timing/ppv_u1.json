@@ -1,0 +1,321 @@
+{
+ "video": "ppv_u1",
+ "title": "PPV Unit 1: Introduction to Estimation",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 1035,
+   "beats": [
+    18,
+    252,
+    357,
+    519,
+    675,
+    831
+   ],
+   "ends": [
+    240,
+    346,
+    508,
+    663,
+    820,
+    1004
+   ],
+   "caps": [
+    "This house stopped halfway. The walls are up, but the money ran out before the roof, and the monsoon came first.",
+    "All because the cost was guessed, not estimated.",
+    "Let's rewind to the empty plot. A family has saved up for a two-room house.",
+    "Before a single brick arrives, they ask one question: how much will it cost?",
+    "Guess too high, and the bank says no. Guess too low, and you get that house again.",
+    "An estimate is our answer: the probable cost of the work, worked out before it's built."
+   ]
+  },
+  {
+   "id": "units",
+   "dur": 1615,
+   "beats": [
+    18,
+    158,
+    302,
+    509,
+    702,
+    979,
+    1104,
+    1216,
+    1417
+   ],
+   "ends": [
+    146,
+    290,
+    498,
+    690,
+    968,
+    1093,
+    1205,
+    1405,
+    1585
+   ],
+   "caps": [
+    "First, how do we even measure things? Ask three painters for a price.",
+    "One quotes per litre, one per room, one per day. You can't compare them.",
+    "So every item gets one agreed unit. The trick is to look at what the job actually uses up.",
+    "Digging, concrete and brickwork fill space, so they're measured by volume, in cubic metres.",
+    "Plaster, flooring and paint only cover a surface. Their thickness is fixed in advance, so only the area matters: square metres.",
+    "Pipes and skirting just run along a line: running metres.",
+    "Doors and windows come whole. We simply count them.",
+    "And steel comes in many thicknesses, but it's sold by weight. So steel is measured in kilograms.",
+    "The rule behind all of it: measure every item the way it's bought, and the way it's built."
+   ]
+  },
+  {
+   "id": "approx",
+   "dur": 2547,
+   "beats": [
+    18,
+    222,
+    493,
+    660,
+    956,
+    1118,
+    1293,
+    1353,
+    1727,
+    1951,
+    2288
+   ],
+   "ends": [
+    211,
+    482,
+    648,
+    944,
+    1106,
+    1282,
+    1353,
+    1716,
+    1940,
+    2277,
+    2517
+   ],
+   "caps": [
+    "But there are no drawings yet, only the size of the house. The family still needs a figure for the bank.",
+    "First try: the neighbour built a similar house last year. Divide its cost by its floor area, and we get a cost per square metre.",
+    "Multiply by our floor area, and that's a quick estimate: the plinth area method.",
+    "Then the family asks for high ceilings, to keep the rooms cool. Same floor area, but much more wall. The square-metre figure leaves us short.",
+    "So when height changes, we price by volume instead: the cube rate method.",
+    "Down the road, a hostel is planned. How would you price a hostel? Think for a second.",
+    "",
+    "Nobody thinks of a hostel in square metres. They think in beds. Hostels, hospitals and schools are priced per bed, per patient or per student: the service unit method.",
+    "Behind it, a factory shed is just one bay, repeated. Price one bay and multiply: the bay method.",
+    "And once the walls are sketched, price one running metre of wall, foundation and all, then multiply by the total length: the approximate quantity method.",
+    "These are approximate estimates: quick figures to decide if the project is worth it, and to get the money approved."
+   ]
+  },
+  {
+   "id": "sheets",
+   "dur": 1313,
+   "beats": [
+    18,
+    196,
+    307,
+    470,
+    532,
+    838,
+    1064
+   ],
+   "ends": [
+    184,
+    296,
+    458,
+    521,
+    827,
+    1053,
+    1282
+   ],
+   "caps": [
+    "The drawings arrive. Now we can be exact, item by item: a detailed estimate.",
+    "First try: measure and price on one big page.",
+    "Next month the brick rate changes, and we have to dig through the whole page again.",
+    "So we split the work in two.",
+    "The measurement sheet answers only: how much? For each item, how many, the length, breadth and height, and the quantity. Anyone can check it line by line.",
+    "The abstract sheet answers: how much money? Each item's total quantity, times its rate, gives its amount.",
+    "Quantities don't change. Rates do. Now a new rate means changing one column, not redoing the estimate."
+   ]
+  },
+  {
+   "id": "terms",
+   "dur": 2191,
+   "beats": [
+    18,
+    119,
+    349,
+    479,
+    759,
+    1057,
+    1290,
+    1595,
+    1851
+   ],
+   "ends": [
+    108,
+    338,
+    467,
+    748,
+    1046,
+    1278,
+    1583,
+    1839,
+    2160
+   ],
+   "caps": [
+    "Add up the abstract, and something is still missing.",
+    "While digging the wall trenches, the crew hits an old soak pit that nobody knew about. Extra work, extra money.",
+    "So we keep a small cushion for surprises: contingencies.",
+    "This job also needs its own supervisor and watchman, hired just for this work. Their pay is the work-charged establishment.",
+    "The family hasn't chosen their tiles yet. We can't price what isn't picked, so we set aside a fixed amount for buying them: a prime cost item.",
+    "The wiring isn't designed yet either. Money kept for work whose details aren't known yet is a provisional sum.",
+    "And the dug earth has to go to the far corner of the plot, up onto a raised bank. Carrying it farther costs more, and so does lifting it higher.",
+    "The distance is the lead. The height is the lift. Normal rates include a short lead and lift; beyond that, we pay extra.",
+    "Don't mix these up: prime cost buys a chosen thing; a provisional sum holds money for unplanned work. Lead is how far; lift is how high."
+   ]
+  },
+  {
+   "id": "walls",
+   "dur": 2433,
+   "beats": [
+    18,
+    237,
+    404,
+    699,
+    783,
+    858,
+    1181,
+    1344,
+    1499,
+    1767,
+    2031,
+    2195
+   ],
+   "ends": [
+    226,
+    392,
+    687,
+    771,
+    858,
+    1169,
+    1333,
+    1488,
+    1755,
+    2020,
+    2184,
+    2402
+   ],
+   "caps": [
+    "Now the biggest item in this house: its walls. Two rooms side by side, with one wall between them.",
+    "First try: measure each wall along its outside face, and add them all up.",
+    "Look at the corners. Each corner block belongs to two walls, so we've counted it twice. Bricks for corners that don't exist: money wasted.",
+    "How would you stop counting the corners twice?",
+    "",
+    "Let the long walls run a little longer, out to out, so they own the corners. Stop the short walls a little shorter, in to in, at the long walls' faces.",
+    "Now every corner is counted once. That's the long wall short wall method.",
+    "Another way: draw one line through the middle of every wall, and measure that line.",
+    "At a corner, the centre line counts a little too much on the inside, and a little too little on the outside. The two cancel exactly.",
+    "But where the middle wall meets a long wall, in a T, its line runs half a wall's width into the long wall. That's an overlap.",
+    "So for each T, subtract half a wall's width. That's the centre line method.",
+    "And since the foundation, the plinth and the wall each have their own width, each layer gets its own deduction."
+   ]
+  },
+  {
+   "id": "is1200",
+   "dur": 2435,
+   "beats": [
+    18,
+    211,
+    463,
+    597,
+    960,
+    1110,
+    1380,
+    1492,
+    1567,
+    1799,
+    2037,
+    2244
+   ],
+   "ends": [
+    199,
+    451,
+    586,
+    949,
+    1098,
+    1369,
+    1480,
+    1567,
+    1788,
+    2026,
+    2232,
+    2405
+   ],
+   "caps": [
+    "How carefully should we measure? Too rough, and small errors pile up over a hundred metres of wall.",
+    "Too fine, and we're counting millimetres no mason can build. Like paise at a shop, some things are too small to count.",
+    "IS 1200 settles it: measure to the nearest centimetre.",
+    "Now the holes. First try: subtract every opening, even a small ventilator. The sheets fill with tiny subtractions, and the time costs more than the bricks we save.",
+    "So in brickwork and concrete, small openings aren't deducted at all.",
+    "Plaster is cleverer. Around an opening, the mason has to finish its edges: the sides, the top and the sill. That's extra work.",
+    "So, the small ventilator: should we deduct its plaster?",
+    "",
+    "No. The plaster saved and the edge work roughly balance. Nothing is deducted, and nothing extra is paid.",
+    "For a medium opening, like this window, deduct one face only. The face we didn't deduct pays for the edges.",
+    "For a large opening, like this wide door, deduct both faces, and measure the edges separately.",
+    "The same idea every time: never spend more effort measuring a thing than it's worth."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1884,
+   "beats": [
+    18,
+    174,
+    406,
+    610,
+    747,
+    966,
+    1146,
+    1300,
+    1360,
+    1453,
+    1585,
+    1645
+   ],
+   "ends": [
+    163,
+    394,
+    599,
+    736,
+    955,
+    1135,
+    1288,
+    1360,
+    1442,
+    1573,
+    1645,
+    1853
+   ],
+   "caps": [
+    "The family got their figure, the bank said yes, and this time the roof went on.",
+    "An estimate is the probable cost, worked out before building. Every item has one unit, the way it's bought.",
+    "Approximate estimates price by floor area, volume, service unit, bay, or rough quantities.",
+    "The measurement sheet says how much. The abstract says how much money.",
+    "Long walls out to out, short walls in to in. Or one centre line, minus half a width at every T.",
+    "IS 1200: measure to the centimetre, and don't deduct what isn't worth deducting.",
+    "Two quick ones. Plaster around a small ventilator: deduct it, or not?",
+    "",
+    "Not. The edge work costs about what it saves.",
+    "And in the centre line method, what comes off at every T-junction?",
+    "",
+    "Half a wall's width, for each layer. Next: the concrete and steel of this house, and the road outside."
+   ]
+  }
+ ]
+}

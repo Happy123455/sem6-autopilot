@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sem 6 Autopilot: build tree</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#262b35; --text:#e6e8ec; --mute:#8b93a1;
+    --todo:#5b6270; --part:#e0a526; --done:#3fb27f; --accent:#6ea8fe; --next:#6ea8fe22;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --text:#1b1f27; --mute:#687080;
+      --todo:#a3a9b3; --part:#c98a00; --done:#22945f; --accent:#2f6fe0; --next:#2f6fe014; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--mute);margin:0 0 18px;font-size:13px}
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+  .prog i{display:block;height:100%}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px;align-items:center}
+  .stats b{color:var(--text)}
+  .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  button,select,input{font:inherit;color:inherit}
+  .btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+  .btn:hover{border-color:var(--accent)}
+  .btn.on{border-color:var(--accent);color:var(--accent)}
+  .nextbox{background:var(--next);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;display:none}
+  .nextbox b{color:var(--accent)}
+  .branch{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .bh{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+  .bh .chev{transition:transform .15s;color:var(--mute);width:14px}
+  .branch.open .chev{transform:rotate(90deg)}
+  .bh h2{font-size:16px;margin:0;flex:1}
+  .bh .mini{width:90px;height:6px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+  .bh .mini i{height:100%}
+  .bh .cnt{font-size:12px;color:var(--mute);width:42px;text-align:right}
+  .leaves{display:none;border-top:1px solid var(--line)}
+  .branch.open .leaves{display:block}
+  .leaf{border-bottom:1px solid var(--line)}
+  .leaf:last-child{border-bottom:0}
+  .lh{display:flex;gap:10px;align-items:flex-start;padding:10px 14px 10px 18px;cursor:pointer}
+  .leaf.isnext .lh{background:var(--next)}
+  .st{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--todo);
+      display:grid;place-items:center;font-size:12px;cursor:pointer;margin-top:1px;background:transparent}
+  .st.part{border-color:var(--part);background:linear-gradient(90deg,var(--part) 50%,transparent 50%)}
+  .st.done{border-color:var(--done);background:var(--done);color:#fff}
+  .lt{flex:1}
+  .lt .id{color:var(--mute);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+  .lt .name{font-weight:600}
+  .lt .desc{color:var(--mute);font-size:13px}
+  .leaf.done .name{text-decoration:line-through;text-decoration-color:var(--mute)}
+  .tag{font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--mute);margin-left:6px;white-space:nowrap}
+  .tag.q{border-color:var(--part);color:var(--part)}
+  .body{display:none;padding:0 14px 14px 50px}
+  .leaf.open .body{display:block}
+  .body label{display:block;font-size:12px;color:var(--mute);margin:8px 0 4px}
+  .body textarea{width:100%;min-height:64px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .deps{font-size:12px;color:var(--mute);margin-top:6px}
+  .deps span{color:var(--text)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);
+    padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hide{display:none!important}
+  .legend{font-size:12px;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sem 6 Autopilot</h1>
+  <p class="sub">Click a circle to change its status (to build → in progress → done). Click a row for notes, the prompt to hand to Claude, and what it depends on. Everything is saved in this browser.</p>
+
+  <div class="bar">
+    <div class="prog" id="prog"></div>
+    <div class="stats">
+      <span><b id="sDone">0</b> done</span>
+      <span><b id="sPart">0</b> in progress</span>
+      <span><b id="sTodo">0</b> to build</span>
+      <div class="tools">
+        <button class="btn" id="fAll">All</button>
+        <button class="btn" id="fOpen">Hide done</button>
+        <button class="btn" id="fQ">Questions</button>
+        <button class="btn" id="expand">Expand all</button>
+        <button class="btn" id="export">Export</button>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="legend">Order numbers (#1, #2…) follow the suggested build order. The highlighted row is the next one to do.</div>
+  </div>
+
+  <div class="nextbox" id="nextbox"></div>
+  <div id="tree"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TREE = [
+ {id:"0", name:"Foundation", note:"shared by everything", leaves:[
+  {id:"0.1", name:"Syllabus map", desc:"DRCS, PPV, BAD, BUM, ES topics and timetable.", status:"done", where:"feed/web/public/planner/map.html"},
+  {id:"0.2", name:"My profile", desc:"Roll no, batch, division. Stored locally only.", order:1},
+  {id:"0.3", name:"Subject switch", desc:"Which subject the autopilot handles. Start with ONE.", order:1, q:"Which subject first?"},
+  {id:"0.4", name:"Phone notifications", desc:"Feed app on Android + adb reverse exist; push notifications are new.", status:"part", order:4},
+ ]},
+ {id:"1", name:"Assignment intake", note:"the 'they add an assignment' moment", leaves:[
+  {id:"1.1", name:"Source watcher", desc:"Notices a new assignment where it appears.", order:2, q:"Where do assignments arrive? (Google Classroom / WhatsApp / portal / board photo)", deps:["0.3"]},
+  {id:"1.2", name:"Parser", desc:"Question list, subject, unit, due date.", order:2, deps:["1.1"]},
+  {id:"1.3", name:"Classifier", desc:"Each question → theory / numerical / roll-no based / needs diagram.", order:2, deps:["1.2"]},
+ ]},
+ {id:"2", name:"Answer engine", leaves:[
+  {id:"2.1", name:"Theory answers", desc:"From syllabus + lecture-hub notes; exam length, point-wise.", order:3, deps:["1.3"]},
+  {id:"2.2", name:"Numericals", desc:"Step-by-step solution; arithmetic checked by code, not by the model.", order:3, deps:["1.3"]},
+  {id:"2.3", name:"Roll-number questions", desc:"Put my roll-no digits into the given values and re-solve.", order:3, deps:["0.2","2.2"]},
+  {id:"2.5", name:"Checker", desc:"Units, IS-code values, answers consistent between steps.", order:3, deps:["2.1","2.2"]},
+  {id:"2.4", name:"Diagrams", desc:"Clean labelled vector drawing per question.", order:3, deps:["1.3"]},
+ ]},
+ {id:"3", name:"Packaging", leaves:[
+  {id:"3.1", name:"Assignment PDF", desc:"Questions + answers in the order asked.", order:4, deps:["2.1","2.2"]},
+  {id:"3.4", name:"'Assignment ready' notification", desc:"Tap → opens the PDF. First full end-to-end run.", order:4, deps:["3.1","0.4"]},
+  {id:"3.2", name:"Dot-to-dot diagrams", desc:"Drawing → numbered dots only, labels as light text, so I join them by hand.", order:6, deps:["2.4"]},
+  {id:"3.3", name:"'Learn it' links", desc:"Each question → the matching video / short / infographic.", order:6, deps:["3.1"]},
+ ]},
+ {id:"4", name:"Printing", leaves:[
+  {id:"4.1", name:"Printer setup (once)", desc:"Wi-Fi/IPP printer + Android print service.", order:5, q:"Which printer model, and is it on Wi-Fi?"},
+  {id:"4.2", name:"Notification → printer app", desc:"Opens with saved settings: A4, sides, copies.", order:5, deps:["4.1","3.4"]},
+  {id:"4.3", name:"One-tap print", desc:"Prints the PDF, dot-diagram pages included.", order:5, deps:["4.2"]},
+ ]},
+ {id:"5", name:"Learning (feed app = my YouTube)", leaves:[
+  {id:"5.1", name:"Unit explainer videos", desc:"DRCS U1–5, PPV U1–5 and shorts.", status:"done", where:"videos/, explainer/"},
+  {id:"5.2", name:"Shorts feed ranked by taste", desc:"Syllabus × taste search and ranking.", status:"done", where:"feed/data/taste.json"},
+  {id:"5.3", name:"Lecture hub → infographics", desc:"NotebookLM infographics and summaries.", status:"done", where:"localhost:5055"},
+  {id:"5.4", name:"Assignment-driven queue", desc:"Topics in a new assignment float to the top of the feed.", order:6, deps:["1.3"]},
+ ]},
+ {id:"6", name:"Interactive simulations", leaves:[
+  {id:"6.1", name:"Topic picker", desc:"Which topics deserve a simulation (e.g. retaining wall sliding, punching shear).", order:7},
+  {id:"6.2", name:"Prompt writer", desc:"'As a student I want to see / drag / change…'. No code; my model builds it.", order:7, deps:["6.1"]},
+  {id:"6.3", name:"Open inside feed app", desc:"Next to the topic's videos.", order:7, deps:["6.2"]},
+ ]},
+];
+
+const KEY = "sem6-autopilot-v1";
+const store = (()=>{ try{ localStorage.setItem("_t","1"); localStorage.removeItem("_t"); return localStorage; }catch(e){ const m={}; return {getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=v,removeItem:k=>delete m[k]}; } })();
+let saved = {}; try{ saved = JSON.parse(store.getItem(KEY) || "{}"); }catch(e){}
+const state = saved.leaves || {};      // id -> {status, notes, open}
+const ui = saved.ui || {filter:"all", openBranches:["0","1"]};
+const leaves = TREE.flatMap(b => b.leaves.map(l => ({...l, branch:b.id})));
+const byId = Object.fromEntries(leaves.map(l => [l.id, l]));
+const ST = ["todo","part","done"];
+const LABEL = {todo:"to build", part:"in progress", done:"done"};
+
+function S(id){ if(!state[id]) state[id] = {status: byId[id].status || "todo", notes:""}; return state[id]; }
+function save(){ store.setItem(KEY, JSON.stringify({leaves:state, ui})); }
+function toast(t){ const e=document.getElementById("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("show"),1600); }
+
+function copy(t,msg){
+  const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg);}catch(e){toast("Copy failed");}a.remove();};
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast(msg),fb); else fb();
+}
+function nextLeaf(){
+  const open = leaves.filter(l => S(l.id).status !== "done");
+  const ready = open.filter(l => (l.deps||[]).every(d => S(d).status === "done"));
+  const pool = ready.length ? ready : open;
+  pool.sort((a,b) => (a.order||99)-(b.order||99) || (S(b.id).status==="part") - (S(a.id).status==="part"));
+  return pool[0];
+}
+
+function promptFor(l){
+  const s = S(l.id);
+  return `Sem 6 Autopilot, step ${l.id}: ${l.name}.\n${l.desc}\n` +
+    (l.deps ? `Builds on: ${l.deps.map(d=>d+" "+byId[d].name+" ("+LABEL[S(d).status]+")").join(", ")}.\n` : "") +
+    (s.notes ? `My notes: ${s.notes}\n` : "") +
+    `Build only this step, in the existing project (feed app / explainer), and tell me how to test it.`;
+}
+
+function bar(el, list){
+  const n = list.length || 1, c = {todo:0,part:0,done:0};
+  list.forEach(l => c[S(l.id).status]++);
+  el.innerHTML = `<i style="width:${c.done/n*100}%;background:var(--done)"></i><i style="width:${c.part/n*100}%;background:var(--part)"></i>`;
+  return c;
+}
+
+function render(){
+  const nx = nextLeaf();
+  const c = bar(document.getElementById("prog"), leaves);
+  sDone.textContent=c.done; sPart.textContent=c.part; sTodo.textContent=c.todo;
+  const nb = document.getElementById("nextbox");
+  if(nx){ nb.style.display="block";
+    nb.innerHTML = `Next up: <b>${nx.id} ${nx.name}</b>, ${nx.desc}` + (nx.q ? `<br>First answer: <i>${nx.q}</i>` : "");
+  } else { nb.style.display="block"; nb.innerHTML = "<b>Everything is done.</b> Go watch some YouTube."; }
+
+  for (const b of ["fAll","fOpen","fQ"]) document.getElementById(b).classList.toggle("on", ui.filter === {fAll:"all",fOpen:"open",fQ:"q"}[b]);
+
+  const tree = document.getElementById("tree"); tree.innerHTML = "";
+  for (const br of TREE){
+    const d = document.createElement("div");
+    d.className = "branch" + (ui.openBranches.includes(br.id) ? " open" : "");
+    const visible = br.leaves.filter(l => ui.filter==="all" || (ui.filter==="open" && S(l.id).status!=="done") || (ui.filter==="q" && l.q && S(l.id).status!=="done"));
+    if (!visible.length && ui.filter!=="all") d.classList.add("hide");
+    d.innerHTML = `<div class="bh"><span class="chev">▶</span><h2>${br.id}. ${br.name}${br.note?` <span class="tag">${br.note}</span>`:""}</h2>
+      <div class="mini"></div><span class="cnt"></span></div><div class="leaves"></div>`;
+    const cc = bar(d.querySelector(".mini"), br.leaves);
+    d.querySelector(".cnt").textContent = `${cc.done}/${br.leaves.length}`;
+    d.querySelector(".bh").onclick = () => {
+      ui.openBranches = d.classList.toggle("open") ? [...ui.openBranches, br.id] : ui.openBranches.filter(x=>x!==br.id);
+      save();
+    };
+    const box = d.querySelector(".leaves");
+    for (const l of visible){
+      const s = S(l.id);
+      const e = document.createElement("div");
+      e.className = `leaf ${s.status}` + (s.open?" open":"") + (nx && nx.id===l.id ? " isnext":"");
+      e.innerHTML = `
+        <div class="lh">
+          <button class="st ${s.status}" title="${LABEL[s.status]}: click to change">${s.status==="done"?"✓":""}</button>
+          <div class="lt">
+            <div><span class="id">${l.id}</span><span class="name">${l.name}</span>
+              ${l.order?`<span class="tag">#${l.order}</span>`:""}
+              ${l.q && s.status!=="done"?`<span class="tag q">needs your answer</span>`:""}
+              ${l.where?`<span class="tag">${l.where}</span>`:""}</div>
+            <div class="desc">${l.desc}</div>
+          </div>
+        </div>
+        <div class="body">
+          ${l.q?`<label>Question for you</label><div>${l.q}</div>`:""}
+          ${l.deps?`<div class="deps">Depends on: ${l.deps.map(x=>`<span>${x} ${byId[x].name}</span> (${LABEL[S(x).status]})`).join(", ")}</div>`:""}
+          <label>Notes / decisions</label>
+          <textarea placeholder="e.g. assignments come on Google Classroom, PPV first…">${s.notes||""}</textarea>
+          <div class="row">
+            <button class="btn cp">Copy prompt for Claude</button>
+            <select class="btn sel">${ST.map(x=>`<option value="${x}" ${x===s.status?"selected":""}>${LABEL[x]}</option>`).join("")}</select>
+          </div>
+        </div>`;
+      e.querySelector(".st").onclick = ev => { ev.stopPropagation(); s.status = ST[(ST.indexOf(s.status)+1)%3]; save(); render(); };
+      e.querySelector(".lh").onclick = () => { s.open = !s.open; save(); e.classList.toggle("open"); };
+      const ta = e.querySelector("textarea");
+      ta.oninput = () => { s.notes = ta.value; save(); };
+      e.querySelector(".sel").onchange = ev => { s.status = ev.target.value; save(); render(); };
+      e.querySelector(".cp").onclick = () => { copy(promptFor(l),"Prompt copied"); };
+      box.appendChild(e);
+    }
+    tree.appendChild(d);
+  }
+}
+
+fAll.onclick = ()=>{ui.filter="all";save();render();};
+fOpen.onclick = ()=>{ui.filter="open";save();render();};
+fQ.onclick = ()=>{ui.filter="q";ui.openBranches=TREE.map(b=>b.id);save();render();};
+expand.onclick = ()=>{ const all = ui.openBranches.length===TREE.length; ui.openBranches = all?[]:TREE.map(b=>b.id); expand.textContent = all?"Expand all":"Collapse all"; save(); render(); };
+reset.onclick = ()=>{ if(confirm("Clear all statuses and notes?")){ store.removeItem(KEY); location.reload(); } };
+document.getElementById("export").onclick = ()=>{
+  let md = "# Sem 6 Autopilot progress\n";
+  for (const b of TREE){ md += `\n## ${b.id}. ${b.name}\n`;
+    for (const l of b.leaves){ const s=S(l.id); md += `- [${s.status==="done"?"x":s.status==="part"?"~":" "}] ${l.id} ${l.name}${s.notes?` — ${s.notes.replace(/\n/g," ")}`:""}\n`; } }
+  copy(md,"Progress copied as Markdown");
+};
+render();
+</script>
+</body>
+</html>

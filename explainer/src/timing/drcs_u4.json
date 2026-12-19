@@ -1,0 +1,231 @@
+{
+ "video": "drcs_u4",
+ "title": "Design of Flat Slab",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 564,
+   "beats": [
+    18,
+    144,
+    310
+   ],
+   "ends": [
+    133,
+    298,
+    533
+   ],
+   "caps": [
+    "DRCS, Unit 4: Design of Flat Slabs.",
+    "A flat slab is a floor with no beams. It rests directly on its columns.",
+    "We'll get there the way engineers did: start with a normal floor, find its problems, and upgrade it step by step."
+   ]
+  },
+  {
+   "id": "why",
+   "dur": 1876,
+   "beats": [
+    18,
+    224,
+    394,
+    678,
+    885,
+    1183,
+    1491
+   ],
+   "ends": [
+    213,
+    382,
+    666,
+    873,
+    1171,
+    1480,
+    1846
+   ],
+   "caps": [
+    "Version one: a normal slab on beams. It works, but the beams hang down and steal headroom.",
+    "Every duct and pipe has to snake under them, and the formwork is slow and complex.",
+    "Version two: delete the beams. The slab now sits directly on the columns. That's a flat plate: fast to build, with a clean ceiling.",
+    "Load it up, and the column punches straight through the slab, like a pencil through paper. That's punching shear.",
+    "Upgrade one: thicken the slab around each column. That's a drop panel, and it must extend at least one third of the panel length in each direction.",
+    "Upgrade two: flare the top of the column into a column head, or capital. Only the part inside a 90 degree cone counts for design.",
+    "Together, that's a flat slab. Its minimum thickness is 125 mm, and without drops, the span to depth ratio is multiplied by 0.9."
+   ]
+  },
+  {
+   "id": "ddm",
+   "dur": 2010,
+   "beats": [
+    18,
+    201,
+    441,
+    761,
+    1083,
+    1373,
+    1727
+   ],
+   "ends": [
+    189,
+    430,
+    749,
+    1071,
+    1362,
+    1716,
+    1979
+   ],
+   "caps": [
+    "Now, how much moment does one panel carry? Take a panel L1 long and L2 wide.",
+    "Version one thinking: like a two-way slab, share the load between the two directions. For a flat slab, that's wrong.",
+    "With no beams, the full load must travel in each direction to reach the columns. So in each direction, the whole panel acts like one wide beam.",
+    "The total static moment is M₀ = W·Ln/8, where W is the total design load on the area L2 × Ln.",
+    "Ln is the clear span, face to face of the columns or capitals, but it's never taken less than 0.65 L1.",
+    "In an interior span, M₀ is split: 65 percent becomes negative moment at the supports, and 35 percent becomes positive moment at midspan.",
+    "In end spans, the split depends on how stiff the edge column is, through the ratio αc in the code coefficients."
+   ]
+  },
+  {
+   "id": "strips",
+   "dur": 1321,
+   "beats": [
+    18,
+    132,
+    359,
+    677,
+    853,
+    1090
+   ],
+   "ends": [
+    121,
+    347,
+    665,
+    841,
+    1078,
+    1291
+   ],
+   "caps": [
+    "But the moment isn't spread evenly across the panel's width.",
+    "The slab near the column lines is stiffer, so it attracts more moment. That band is called the column strip.",
+    "Each column strip extends a quarter of L2 on each side of the column line, but not more than a quarter of L1. The rest is the middle strip.",
+    "At an interior support, the column strip takes 75 percent of the negative moment.",
+    "At the exterior support, it takes all of it, 100 percent. And for positive moment, it takes 60 percent.",
+    "The middle strip gets whatever is left. Then each strip gets its own steel, designed just like a beam."
+   ]
+  },
+  {
+   "id": "transfer",
+   "dur": 1426,
+   "beats": [
+    18,
+    269,
+    491,
+    772,
+    928,
+    1208
+   ],
+   "ends": [
+    257,
+    480,
+    760,
+    917,
+    1197,
+    1396
+   ],
+   "caps": [
+    "Now, load only one side of a column, like an edge column, or an interior column with an empty panel next door.",
+    "The slab moments no longer balance, and the difference must go into the column. That's the unbalanced moment.",
+    "Part of it is transferred by flexure. The code fraction is α = 1 / (1 + ⅔·√(a1/a2)).",
+    "So extra steel is concentrated over the column head, to carry that share.",
+    "The rest, 1 − α, is transferred by eccentric shear, which raises the shear stress on one face of the critical section.",
+    "And the columns themselves are designed for this unbalanced moment, along with their axial load."
+   ]
+  },
+  {
+   "id": "shear",
+   "dur": 1800,
+   "beats": [
+    18,
+    251,
+    522,
+    918,
+    1249,
+    1540
+   ],
+   "ends": [
+    239,
+    510,
+    907,
+    1237,
+    1528,
+    1770
+   ],
+   "caps": [
+    "Punching shear is checked on a critical section at d/2 from the face of the column, capital, or drop.",
+    "The shear stress is the load divided by that perimeter times the effective depth: τv = V / (b₀·d).",
+    "The allowed stress is ks·τc, where τc = 0.25√fck, and ks = 0.5 + βc, but not more than 1.",
+    "For M25, τc is 1.25 N/mm². For a square column, βc is 1, so ks is capped at 1.",
+    "If τv is above ks·τc but below 1.5 τc, upgrade: add shear reinforcement around the column.",
+    "Above 1.5 τc, reinforcement isn't enough. Redesign: thicken the slab, or add a drop panel."
+   ]
+  },
+  {
+   "id": "efm",
+   "dur": 1574,
+   "beats": [
+    18,
+    171,
+    287,
+    453,
+    718,
+    832,
+    1182
+   ],
+   "ends": [
+    160,
+    275,
+    442,
+    707,
+    820,
+    1171,
+    1544
+   ],
+   "caps": [
+    "The direct design method is quick, but it only works for regular buildings.",
+    "It needs at least three continuous spans in each direction.",
+    "Panels must be rectangular, with the long span at most twice the short span.",
+    "Columns can be offset by at most 10 percent of the span, and successive spans can't differ by more than one third of the longer span.",
+    "And the live load can't exceed three times the dead load.",
+    "Break any rule, and we upgrade to the equivalent frame method. The building is sliced into frames along the column lines, each as wide as the panels on either side.",
+    "Each frame is analysed like a normal frame. For gravity loads, each floor is taken separately, with the far ends of the columns fixed. It can handle lateral loads too."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1883,
+   "beats": [
+    18,
+    90,
+    412,
+    855,
+    1176,
+    1506
+   ],
+   "ends": [
+    78,
+    401,
+    843,
+    1164,
+    1495,
+    1852
+   ],
+   "caps": [
+    "Quick recap for your MCQ.",
+    "Flat slab: minimum thickness 125 mm, drop at least one third of the span, and the column head inside a 90 degree cone.",
+    "Total moment M₀ = W·Ln/8, with Ln at least 0.65 L1. Interior span: 65 percent negative, 35 percent positive.",
+    "Column strip: 75 percent of the interior negative moment, 100 percent of the exterior negative, and 60 percent of the positive.",
+    "Punching shear at d/2: τc = 0.25√fck, times ks. Above 1.5 τc, redesign.",
+    "DDM needs three spans each way, panels within 2 to 1, and live load up to three times dead load. Next, Unit 5: earthquake resistant design."
+   ]
+  }
+ ]
+}

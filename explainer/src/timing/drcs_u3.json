@@ -1,0 +1,234 @@
+{
+ "video": "drcs_u3",
+ "title": "Design of Water Tank",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 575,
+   "beats": [
+    18,
+    136,
+    290
+   ],
+   "ends": [
+    125,
+    279,
+    544
+   ],
+   "caps": [
+    "DRCS, Unit 3: Design of Water Tanks.",
+    "A town needs water stored safely, day and night, for fifty years.",
+    "So let's build a tank the way engineers learned to: try something simple, watch it fail, and upgrade it, one problem at a time."
+   ]
+  },
+  {
+   "id": "classify",
+   "dur": 1742,
+   "beats": [
+    18,
+    190,
+    452,
+    687,
+    948,
+    1251,
+    1473
+   ],
+   "ends": [
+    178,
+    441,
+    676,
+    936,
+    1240,
+    1462,
+    1712
+   ],
+   "caps": [
+    "Version one: dig a pit and fill it. The water simply soaks away into the soil.",
+    "Version two: line the pit with concrete. That's an underground tank, cool and protected, but you need a pump to get the water out.",
+    "Version three: build it on the ground. It's easy to inspect, but it has too little head to push water up into buildings.",
+    "Version four: lift it onto a staging. Now gravity supplies the pressure. That's an elevated, or overhead, tank.",
+    "So by position, tanks are underground, resting on ground, or elevated. By shape, they are rectangular, circular, spherical, or Intze.",
+    "Tanks on the ground are also classified by how the wall meets the base: flexible, hinged, or fixed.",
+    "That joint decides how the wall behaves, and IS 3370 Part 4 gives the design tables for each case."
+   ]
+  },
+  {
+   "id": "stress",
+   "dur": 2259,
+   "beats": [
+    18,
+    266,
+    480,
+    950,
+    1367,
+    1660,
+    1958
+   ],
+   "ends": [
+    254,
+    469,
+    938,
+    1356,
+    1649,
+    1947,
+    2228
+   ],
+   "caps": [
+    "Version one: design the tank like an ordinary building slab. Tiny cracks are allowed there, and nobody notices.",
+    "In a tank, those cracks become leaks. Water seeps through, reaches the steel, and the bars start to rust.",
+    "Upgrade one: stop the concrete from cracking. IS 3370 limits its tensile stress. For M30, that's 1.5 N/mm² in direct tension, and 2.0 in bending.",
+    "Upgrade two: work the steel at a lower stress. Fe 415 is limited to about 130 N/mm² in a tank, instead of 230 in a normal building.",
+    "Some older textbooks, based on the 1965 code, still use 150. Follow the value your teacher uses.",
+    "Upgrade three: limit crack width to 0.2 mm, use at least M30 concrete, and seal every joint with a water stop.",
+    "IS 3370 has four parts: general requirements, reinforced concrete, prestressed concrete, and design tables."
+   ]
+  },
+  {
+   "id": "circular",
+   "dur": 1920,
+   "beats": [
+    18,
+    274,
+    502,
+    847,
+    1070,
+    1261,
+    1700
+   ],
+   "ends": [
+    263,
+    491,
+    835,
+    1059,
+    1250,
+    1688,
+    1889
+   ],
+   "caps": [
+    "Version one: a round tank with only vertical bars. Fill it, and the wall bursts open, like a barrel without its hoops.",
+    "Water presses outward equally all around, so the wall is stretched in rings. That pull is called hoop tension.",
+    "Upgrade: add horizontal ring steel. Pressure grows with depth, so hoop tension is largest at the base: T = γ·H·D/2 per metre height.",
+    "That's why the rings get closer together near the bottom. And the concrete is checked so this tension doesn't crack it.",
+    "Now the base. With a flexible base, the wall slides freely, and carries pure hoop tension.",
+    "With a fixed base, the floor grips the wall's foot, so the wall bends near the bottom and needs vertical steel. IS 3370 Part 4 gives these coefficients using H²/Dt.",
+    "A good first guess for wall thickness: t = 30H + 50 mm, with H in metres."
+   ]
+  },
+  {
+   "id": "rect",
+   "dur": 1635,
+   "beats": [
+    18,
+    167,
+    390,
+    692,
+    892,
+    1213
+   ],
+   "ends": [
+    156,
+    379,
+    681,
+    881,
+    1201,
+    1605
+   ],
+   "caps": [
+    "Version one: a simple box. Easy formwork, and easy to build.",
+    "Fill it, and each wall bulges outward. At the corners, the walls pull apart, and the joint cracks open.",
+    "Upgrade: add haunches, small fillets at every corner, with extra corner bars. Now the walls work together like one continuous ring.",
+    "So each wall carries bending from the water, plus direct tension from the walls pulling on its ends.",
+    "When the length is less than twice the breadth, the walls are designed as plates fixed at their edges, using IS 3370 Part 4 coefficients.",
+    "When L/B is 2 or more, the long walls act as cantilevers from the base, and the short walls span horizontally. The bottom H/4, or 1 m, acts as a cantilever."
+   ]
+  },
+  {
+   "id": "underground",
+   "dur": 1546,
+   "beats": [
+    18,
+    225,
+    494,
+    802,
+    1097,
+    1345
+   ],
+   "ends": [
+    213,
+    482,
+    790,
+    1085,
+    1334,
+    1515
+   ],
+   "caps": [
+    "Version one: bury the tank and fill it. Water pushes the walls outward, and the soil supports them.",
+    "Then, in the monsoon, the tank is emptied for cleaning. The water table rises, and the empty tank floats up, out of the ground.",
+    "Upgrade one: make it heavier than the uplift. Extend the base slab beyond the walls, so the soil sitting on that projection holds the tank down.",
+    "Upgrade two: design every wall for two opposite cases. Tank full with no soil outside, as during testing: water pushes out.",
+    "Tank empty with saturated soil outside: earth and water push in. So the walls need steel on both faces.",
+    "The roof slab carries the soil above it, and the base slab is checked for upward water pressure."
+   ]
+  },
+  {
+   "id": "intze",
+   "dur": 1845,
+   "beats": [
+    18,
+    265,
+    495,
+    707,
+    926,
+    1219,
+    1471
+   ],
+   "ends": [
+    254,
+    484,
+    696,
+    915,
+    1207,
+    1459,
+    1815
+   ],
+   "caps": [
+    "For a whole town, we need a big elevated tank. Version one: a cylinder with a flat bottom, sitting on columns.",
+    "That flat bottom is a huge slab carrying tonnes of water. It sags, and needs enormous depth and steel.",
+    "Upgrade one: curve the bottom into a dome. A dome carries load in compression, so it can be thin.",
+    "But a dome pushes outward at its edge. The ring beam below gets stretched, and needs a lot of hoop steel.",
+    "Upgrade two, the Intze idea: add a conical slab between the wall and the dome. The cone pushes inward, while the dome pushes outward.",
+    "Proportion them right, and the two horizontal thrusts cancel. The bottom ring girder then carries mainly vertical load.",
+    "So an Intze tank has a top dome, top ring beam, cylindrical wall, middle ring beam, conical slab, bottom dome, bottom ring girder, braced columns, and a foundation."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1364,
+   "beats": [
+    18,
+    90,
+    375,
+    764,
+    939,
+    1209
+   ],
+   "ends": [
+    78,
+    364,
+    753,
+    928,
+    1198,
+    1334
+   ],
+   "caps": [
+    "Quick recap for your MCQ.",
+    "By position, tanks are underground, on ground, or elevated. The design code is IS 3370, in four parts.",
+    "For M30, concrete tension is limited to 1.5 N/mm² direct and 2.0 in bending, with crack width up to 0.2 mm.",
+    "In a circular tank, hoop tension is γ·H·D/2, largest at the base.",
+    "Underground tanks are checked for tank full, tank empty, and uplift. And in an Intze tank, the cone's thrust balances the dome's.",
+    "Next, Unit 4: flat slabs, floors without any beams."
+   ]
+  }
+ ]
+}

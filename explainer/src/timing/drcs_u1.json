@@ -1,0 +1,210 @@
+{
+ "video": "drcs_u1",
+ "title": "Structural Layout and Design",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 651,
+   "beats": [
+    18,
+    151,
+    365
+   ],
+   "ends": [
+    139,
+    354,
+    620
+   ],
+   "caps": [
+    "DRCS, Unit 1: Structural Layout and Design.",
+    "In this unit, you take a G+3 building from a bare floor plan to fully detailed drawings.",
+    "We'll follow six ideas: loads, earthquakes, load flow, load combinations, the structural layout, and the final design."
+   ]
+  },
+  {
+   "id": "loads",
+   "dur": 1551,
+   "beats": [
+    18,
+    161,
+    372,
+    760,
+    889,
+    1289
+   ],
+   "ends": [
+    149,
+    361,
+    748,
+    877,
+    1277,
+    1520
+   ],
+   "caps": [
+    "Every design starts with one question: what is this building carrying?",
+    "Dead load is the permanent weight of the structure itself, from IS 875 Part 1.",
+    "Reinforced concrete weighs 25 kN/m³, so a 125 mm slab adds 3.125 kN/m² on its own.",
+    "Floor finish adds about 1 kN/m² more.",
+    "Imposed, or live, load is everything that moves: people, furniture, stored goods. IS 875 Part 2 gives 2 kN/m² for residential floors.",
+    "Wind load comes from IS 875 Part 3, and it grows with height, so the upper floors feel more of it."
+   ]
+  },
+  {
+   "id": "seismic",
+   "dur": 1790,
+   "beats": [
+    18,
+    257,
+    503,
+    1075,
+    1473
+   ],
+   "ends": [
+    245,
+    492,
+    1064,
+    1462,
+    1760
+   ],
+   "caps": [
+    "An earthquake doesn't push a building from the side. The ground moves, and the building's own mass tries to stay behind.",
+    "That inertia creates horizontal forces at every floor, and IS 1893 tells us how big they are.",
+    "India is divided into seismic zones. In the 2016 code, the zone factor Z is 0.10 in Zone II, 0.16 in Zone III, 0.24 in Zone IV and 0.36 in Zone V.",
+    "Heavier buildings attract more force. The seismic weight includes the full dead load plus 25 percent of the imposed load, when the imposed load is up to 3 kN/m².",
+    "You'll calculate these forces in detail in Unit 5. For now, remember: the lateral load comes from mass times ground acceleration."
+   ]
+  },
+  {
+   "id": "flow",
+   "dur": 1061,
+   "beats": [
+    18,
+    98,
+    241,
+    600,
+    870
+   ],
+   "ends": [
+    87,
+    229,
+    588,
+    858,
+    1031
+   ],
+   "caps": [
+    "Now, follow a load on its way down.",
+    "It lands on the slab, and the slab passes it to the beams around it.",
+    "In a two-way slab, lines at 45° from each corner split the panel. The long beams get trapezoidal loads, and the short beams get triangular ones.",
+    "The beams carry the load to the columns, the columns carry it down floor by floor, and the footings spread it safely into the soil.",
+    "Slab, beam, column, footing. If any link is missing, the load has nowhere to go."
+   ]
+  },
+  {
+   "id": "combos",
+   "dur": 1474,
+   "beats": [
+    18,
+    191,
+    464,
+    590,
+    799,
+    1258
+   ],
+   "ends": [
+    179,
+    452,
+    578,
+    787,
+    1246,
+    1443
+   ],
+   "caps": [
+    "Loads rarely act alone, so we design for the worst set that can happen together.",
+    "In limit state design, each load is multiplied by a partial safety factor, from IS 456, Table 18.",
+    "Dead plus imposed load: 1.5 times both.",
+    "With wind or earthquake added: 1.2 times dead, imposed and lateral load together.",
+    "With dead and lateral load alone: 1.5 times both, and also 0.9 times dead plus 1.5 times lateral, because less weight means less resistance to uplift and overturning.",
+    "Each member is designed for whichever combination governs: the one that gives the biggest effect."
+   ]
+  },
+  {
+   "id": "layout",
+   "dur": 1268,
+   "beats": [
+    18,
+    212,
+    405,
+    577,
+    805,
+    1023
+   ],
+   "ends": [
+    201,
+    393,
+    566,
+    793,
+    1012,
+    1237
+   ],
+   "caps": [
+    "Before any calculation, you draw the structural layout: where every column and beam will go.",
+    "Start with the architect's plan. Place columns at the corners and at the junctions of walls.",
+    "Keep spans moderate, roughly 3 to 6 metres, so beams stay economical.",
+    "Run beams under walls, so no wall sits on a bare slab, and avoid columns in the middle of rooms.",
+    "Line the columns up in both directions to form clear frames, and keep them continuous from footing to roof.",
+    "Finally, name every member, like C1, B1 and S1, so the drawings and calculations match."
+   ]
+  },
+  {
+   "id": "g3",
+   "dur": 1344,
+   "beats": [
+    18,
+    216,
+    497,
+    844,
+    1161
+   ],
+   "ends": [
+    205,
+    485,
+    833,
+    1149,
+    1314
+   ],
+   "caps": [
+    "Now, put it all together for a G+3 building: a ground floor plus three upper floors.",
+    "First, analysis. Pull out one frame, apply the load combinations, and find the bending moments and shear forces in every member.",
+    "Next, design. IS 456 and the design aids in SP 16 give the size and the steel needed for each slab, beam, column and footing.",
+    "Then, detailing. SP 34 shows how to draw the bars, laps, bends and stirrups, so the site team builds exactly what you designed.",
+    "Analysis, design, detailing. That's the whole of Unit 1 in three words."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 809,
+   "beats": [
+    18,
+    90,
+    350,
+    448,
+    719
+   ],
+   "ends": [
+    78,
+    339,
+    437,
+    708,
+    778
+   ],
+   "caps": [
+    "Quick recap for your MCQ.",
+    "Concrete weighs 25 kN/m³, and residential imposed load is 2 kN/m².",
+    "The load path is slab, beam, column, footing.",
+    "The main load factor is 1.5, and it drops to 1.2 when wind or earthquake acts along with imposed load.",
+    "Next unit: retaining walls."
+   ]
+  }
+ ]
+}

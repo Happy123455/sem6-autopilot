@@ -1,0 +1,822 @@
+{
+ "_about": "One YouTube search per topic: q is what's searched, k are words that show a short is about this topic (used to score and to suggest a topic). Edit freely; syllabus terms only.",
+ "_languages": [
+  "en",
+  "hi",
+  "gu"
+ ],
+ "d1.loads": {
+  "q": "IS 875 dead load live load explained",
+  "k": [
+   "is 875",
+   "dead load",
+   "live load",
+   "imposed load",
+   "self weight"
+  ]
+ },
+ "d1.lateral": {
+  "q": "wind load and seismic load on buildings explained",
+  "k": [
+   "wind load",
+   "seismic load",
+   "lateral load",
+   "earthquake load"
+  ]
+ },
+ "d1.flow": {
+  "q": "load path in building slab beam column footing",
+  "k": [
+   "load path",
+   "load transfer",
+   "load flow",
+   "load distribution"
+  ]
+ },
+ "d1.combos": {
+  "q": "load combinations IS 456 1.5 DL LL",
+  "k": [
+   "load combination",
+   "partial safety factor",
+   "1.5"
+  ]
+ },
+ "d1.layout": {
+  "q": "structural layout of building column positioning",
+  "k": [
+   "column layout",
+   "structural layout",
+   "column position",
+   "framing plan"
+  ]
+ },
+ "d1.g3": {
+  "q": "G+3 building frame design RCC",
+  "k": [
+   "g+3",
+   "frame analysis",
+   "building frame",
+   "detailing"
+  ]
+ },
+ "d2.types": {
+  "q": "types of retaining walls",
+  "k": [
+   "retaining wall",
+   "gravity wall",
+   "cantilever wall",
+   "counterfort"
+  ]
+ },
+ "d2.pressure": {
+  "q": "active and passive earth pressure retaining wall",
+  "k": [
+   "active earth pressure",
+   "passive earth pressure",
+   "rankine",
+   "earth pressure"
+  ]
+ },
+ "d2.stability": {
+  "q": "retaining wall stability overturning sliding bearing",
+  "k": [
+   "overturning",
+   "sliding",
+   "bearing pressure",
+   "factor of safety",
+   "stability"
+  ]
+ },
+ "d2.cantilever": {
+  "q": "cantilever retaining wall design stem heel toe",
+  "k": [
+   "cantilever retaining wall",
+   "stem",
+   "heel",
+   "toe",
+   "shear key"
+  ]
+ },
+ "d2.counterfort": {
+  "q": "counterfort retaining wall",
+  "k": [
+   "counterfort",
+   "buttress"
+  ]
+ },
+ "d2.ground": {
+  "q": "retaining wall surcharge water table backfill",
+  "k": [
+   "surcharge",
+   "water table",
+   "submerged",
+   "backfill",
+   "drainage",
+   "weep hole"
+  ]
+ },
+ "d3.classify": {
+  "q": "types of water tanks underground elevated circular rectangular",
+  "k": [
+   "water tank",
+   "elevated tank",
+   "overhead tank",
+   "underground tank"
+  ]
+ },
+ "d3.analysis": {
+  "q": "water tank wall base joint flexible rigid",
+  "k": [
+   "flexible base",
+   "rigid base",
+   "fixed base",
+   "hinged base",
+   "joint"
+  ]
+ },
+ "d3.stress": {
+  "q": "IS 3370 water tank crack width permissible stress",
+  "k": [
+   "is 3370",
+   "crack",
+   "permissible stress",
+   "water retaining",
+   "watertight"
+  ]
+ },
+ "d3.circular": {
+  "q": "circular water tank hoop tension",
+  "k": [
+   "hoop tension",
+   "circular tank",
+   "hoop"
+  ]
+ },
+ "d3.rect": {
+  "q": "rectangular water tank design",
+  "k": [
+   "rectangular tank",
+   "rectangular water tank"
+  ]
+ },
+ "d3.underground": {
+  "q": "underground water tank uplift design",
+  "k": [
+   "underground tank",
+   "uplift",
+   "buoyancy",
+   "tank empty"
+  ]
+ },
+ "d3.intze": {
+  "q": "Intze tank",
+  "k": [
+   "intze"
+  ]
+ },
+ "d4.why": {
+  "q": "flat slab drop panel column head",
+  "k": [
+   "flat slab",
+   "drop panel",
+   "column head",
+   "column capital"
+  ]
+ },
+ "d4.ddm": {
+  "q": "flat slab direct design method",
+  "k": [
+   "direct design method",
+   "ddm",
+   "total moment",
+   "mo"
+  ]
+ },
+ "d4.strips": {
+  "q": "flat slab column strip middle strip",
+  "k": [
+   "column strip",
+   "middle strip"
+  ]
+ },
+ "d4.transfer": {
+  "q": "flat slab moment transfer to column",
+  "k": [
+   "moment transfer",
+   "unbalanced moment",
+   "slab column connection"
+  ]
+ },
+ "d4.shear": {
+  "q": "punching shear flat slab",
+  "k": [
+   "punching shear",
+   "two way shear",
+   "critical section"
+  ]
+ },
+ "d4.limits": {
+  "q": "direct design method limitations flat slab IS 456",
+  "k": [
+   "limitations",
+   "conditions",
+   "direct design method"
+  ]
+ },
+ "d4.efm": {
+  "q": "equivalent frame method flat slab",
+  "k": [
+   "equivalent frame"
+  ]
+ },
+ "d5.philosophy": {
+  "q": "earthquake resistant design philosophy minor moderate severe",
+  "k": [
+   "earthquake resistant",
+   "design philosophy",
+   "collapse prevention",
+   "life safety"
+  ]
+ },
+ "d5.coeff": {
+  "q": "seismic coefficient method base shear IS 1893",
+  "k": [
+   "base shear",
+   "seismic coefficient",
+   "is 1893",
+   "zone factor",
+   "response reduction"
+  ]
+ },
+ "d5.virtues": {
+  "q": "earthquake resistant building strength stiffness ductility",
+  "k": [
+   "ductility",
+   "stiffness",
+   "strength",
+   "configuration"
+  ]
+ },
+ "d5.capacity": {
+  "q": "capacity design strong column weak beam",
+  "k": [
+   "strong column weak beam",
+   "capacity design",
+   "plastic hinge"
+  ]
+ },
+ "d5.ductile": {
+  "q": "ductile detailing IS 13920 135 degree hook",
+  "k": [
+   "is 13920",
+   "ductile detailing",
+   "135",
+   "hook",
+   "confining",
+   "stirrup"
+  ]
+ },
+ "d5.irregular": {
+  "q": "soft storey building irregularity earthquake",
+  "k": [
+   "soft storey",
+   "irregularity",
+   "re-entrant",
+   "torsion",
+   "weak storey"
+  ]
+ },
+ "p1.definition": {
+  "q": "what is estimation in civil engineering",
+  "k": [
+   "estimate",
+   "estimation",
+   "estimating"
+  ]
+ },
+ "p1.units": {
+  "q": "units of measurement estimation civil works",
+  "k": [
+   "units of measurement",
+   "cubic metre",
+   "square metre",
+   "running metre"
+  ]
+ },
+ "p1.approx": {
+  "q": "plinth area method approximate estimate",
+  "k": [
+   "plinth area",
+   "cubical content",
+   "approximate estimate",
+   "preliminary estimate"
+  ]
+ },
+ "p1.sheets": {
+  "q": "measurement sheet abstract sheet estimate",
+  "k": [
+   "measurement sheet",
+   "abstract",
+   "abstract sheet"
+  ]
+ },
+ "p1.terms": {
+  "q": "contingencies work charged establishment lead lift estimation",
+  "k": [
+   "contingencies",
+   "work charged",
+   "lead",
+   "lift",
+   "prime cost",
+   "provisional sum"
+  ]
+ },
+ "p1.longshort": {
+  "q": "long wall short wall method estimation",
+  "k": [
+   "long wall",
+   "short wall"
+  ]
+ },
+ "p1.centreline": {
+  "q": "centre line method estimation",
+  "k": [
+   "centre line",
+   "center line",
+   "central line"
+  ]
+ },
+ "p1.is1200": {
+  "q": "IS 1200 deduction rules plaster openings",
+  "k": [
+   "is 1200",
+   "deduction",
+   "openings",
+   "mode of measurement"
+  ]
+ },
+ "p2.foundation": {
+  "q": "foundation quantity estimation excavation PCC",
+  "k": [
+   "foundation",
+   "excavation",
+   "footing",
+   "pcc"
+  ]
+ },
+ "p2.frame": {
+  "q": "quantity of concrete column beam slab estimation",
+  "k": [
+   "column",
+   "beam",
+   "slab",
+   "concrete quantity"
+  ]
+ },
+ "p2.stair": {
+  "q": "staircase quantity estimation concrete",
+  "k": [
+   "staircase",
+   "stair",
+   "waist slab",
+   "steps"
+  ]
+ },
+ "p2.lintel": {
+  "q": "lintel quantity estimation bearing",
+  "k": [
+   "lintel",
+   "bearing"
+  ]
+ },
+ "p2.steel": {
+  "q": "steel weight d2/162 formula",
+  "k": [
+   "d2/162",
+   "162",
+   "weight of steel",
+   "steel quantity"
+  ]
+ },
+ "p2.bbs": {
+  "q": "bar bending schedule bend deduction",
+  "k": [
+   "bar bending schedule",
+   "bbs",
+   "bend deduction",
+   "cutting length",
+   "hook length"
+  ]
+ },
+ "p2.earthwork": {
+  "q": "earthwork cutting filling road canal estimation",
+  "k": [
+   "cutting",
+   "filling",
+   "earthwork",
+   "mid section",
+   "prismoidal",
+   "trapezoidal"
+  ]
+ },
+ "p2.asphalt": {
+  "q": "bituminous road layers estimation",
+  "k": [
+   "bituminous",
+   "asphalt",
+   "road layers",
+   "wbm",
+   "tack coat"
+  ]
+ },
+ "p2.culvert": {
+  "q": "culvert types slab culvert pipe culvert",
+  "k": [
+   "culvert"
+  ]
+ },
+ "p3.spec": {
+  "q": "specification in civil engineering importance",
+  "k": [
+   "specification",
+   "specifications"
+  ]
+ },
+ "p3.types": {
+  "q": "general and detailed specification",
+  "k": [
+   "general specification",
+   "detailed specification",
+   "types of specification"
+  ]
+ },
+ "p3.materials": {
+  "q": "good brick test field tests",
+  "k": [
+   "brick",
+   "cement",
+   "sand",
+   "aggregate",
+   "material test"
+  ]
+ },
+ "p3.works": {
+  "q": "brickwork specification construction method",
+  "k": [
+   "brickwork",
+   "english bond",
+   "plastering",
+   "curing",
+   "workmanship"
+  ]
+ },
+ "p3.sor": {
+  "q": "schedule of rates DSR market rate",
+  "k": [
+   "schedule of rates",
+   "dsr",
+   "ssr",
+   "market rate"
+  ]
+ },
+ "p3.rate": {
+  "q": "rate analysis civil engineering",
+  "k": [
+   "rate analysis",
+   "analysis of rates"
+  ]
+ },
+ "p3.quantities": {
+  "q": "material calculation brickwork bricks cement sand",
+  "k": [
+   "number of bricks",
+   "bricks",
+   "cement bags",
+   "dry volume",
+   "1.33",
+   "labour"
+  ]
+ },
+ "p3.overheads": {
+  "q": "overhead charges contractor profit rate analysis",
+  "k": [
+   "overhead",
+   "profit",
+   "contractor's profit",
+   "water charges"
+  ]
+ },
+ "p4.decide": {
+  "q": "engineering economics decision making alternatives",
+  "k": [
+   "engineering economics",
+   "decision",
+   "alternatives"
+  ]
+ },
+ "p4.tvm": {
+  "q": "time value of money explained",
+  "k": [
+   "time value of money",
+   "present worth",
+   "future worth",
+   "interest"
+  ]
+ },
+ "p4.cfd": {
+  "q": "cash flow diagram engineering economics",
+  "k": [
+   "cash flow diagram",
+   "cash flow"
+  ]
+ },
+ "p4.equiv": {
+  "q": "present worth annual worth comparison of alternatives",
+  "k": [
+   "present worth",
+   "annual worth",
+   "equivalent annual",
+   "equivalence"
+  ]
+ },
+ "p4.tax": {
+  "q": "after tax cash flow depreciation engineering economics",
+  "k": [
+   "after tax",
+   "income tax",
+   "tax",
+   "depreciation"
+  ]
+ },
+ "p4.inflation": {
+  "q": "inflation real interest rate engineering economics",
+  "k": [
+   "inflation",
+   "real interest",
+   "real rate"
+  ]
+ },
+ "p4.public": {
+  "q": "public project evaluation benefits disbenefits",
+  "k": [
+   "public project",
+   "disbenefit",
+   "benefits"
+  ]
+ },
+ "p4.bc": {
+  "q": "benefit cost ratio method",
+  "k": [
+   "benefit cost ratio",
+   "b/c",
+   "benefit-cost",
+   "bcr"
+  ]
+ },
+ "p5.vpc": {
+  "q": "value price and cost difference valuation",
+  "k": [
+   "value",
+   "price",
+   "cost"
+  ]
+ },
+ "p5.depreciation": {
+  "q": "depreciation methods straight line valuation",
+  "k": [
+   "depreciation",
+   "straight line",
+   "declining balance",
+   "constant percentage"
+  ]
+ },
+ "p5.obsolescence": {
+  "q": "obsolescence in valuation",
+  "k": [
+   "obsolescence"
+  ]
+ },
+ "p5.sinking": {
+  "q": "sinking fund valuation civil engineering building",
+  "k": [
+   "sinking fund"
+  ]
+ },
+ "p5.types": {
+  "q": "types of value market value book value scrap value",
+  "k": [
+   "market value",
+   "book value",
+   "scrap value",
+   "salvage value",
+   "distress value"
+  ]
+ },
+ "p5.factors": {
+  "q": "factors affecting value of property",
+  "k": [
+   "factors affecting",
+   "location",
+   "property value"
+  ]
+ },
+ "p5.tenure": {
+  "q": "leasehold and freehold property",
+  "k": [
+   "leasehold",
+   "freehold",
+   "lease"
+  ]
+ },
+ "p5.easement": {
+  "q": "easement right of way property law",
+  "k": [
+   "easement",
+   "right of way",
+   "prescription"
+  ]
+ },
+ "p5.rent": {
+  "q": "standard rent fixation valuation",
+  "k": [
+   "standard rent",
+   "rent",
+   "fair rent"
+  ]
+ },
+ "p5.income": {
+  "q": "gross income outgoings net income valuation",
+  "k": [
+   "gross income",
+   "outgoings",
+   "net income"
+  ]
+ },
+ "p5.capvalue": {
+  "q": "years purchase capitalized value",
+  "k": [
+   "years purchase",
+   "year's purchase",
+   "years' purchase",
+   "capitalized value",
+   "capitalised value"
+  ]
+ },
+ "p5.tables": {
+  "q": "valuation tables present value annuity",
+  "k": [
+   "valuation table",
+   "present value",
+   "annuity"
+  ]
+ },
+ "p5.methods": {
+  "q": "methods of valuation rental method land and building method",
+  "k": [
+   "rental method",
+   "land and building method",
+   "development method",
+   "methods of valuation",
+   "comparative method"
+  ]
+ },
+ "p5.other": {
+  "q": "valuation of agricultural land and industrial property",
+  "k": [
+   "agricultural land",
+   "industrial",
+   "valuation of"
+  ]
+ },
+ "_spicy_about": "Trendy hooks tied to the syllabus (games, AI, viral failures, mega-projects). One search each, most-viewed first; the AI check keeps only ones that connect to a syllabus topic.",
+ "_spicy": [
+  {
+   "id": "s.gta6-city",
+   "q": "GTA 6 Vice City buildings real life engineering",
+   "unit": "drcs1"
+  },
+  {
+   "id": "s.gta-physics",
+   "q": "GTA 5 building bridge physics real engineering explained",
+   "unit": "drcs1"
+  },
+  {
+   "id": "s.ai-structural",
+   "q": "AI structural engineering design building 2026",
+   "unit": "drcs1"
+  },
+  {
+   "id": "s.skyscraper",
+   "q": "how skyscrapers stand wind load explained animation",
+   "unit": "drcs1"
+  },
+  {
+   "id": "s.landslide-wall",
+   "q": "retaining wall failure landslide viral explained",
+   "unit": "drcs2"
+  },
+  {
+   "id": "s.tank-burst",
+   "q": "water tank collapse burst viral why engineering",
+   "unit": "drcs3"
+  },
+  {
+   "id": "s.3dprint",
+   "q": "3D printed concrete house construction 2026",
+   "unit": "drcs4"
+  },
+  {
+   "id": "s.parking-collapse",
+   "q": "parking garage slab collapse punching shear explained",
+   "unit": "drcs4"
+  },
+  {
+   "id": "s.shake-table",
+   "q": "earthquake shake table test building viral",
+   "unit": "drcs5"
+  },
+  {
+   "id": "s.japan-quake",
+   "q": "Japan earthquake proof building technology base isolation",
+   "unit": "drcs5"
+  },
+  {
+   "id": "s.ai-estimate",
+   "q": "AI construction cost estimation software takeoff",
+   "unit": "ppv1"
+  },
+  {
+   "id": "s.robot-site",
+   "q": "construction robot bricklaying rebar tying AI",
+   "unit": "ppv3"
+  },
+  {
+   "id": "s.gta-cost",
+   "q": "how much would GTA 6 Vice City cost to build in real life",
+   "unit": "ppv4"
+  },
+  {
+   "id": "s.megaproject",
+   "q": "mega project cost overrun explained engineering",
+   "unit": "ppv4"
+  },
+  {
+   "id": "s.burj-cost",
+   "q": "Burj Khalifa construction cost and engineering",
+   "unit": "ppv4"
+  },
+  {
+   "id": "s.ai-valuation",
+   "q": "AI property valuation real estate price prediction",
+   "unit": "ppv5"
+  },
+  {
+   "id": "s.meme-site",
+   "q": "civil engineering memes site engineer funny",
+   "unit": "drcs1",
+   "meme": true
+  },
+  {
+   "id": "s.meme-architect",
+   "q": "architect vs civil engineer funny short",
+   "unit": "drcs1",
+   "meme": true
+  },
+  {
+   "id": "s.meme-concrete",
+   "q": "concrete construction funny engineering short",
+   "unit": "drcs4",
+   "meme": true
+  },
+  {
+   "id": "s.meme-quake",
+   "q": "earthquake building funny engineering animation short",
+   "unit": "drcs5",
+   "meme": true
+  },
+  {
+   "id": "s.meme-estimate",
+   "q": "contractor estimate vs actual cost funny",
+   "unit": "ppv1",
+   "meme": true
+  },
+  {
+   "id": "s.meme-quantity",
+   "q": "site engineer life funny quantity surveyor",
+   "unit": "ppv2",
+   "meme": true
+  },
+  {
+   "id": "s.meme-budget",
+   "q": "construction budget overrun funny meme",
+   "unit": "ppv4",
+   "meme": true
+  },
+  {
+   "id": "s.meme-property",
+   "q": "property price valuation funny real estate meme",
+   "unit": "ppv5",
+   "meme": true
+  }
+ ]
+}

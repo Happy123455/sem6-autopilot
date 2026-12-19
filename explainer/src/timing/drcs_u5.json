@@ -1,0 +1,386 @@
+{
+ "video": "drcs_u5",
+ "title": "Earthquake Resistant Design of Buildings",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 778,
+   "beats": [
+    18,
+    178,
+    515
+   ],
+   "ends": [
+    166,
+    504,
+    747
+   ],
+   "caps": [
+    "DRCS, Unit 5: Earthquake Resistant Design of Buildings.",
+    "Here's an empty plot in seismic zone three. Let's build a four-storey RC frame on it, like the one from Unit 1, designed for gravity loads only.",
+    "Columns, beams, slabs, brick walls. It costs about ₹1.2 crore, and the families move in."
+   ]
+  },
+  {
+   "id": "philosophy",
+   "dur": 2153,
+   "beats": [
+    18,
+    155,
+    353,
+    471,
+    629,
+    788,
+    962,
+    1201,
+    1402,
+    1621,
+    1837
+   ],
+   "ends": [
+    144,
+    342,
+    459,
+    618,
+    776,
+    951,
+    1189,
+    1391,
+    1610,
+    1826,
+    2122
+   ],
+   "caps": [
+    "Year two. A small tremor. The building rattles for a few seconds.",
+    "Hairline cracks appear in the plaster. ₹40,000 of patching, and life goes on.",
+    "Year nine. A moderate earthquake, much stronger this time.",
+    "The beams crack where they meet the columns, and the brick walls split diagonally.",
+    "The families move out for three weeks, and the repairs cost ₹6 lakh.",
+    "Fine. Let's make it unbreakable, so even the biggest earthquake does nothing to it.",
+    "The columns get huge, the beams get deep, and the estimate jumps from ₹1.2 crore to about ₹2 crore.",
+    "All that, for an earthquake that may never come in the building's fifty-year life. Nobody will pay for it.",
+    "So the code makes a deal. In minor shaking: no damage. In moderate shaking: damage we can repair.",
+    "In a severe, rare earthquake: heavy damage is allowed, but no collapse. Everyone walks out alive.",
+    "That's the earthquake resistant design philosophy of IS 1893. To use it, we need a number: how hard does an earthquake push?"
+   ]
+  },
+  {
+   "id": "coeff",
+   "dur": 3282,
+   "beats": [
+    18,
+    248,
+    514,
+    890,
+    1112,
+    1467,
+    1763,
+    2220,
+    2515,
+    2953
+   ],
+   "ends": [
+    237,
+    503,
+    879,
+    1101,
+    1456,
+    1752,
+    2208,
+    2503,
+    2941,
+    3252
+   ],
+   "caps": [
+    "Seen from the front, most of the building's weight sits at the floors. So let's lump it there: four masses on a stick.",
+    "When the ground jerks sideways, those masses try to stay where they were. That inertia is the force: mass times acceleration.",
+    "First try: the building feels exactly the ground's acceleration. The code gives it as a fraction of g, the zone factor Z. In zone three, Z = 0.16.",
+    "So V = (W/g) × Z·g = Z·W. Sixteen percent of the weight.",
+    "But the building isn't rigid. It sways, and the sway amplifies the shaking. The design spectrum, Sa/g, says by how much: up to 2.5 times.",
+    "Now it's 0.16 × 2.5: forty percent of the weight, pushing sideways. That's the unbreakable building again.",
+    "Remember the deal: damage is allowed, as long as the frame bends without breaking. So divide by R, the response reduction factor: 5 for a special moment resisting frame, 3 for an ordinary one.",
+    "Z is for the maximum considered earthquake. We design for the design basis earthquake, which is half of it. So Z becomes Z/2.",
+    "Schools and hospitals must do better, so multiply by the importance factor I: 1.5 for them, 1.2 for buildings with over 200 occupants, and 1.0 for the rest.",
+    "Together: Ah = (Z/2)·(I/R)·(Sa/g), and the base shear is Vb = Ah·W."
+   ]
+  },
+  {
+   "id": "dist",
+   "dur": 3212,
+   "beats": [
+    18,
+    328,
+    898,
+    1477,
+    1834,
+    2216,
+    2405,
+    2638,
+    2978
+   ],
+   "ends": [
+    316,
+    886,
+    1466,
+    1823,
+    2205,
+    2394,
+    2627,
+    2967,
+    3181
+   ],
+   "caps": [
+    "Sa/g depends on the building's natural period T, the time for one full sway. Short, stiff buildings sit on the flat top of the curve.",
+    "Before it's built, we estimate T from its size. For a bare RC frame, Ta = 0.075 h^0.75. With brick infill walls, like ours, Ta = 0.09 h/√d.",
+    "Here h = 12 m, and d, the base width along the shaking, is also 12 m. So Ta ≈ 0.31 s. On medium soil, the curve stays flat up to 0.55 s, so Sa/g = 2.5.",
+    "So Ah = 0.08 × 1/5 × 2.5 = 0.04. The base shear is only 4 percent of the weight.",
+    "Which weight? All the dead load, plus part of the live load: 25 percent if it's up to 3 kN/m², 50 percent above that. The roof's live load is left out.",
+    "Now share the base shear between the floors. First try: split it equally, a quarter each.",
+    "But when the building sways, the top moves the most. The upper floors accelerate more, so they should get more force.",
+    "The code uses weight times height squared: Qi = Vb·Wi·hi² / ΣWj·hj².",
+    "With equal floors, the roof takes more than half the base shear, and the first floor only about three percent."
+   ]
+  },
+  {
+   "id": "stiff",
+   "dur": 2154,
+   "beats": [
+    18,
+    267,
+    340,
+    531,
+    838,
+    1139,
+    1479,
+    1729,
+    1919
+   ],
+   "ends": [
+    256,
+    328,
+    519,
+    827,
+    1128,
+    1467,
+    1718,
+    1908,
+    2123
+   ],
+   "caps": [
+    "Back to our building. We jacket every column with new steel and concrete, so the frame is strong enough for these forces.",
+    "That's the first virtue: strength.",
+    "Year fifteen. Another moderate earthquake. This time, the beams and columns don't crack.",
+    "But the floors swing so far apart that the walls crack, the windows shatter, and the lift jams. ₹8 lakh, and none of it was the structure.",
+    "Strong isn't enough. The frame is too floppy. What hurts the walls is storey drift: how far one floor moves relative to the floor below.",
+    "IS 1893 limits storey drift to 0.004 times the storey height. For our 3 m storeys, that's just 12 mm.",
+    "So we stiffen it. The columns are jacketed again, wider in the shaking direction, and the beams are deepened from below.",
+    "Next earthquake, the drift stays under 12 millimetres, and the walls and glass survive.",
+    "That's the second virtue: stiffness. Strength stops it breaking. Stiffness stops it swaying too far."
+   ]
+  },
+  {
+   "id": "capacity",
+   "dur": 3660,
+   "beats": [
+    18,
+    149,
+    418,
+    718,
+    950,
+    1213,
+    1517,
+    1657,
+    1915,
+    2162,
+    2496,
+    3044,
+    3213
+   ],
+   "ends": [
+    138,
+    407,
+    707,
+    939,
+    1201,
+    1505,
+    1646,
+    1903,
+    2151,
+    2485,
+    3032,
+    3202,
+    3630
+   ],
+   "caps": [
+    "Year thirty. The severe, rare earthquake finally arrives.",
+    "We designed for only one fifth of its real force, because R was five. That was a promise: the frame would bend, not break.",
+    "But we detailed it like an ordinary building. A ground storey column cracks diagonally, its concrete bursts, and the bars buckle out.",
+    "The whole storey leans. Everyone gets out, but the building is condemned. ₹1.2 crore, gone.",
+    "It broke in the worst possible place: a column, which holds up everything above it. And it broke in shear, which is sudden and brittle.",
+    "A beam that bends is different. Its steel stretches a long way, it gives warning, and it keeps carrying load. That's ductility, the third virtue.",
+    "So we rebuild on the same plot, and this time we choose where it breaks.",
+    "Let the beam ends be the weak link, and make everything else stronger than those beams can ever push it. That's capacity design.",
+    "Look at one joint. The beams on both sides bend it the same way, and the columns above and below have to resist them.",
+    "If the columns yield first, the whole storey swings on its column hinges and collapses. If the beams yield first, the frame sways as one, and stays up.",
+    "So columns must be stronger than beams. Equal isn't enough, because real steel is often stronger than its label. IS 13920 asks for ΣMc ≥ 1.4 ΣMb at every joint.",
+    "Shear gets the same treatment. Take one beam, swaying, with a hinge at each end.",
+    "Taking moments about one end gives the shear: (MA + MB)/L. Design for the gravity shear plus 1.4 times that, so the beam always bends before it can fail in shear."
+   ]
+  },
+  {
+   "id": "ductile",
+   "dur": 3439,
+   "beats": [
+    18,
+    206,
+    360,
+    736,
+    1117,
+    1511,
+    1898,
+    2107,
+    2525,
+    2881,
+    3069
+   ],
+   "ends": [
+    194,
+    348,
+    725,
+    1106,
+    1499,
+    1886,
+    2095,
+    2514,
+    2870,
+    3058,
+    3409
+   ],
+   "caps": [
+    "Now the steel inside the new building. Here's a beam end, right where the hinge will form.",
+    "The contractor bends the stirrup hooks to 90 degrees. They're quicker to tie.",
+    "Year thirty-eight, a moderate earthquake. At the hinge, the cover spalls off, the 90 degree hooks spring open, and the main bars buckle. ₹3 lakh of repairs.",
+    "So every stirrup becomes a closed hoop, with 135 degree hooks bent back into the core, and an extension of 6 bar diameters, at least 65 mm.",
+    "Near the ends, over 2d from the column face, the hoops come closer: at most d/4, 6 times the smallest bar diameter, or 100 mm. Elsewhere, d/2.",
+    "At least two bars run along the top and bottom of the whole beam. At the column face, the bottom steel is at least half the top steel, because the moment reverses when the shaking does.",
+    "Laps stay away from the hinges: never inside the joint, and never within 2d of the column face.",
+    "Columns get the same care. Over a length l₀ at each end, the largest of the column depth, one sixth of the clear height, and 450 mm, we add special confining hoops.",
+    "Their spacing is at most a quarter of the smaller side, 6 bar diameters, or 100 mm. Confined concrete can squeeze much further before it crushes.",
+    "Column laps go only in the middle half of the height, and the hoops carry on right through the joint.",
+    "Year forty-four, another moderate earthquake. Neat bending cracks at the beam ends, the hoops hold everything in place, and the building needs only plaster and paint."
+   ]
+  },
+  {
+   "id": "vertical",
+   "dur": 2974,
+   "beats": [
+    18,
+    242,
+    390,
+    703,
+    913,
+    1290,
+    1699,
+    1807,
+    2210,
+    2607
+   ],
+   "ends": [
+    230,
+    378,
+    692,
+    901,
+    1279,
+    1688,
+    1796,
+    2198,
+    2596,
+    2944
+   ],
+   "caps": [
+    "Year fifty. The owner wants parking. Let's knock out the ground floor walls and keep only the columns.",
+    "Upstairs, the brick walls stiffen every storey. Down here, there's nothing.",
+    "The next earthquake sends almost all the sway into the open ground storey. The ground columns crack top and bottom, and the building is propped up for months.",
+    "₹15 lakh. That's a soft storey: its lateral stiffness is less than the storey above.",
+    "Fix: put the stiffness back. RC walls go into the parking floor, so it's as stiff as the floors above. A storey that's weaker than the one above is a weak storey, with the same cure.",
+    "Next, a big water tank and a gym go on the roof. That floor now weighs more than 150 percent of the floor below: a mass irregularity. Heavy and high attracts big forces.",
+    "Fix: the tank moves to its own tower on the ground.",
+    "Pulling the upper floors in with setbacks, so one storey is more than 125 percent the width of the next, is a vertical geometric irregularity. The step is where it cracks.",
+    "A column that stops on a beam, to open up a hall below, is a floating column. Its whole load now hangs on that beam. Fix: take every column straight down to the foundation.",
+    "And shear walls that jump sideways between storeys are an in-plane discontinuity. For all of these, the cure is the same: keep the load path straight and simple."
+   ]
+  },
+  {
+   "id": "plan",
+   "dur": 2504,
+   "beats": [
+    18,
+    189,
+    422,
+    650,
+    860,
+    1032,
+    1298,
+    1728,
+    2084,
+    2259
+   ],
+   "ends": [
+    178,
+    411,
+    638,
+    849,
+    1021,
+    1287,
+    1716,
+    2073,
+    2247,
+    2473
+   ],
+   "caps": [
+    "Now the plan. The owner adds a wing at the side, so the building becomes an L.",
+    "The two arms sway differently, and they fight each other at the inside corner. Cracks open right at the junction.",
+    "₹5 lakh. That's a re-entrant corner: a projection more than 15 percent of the plan dimension.",
+    "Fix: cut them apart with a separation gap. Two simple rectangles, each free to sway on its own.",
+    "Then a lift and a staircase go in, with stiff concrete walls, all in one corner.",
+    "The stiff corner holds still, and the far end swings around it. The building twists, and the far corner columns take the damage.",
+    "When one end moves more than 1.5 times the other end, that's a torsional irregularity. Fix: spread the stiff walls out symmetrically, so the centre of stiffness sits near the centre of mass.",
+    "Floor openings over half the floor area, columns stepping out of line between floors, and frames that aren't parallel to the main axes are the other plan irregularities.",
+    "That's the fourth virtue: configuration. Keep it simple, regular and symmetric.",
+    "Strength, stiffness, ductility and configuration: the four virtues of earthquake resistant design."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 2746,
+   "beats": [
+    18,
+    90,
+    356,
+    843,
+    1477,
+    1775,
+    2212
+   ],
+   "ends": [
+    78,
+    345,
+    831,
+    1466,
+    1763,
+    2201,
+    2716
+   ],
+   "caps": [
+    "Quick recap for your MCQ.",
+    "Philosophy: minor shaking, no damage. Moderate shaking, repairable damage. Severe shaking, damage but no collapse.",
+    "Vb = Ah·W, with Ah = (Z/2)(I/R)(Sa/g). Zone three: Z = 0.16. R is 5 for a special frame, 3 for an ordinary one.",
+    "Ta = 0.075 h^0.75 for a bare RC frame, or 0.09 h/√d with infill. Floor forces go with W·h², and storey drift is limited to 0.004 h.",
+    "Capacity design: strong column, weak beam, ΣMc ≥ 1.4 ΣMb.",
+    "IS 13920: 135 degree hooks, hoops at d/4 or closer within 2d of the beam ends, column confinement over l₀, and column laps in the middle half.",
+    "Irregularities: soft storey, mass over 150 percent, geometry over 125 percent, re-entrant corners over 15 percent, and torsion over 1.5. That's all five units of DRCS."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Hold the Wall · DRCS Unit 2</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; color: #e6edf3; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #hud { position: fixed; top: 10px; left: 12px; right: 12px; display: flex; gap: 14px; align-items: flex-start; pointer-events: none; }
+  #hud .sc { font-weight: 800; font-size: 20px; }
+  #hud .sc small { display: block; font-size: 11px; font-weight: 500; opacity: .7; }
+  #bars { margin-left: auto; display: grid; grid-template-columns: auto 120px; gap: 3px 8px; font-size: 11.5px; align-items: center; }
+  #bars .b { height: 7px; border-radius: 4px; background: #ffffff1a; position: relative; overflow: hidden; }
+  #bars .b i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width .25s; }
+  #bars .b u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; opacity: .7; }
+  #guns { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 8px; }
+  #guns button { width: 74px; padding: 7px 4px 6px; border-radius: 14px; border: 2px solid #ffffff22; background: #161b22cc; color: #e6edf3; font: inherit; font-size: 11px; cursor: pointer; }
+  #guns button b { display: block; font-size: 22px; line-height: 1.1; }
+  #guns button.on { border-color: var(--c); box-shadow: 0 0 16px var(--c); background: #1f2630; }
+  #guns button kbd { opacity: .5; font-size: 10px; }
+  #toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); max-width: min(560px, 92vw); text-align: center; font-size: 14px; padding: 8px 14px; border-radius: 12px; background: #000a; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #card { position: fixed; inset: 0; display: grid; place-items: center; background: #0008; backdrop-filter: blur(3px); }
+  #card > div { width: min(560px, 92vw); max-height: 90vh; overflow: auto; background: #161b22; border: 1px solid #30363d; border-radius: 18px; padding: 20px 22px; }
+  #card h1 { margin: 0 0 4px; font-size: 24px; }
+  #card h2 { margin: 14px 0 6px; font-size: 15px; }
+  #card p { margin: 6px 0; }
+  #card table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  #card td { padding: 5px 4px; border-top: 1px solid #30363d; vertical-align: top; }
+  #card .go { margin-top: 14px; width: 100%; padding: 12px; font: inherit; font-size: 16px; font-weight: 700; border: 0; border-radius: 12px; background: #2f81f7; color: #fff; cursor: pointer; }
+  #card .dim { opacity: .65; font-size: 12.5px; }
+  .back { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); color: #e6edf3; opacity: .5; font-size: 12px; text-decoration: none; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+  <div class="sc"><span id="score">0</span><small>score · wave <span id="wave">1</span> · best <span id="best">0</span></small></div>
+  <div class="sc"><span id="combo">×1</span><small>combo</small></div>
+  <div id="bars"></div>
+</div>
+<div id="guns"></div>
+<div id="toast"></div>
+<div id="card"></div>
+<script>
+// Hold the Wall: DRCS Unit 2 (retaining walls) as an elemental shooter. Every enemy is a real failure of a retaining wall,
+// and only its real cure stops it (like elemental immunity): water pressure → weep holes, sliding → shear key,
+// overturning → longer heel, bearing failure at the toe → wider toe, a very tall cantilever stem → counterfort.
+// What gets through lowers that safety check; one check under 1.0 and the wall fails the way a real one would.
+// Replay: enemies you got wrong come back more often next run (kept in this browser), waves get faster, and from
+// wave 3 some enemies carry two failures at once (cure the outer one first).
+"use strict";
+const EL = {
+  water: {name: "Water pressure", icon: "💧", c: "#3ea6ff", cure: "drain", check: "drain",
+    why: "Weep holes and a drain let the water out, so there's no water pressure on the back of the wall.",
+    wrong: "Water behind the wall adds full water pressure. Only drainage (weep holes) removes it."},
+  slide: {name: "Sliding", icon: "➡️", c: "#f2994a", cure: "key", check: "slide",
+    why: "A shear key digs into the soil below the base and adds passive resistance against sliding.",
+    wrong: "The thrust pushes the whole wall sideways. Base friction isn't enough: add a shear key."},
+  overturn: {name: "Overturning", icon: "↻", c: "#b37feb", cure: "heel", check: "over",
+    why: "A longer heel carries more soil on top of it, and that weight holds the wall down against tipping.",
+    wrong: "The earth's push tries to tip the wall about its toe. The soil sitting on a longer heel resists that."},
+  bearing: {name: "Bearing failure", icon: "⬇", c: "#e3b341", cure: "toe", check: "bear",
+    why: "A wider toe spreads the load over more ground, so the pressure under the toe stays below what the soil can take.",
+    wrong: "Too much pressure under the toe and the soil gives way. Widen the base at the toe."},
+  tall: {name: "Tall wall bending", icon: "📏", c: "#f85149", cure: "cf", check: "stem",
+    why: "Above about 6 m a cantilever stem bends too much. Counterforts tie the stem to the heel, so the stem spans between them like a slab.",
+    wrong: "A very tall cantilever stem bends hugely at its base. Past about 6 m, use a counterfort wall."},
+};
+const GUNS = [
+  {id: "drain", name: "Weep holes", icon: "💧", c: "#3ea6ff"},
+  {id: "key", name: "Shear key", icon: "⛏", c: "#f2994a"},
+  {id: "heel", name: "Longer heel", icon: "⟶", c: "#b37feb"},
+  {id: "toe", name: "Wider toe", icon: "⟵", c: "#e3b341"},
+  {id: "cf", name: "Counterfort", icon: "🔺", c: "#f85149"},
+];
+const CHECKS = [
+  {id: "drain", name: "Drainage"}, {id: "slide", name: "FS sliding"}, {id: "over", name: "FS overturning"},
+  {id: "bear", name: "Bearing"}, {id: "stem", name: "Stem bending"},
+];
+const KEYS = Object.keys(EL);
+const store = {get: (k, d) => { try { return JSON.parse(localStorage.getItem("wall." + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem("wall." + k, JSON.stringify(v))};
+
+const cv = document.getElementById("cv"), g = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", resize); resize();
+
+// ----- state -----
+let S;
+function fresh() {
+  return {score: 0, wave: 0, combo: 1, gun: 0, enemies: [], shots: [], parts: [], pops: [], fs: Object.fromEntries(CHECKS.map((c) => [c.id, 2.0])),
+    spawnLeft: 0, spawnT: 0, waveT: 0, over: false, shake: 0, tilt: 0, slideX: 0, failed: null, t: 0,
+    log: Object.fromEntries(KEYS.map((k) => [k, {hit: 0, miss: 0, wrong: 0}]))};
+}
+// the ground line, the wall and the backfill (fractions of the screen)
+const geo = () => { const gy = H * 0.72, wx = Math.max(120, W * 0.2); return {gy, wx, top: gy - H * 0.42, stem: 22, heel: 120, toe: 46}; };
+
+// enemies you got wrong before come more often (each miss adds weight; it fades as you get them right)
+function pickEl() {
+  const w = store.get("weights", {});
+  const ws = KEYS.map((k) => 1 + (w[k] || 0));
+  let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < KEYS.length; i++) if ((r -= ws[i]) < 0) return KEYS[i];
+  return KEYS[0];
+}
+function nextWave() {
+  S.wave++; S.spawnLeft = 5 + S.wave * 2; S.spawnT = 1.2; S.waveT = 0;
+  toast(S.wave === 1 ? "Wave 1. Pick the right fix (1–5 or tap), aim, click to fire." : `Wave ${S.wave}${S.wave === 3 ? ": some failures now come in pairs. Cure the outer ring first." : ""}`);
+}
+function spawn() {
+  const {gy, wx} = geo();
+  const els = [pickEl()];
+  if (S.wave >= 3 && Math.random() < Math.min(0.45, 0.12 * (S.wave - 2))) { let b = pickEl(); if (b === els[0]) b = KEYS[(KEYS.indexOf(b) + 1) % KEYS.length]; els.push(b); }
+  const y = gy - 30 - Math.random() * (gy - geo().top - 40);
+  S.enemies.push({x: W + 30, y, els, r: 22 + 6 * (els.length - 1), v: (38 + S.wave * 7) * (0.8 + Math.random() * 0.4), wob: Math.random() * 6, hitT: 0, immuneT: 0, target: wx + 30});
+}
+
+// ----- input -----
+let mouse = {x: W / 2, y: H / 2};
+const gunsEl = document.getElementById("guns");
+GUNS.forEach((gn, i) => {
+  const b = document.createElement("button");
+  b.style.setProperty("--c", gn.c);
+  b.innerHTML = `<b>${gn.icon}</b>${gn.name}<br><kbd>${i + 1}</kbd>`;
+  b.onpointerdown = (e) => { e.stopPropagation(); setGun(i); };
+  gunsEl.appendChild(b);
+});
+function setGun(i) { S.gun = i; [...gunsEl.children].forEach((b, k) => b.classList.toggle("on", k === i)); }
+addEventListener("keydown", (e) => { const n = Number(e.key); if (n >= 1 && n <= 5) setGun(n - 1); if (e.key === " " && !S.over) fire(mouse.x, mouse.y); });
+cv.addEventListener("pointermove", (e) => { mouse = {x: e.clientX, y: e.clientY}; });
+cv.addEventListener("pointerdown", (e) => { mouse = {x: e.clientX, y: e.clientY}; if (!S.over && !cardOpen) fire(e.clientX, e.clientY); });
+function muzzle() { const {wx, top} = geo(); return {x: wx + 10, y: top + 10}; }
+function fire(tx, ty) {
+  const m = muzzle(), a = Math.atan2(ty - m.y, tx - m.x), gn = GUNS[S.gun];
+  S.shots.push({x: m.x, y: m.y, vx: Math.cos(a) * 900, vy: Math.sin(a) * 900, gun: gn.id, c: gn.c, life: 1.2});
+  beep(520 + S.gun * 60, 0.04, "square", 0.04);
+}
+
+// ----- sound (tiny synth, no files) -----
+let ac = null;
+function beep(f, d, type = "sine", vol = 0.08) {
+  try {
+    ac ||= new AudioContext();
+    const o = ac.createOscillator(), v = ac.createGain();
+    o.type = type; o.frequency.value = f; v.gain.value = vol;
+    v.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+    o.connect(v).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+  } catch {}
+}
+
+// ----- feedback -----
+const toastEl = document.getElementById("toast");
+let toastT = 0;
+function toast(s, secs = 3.2) { toastEl.textContent = s; toastEl.style.opacity = 1; toastT = secs; }
+function pop(x, y, txt, c) { S.pops.push({x, y, txt, c, t: 1.1}); }
+function burst(x, y, c, n = 16) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 80 + Math.random() * 240; S.parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0.6 + Math.random() * 0.4, c}); } }
+
+// ----- update -----
+function update(dt) {
+  S.t += dt;
+  if (toastT > 0 && (toastT -= dt) <= 0) toastEl.style.opacity = 0;
+  if (S.over) { S.tilt = Math.min(1.1, S.tilt + (S.failed === "over" ? 0.5 : 0) * dt); S.slideX = Math.min(160, S.slideX + (S.failed === "slide" ? 60 : 0) * dt); return; }
+  S.shake = Math.max(0, S.shake - dt * 3);
+  if (S.spawnLeft > 0 && (S.spawnT -= dt) <= 0) { spawn(); S.spawnLeft--; S.spawnT = Math.max(0.45, 1.9 - S.wave * 0.12) * (0.7 + Math.random() * 0.6); }
+  if (S.spawnLeft === 0 && S.enemies.length === 0) { S.score += 50 * S.wave; heal(); nextWave(); }
+  for (const e of S.enemies) {
+    e.x -= e.v * dt; e.y += Math.sin(S.t * 3 + e.wob) * 12 * dt; e.hitT = Math.max(0, e.hitT - dt); e.immuneT = Math.max(0, e.immuneT - dt);
+    if (e.x - e.r < e.target) reach(e);
+  }
+  S.enemies = S.enemies.filter((e) => !e.dead);
+  for (const s of S.shots) {
+    s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt;
+    for (const e of S.enemies) if (!s.dead && Math.hypot(s.x - e.x, s.y - e.y) < e.r + 6) { s.dead = true; hit(e, s); }
+  }
+  S.shots = S.shots.filter((s) => !s.dead && s.life > 0 && s.x < W + 40 && s.y > -40 && s.y < H + 40);
+  for (const p of S.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.t -= dt; }
+  S.parts = S.parts.filter((p) => p.t > 0);
+  for (const p of S.pops) { p.y -= 30 * dt; p.t -= dt; }
+  S.pops = S.pops.filter((p) => p.t > 0);
+}
+function heal() { for (const c of CHECKS) S.fs[c.id] = Math.min(2.0, S.fs[c.id] + 0.25); }
+function hit(e, s) {
+  const outer = e.els[e.els.length - 1], el = EL[outer];
+  if (el.cure === s.gun) {
+    e.els.pop(); e.hitT = 0.15; S.log[outer].hit++;
+    S.score += 10 * S.combo; S.combo = Math.min(9, S.combo + 1);
+    burst(e.x, e.y, el.c, e.els.length ? 10 : 22);
+    pop(e.x, e.y - e.r - 6, `${el.icon} cured`, el.c);
+    if (S.log[outer].hit <= 2 || Math.random() < 0.15) toast(`${el.name}: ${el.why}`, 4.5);
+    beep(880, 0.08); beep(1320, 0.1, "triangle", 0.05);
+    if (!e.els.length) e.dead = true; else e.r -= 6;
+  } else {
+    e.immuneT = 0.5; S.combo = 1; S.log[outer].wrong++;
+    pop(e.x, e.y - e.r - 6, "IMMUNE", "#8b949e");
+    toast(`✗ ${GUNS.find((g) => g.id === s.gun).name} doesn't stop ${el.name.toLowerCase()}. ${el.wrong}`, 4.5);
+    beep(160, 0.15, "sawtooth", 0.05);
+  }
+}
+function reach(e) {
+  e.dead = true; S.combo = 1; S.shake = 1;
+  for (const k of e.els) {
+    const el = EL[k];
+    S.log[k].miss++;
+    S.fs[el.check] -= 0.35 + S.wave * 0.02;
+    pop(geo().wx + 40, e.y, `${el.icon} ${CHECKS.find((c) => c.id === el.check).name} ↓`, "#f85149");
+    if (S.fs[el.check] < 1.0 && !S.over) return fail(el.check, k);
+  }
+  burst(e.x, e.y, "#8b949e", 10); beep(110, 0.25, "sawtooth", 0.07);
+}
+function fail(check, k) {
+  S.over = true; S.failed = check; S.shake = 2; beep(70, 0.9, "sawtooth", 0.12);
+  const w = store.get("weights", {});
+  for (const key of KEYS) w[key] = Math.max(0, Math.min(6, (w[key] || 0) * 0.7 + S.log[key].miss + S.log[key].wrong * 0.5 - S.log[key].hit * 0.15));
+  store.set("weights", w);
+  const best = Math.max(store.get("best", 0), S.score); store.set("best", best);
+  const runs = store.get("runs", 0) + 1; store.set("runs", runs);
+  setTimeout(() => endCard(k), 1400);
+}
+
+// ----- draw -----
+function draw() {
+  const {gy, wx, top, stem, heel, toe} = geo();
+  g.save();
+  if (S.shake > 0) g.translate((Math.random() - 0.5) * 10 * S.shake, (Math.random() - 0.5) * 6 * S.shake);
+  // sky and ground
+  const sky = g.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, "#0b1d33"); sky.addColorStop(1, "#1b3350");
+  g.fillStyle = sky; g.fillRect(0, 0, W, gy);
+  g.fillStyle = "#3b2f22"; g.fillRect(0, gy, W, H - gy);
+  // the backfill (raised soil behind the wall) and wet patches where water got through
+  g.fillStyle = "#5a4630"; g.fillRect(wx + stem, top, W - wx, gy - top);
+  g.fillStyle = "#6b553b"; for (let i = 0; i < 70; i++) { const x = wx + stem + ((i * 97) % (W - wx)), y = top + ((i * 53) % (gy - top)); g.fillRect(x, y, 3, 2); }
+  if (S.fs.drain < 2) { g.fillStyle = `rgba(62,166,255,${(2 - S.fs.drain) * 0.25})`; g.fillRect(wx + stem, top + (gy - top) * (S.fs.drain - 1), W - wx, gy); }
+  // the wall: stem + base (toe on the left, heel under the backfill), tilting about the toe or sliding when it fails
+  g.save();
+  g.translate(wx - toe + S.slideX, gy + 18);
+  g.rotate(-S.tilt);
+  g.translate(-(wx - toe), -(gy + 18));
+  const crack = S.fs.stem < 1.6;
+  g.fillStyle = "#9aa4ae"; g.strokeStyle = "#cfd6dd"; g.lineWidth = 1.5;
+  g.beginPath(); g.rect(wx, top - 8, stem, gy - top + 8); g.fill(); g.stroke();
+  g.beginPath(); g.rect(wx - toe, gy, toe + stem + heel, 18); g.fill(); g.stroke();
+  // shear key and counterfort hints grow as you use them (just decoration)
+  g.fillStyle = "#7d8790"; g.fillRect(wx + 2, gy + 18, 14, 16);
+  if (crack) { g.strokeStyle = "#1b1f24"; g.lineWidth = 2; g.beginPath(); g.moveTo(wx + stem, gy - 30); g.lineTo(wx + 9, gy - 18); g.lineTo(wx + 14, gy - 6); g.stroke(); }
+  // weep holes
+  g.fillStyle = "#0d1117"; for (let y = gy - 20; y > top + 20; y -= 46) g.fillRect(wx, y, stem, 5);
+  g.restore();
+  // turret on top of the wall, aiming at the pointer
+  const m = muzzle(), a = Math.atan2(mouse.y - m.y, mouse.x - m.x), gn = GUNS[S.gun];
+  g.save(); g.translate(m.x, m.y); g.rotate(a);
+  g.fillStyle = gn.c; g.shadowColor = gn.c; g.shadowBlur = 14; g.fillRect(0, -5, 34, 10); g.restore();
+  g.beginPath(); g.arc(m.x, m.y, 12, 0, 6.28); g.fillStyle = "#c9d1d9"; g.fill();
+  if (!S.over) { g.setLineDash([4, 8]); g.strokeStyle = gn.c + "66"; g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(mouse.x, mouse.y); g.stroke(); g.setLineDash([]); }
+  // enemies: concentric rings, outer = the failure to cure first
+  for (const e of S.enemies) {
+    let r = e.r;
+    for (let i = e.els.length - 1; i >= 0; i--) {
+      const el = EL[e.els[i]];
+      g.beginPath(); g.arc(e.x, e.y, r, 0, 6.28);
+      g.fillStyle = e.immuneT > 0 ? "#8b949e" : el.c; g.shadowColor = el.c; g.shadowBlur = e.hitT > 0 ? 30 : 12;
+      g.globalAlpha = i === e.els.length - 1 ? 0.95 : 0.85; g.fill(); g.globalAlpha = 1; g.shadowBlur = 0;
+      r -= 7;
+    }
+    const outer = EL[e.els[e.els.length - 1]];
+    g.font = `${Math.round(e.r * 0.9)}px system-ui`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    g.fillText(outer.icon, e.x, e.y + 1);
+    g.font = "11px system-ui"; g.fillStyle = "#e6edf3cc"; g.fillText(outer.name, e.x, e.y + e.r + 11);
+  }
+  for (const s of S.shots) { g.beginPath(); g.arc(s.x, s.y, 5, 0, 6.28); g.fillStyle = s.c; g.shadowColor = s.c; g.shadowBlur = 14; g.fill(); g.shadowBlur = 0; }
+  for (const p of S.parts) { g.globalAlpha = Math.max(0, p.t); g.fillStyle = p.c; g.fillRect(p.x, p.y, 3, 3); }
+  g.globalAlpha = 1;
+  g.font = "bold 14px system-ui"; g.textAlign = "center";
+  for (const p of S.pops) { g.globalAlpha = Math.min(1, p.t * 1.5); g.fillStyle = p.c; g.fillText(p.txt, p.x, p.y); }
+  g.globalAlpha = 1;
+  g.restore();
+}
+// HUD: score, combo and the five safety checks (1.0 = the wall fails; the line marks it)
+const barsEl = document.getElementById("bars");
+barsEl.innerHTML = CHECKS.map((c) => `<span>${c.name}</span><div class="b"><i id="b-${c.id}"></i><u style="left:50%"></u></div>`).join("");
+function hud() {
+  document.getElementById("score").textContent = S.score;
+  document.getElementById("wave").textContent = S.wave;
+  document.getElementById("combo").textContent = "×" + S.combo;
+  document.getElementById("best").textContent = Math.max(store.get("best", 0), S.score);
+  for (const c of CHECKS) {
+    const v = S.fs[c.id], el = document.getElementById("b-" + c.id);
+    el.style.width = `${Math.max(0, Math.min(1, v / 2)) * 100}%`;
+    el.style.background = v < 1.2 ? "#f85149" : v < 1.5 ? "#e3b341" : "#3fb950";
+  }
+}
+
+// ----- cards -----
+const cardEl = document.getElementById("card");
+let cardOpen = true;
+function startCard() {
+  const w = store.get("weights", {}), runs = store.get("runs", 0);
+  const weak = KEYS.filter((k) => (w[k] || 0) >= 1).map((k) => `${EL[k].icon} ${EL[k].name}`);
+  cardEl.innerHTML = `<div><h1>🧱 Hold the Wall</h1><p class="dim">DRCS Unit 2 · Retaining walls${runs ? ` · run ${runs + 1}` : ""}</p>
+    <p>Failures roll through the backfill towards your cantilever retaining wall. Each one is immune to everything except its real cure.</p>
+    <table>${KEYS.map((k, i) => `<tr><td>${EL[k].icon} <b>${EL[k].name}</b></td><td>→ ${GUNS.find((g) => g.id === EL[k].cure).icon} ${GUNS.find((g) => g.id === EL[k].cure).name} <span class="dim">(${GUNS.findIndex((g) => g.id === EL[k].cure) + 1})</span></td></tr>`).join("")}</table>
+    <p class="dim">${runs ? "The table is here for now. Try a run without reading it." : "Learn the pairs, then it's about speed."} What gets past you lowers that safety check. Under 1.0 and the wall fails.</p>
+    ${weak.length ? `<p>More of these this run (you missed them before): <b>${weak.join(", ")}</b></p>` : ""}
+    <button class="go">Start (or press Enter)</button></div>`;
+  cardEl.style.display = "grid"; cardOpen = true;
+  cardEl.querySelector(".go").onclick = begin;
+}
+function begin() { cardEl.style.display = "none"; cardOpen = false; S = fresh(); setGun(0); nextWave(); }
+addEventListener("keydown", (e) => { if (e.key === "Enter" && cardOpen) begin(); });
+const HOW = {
+  drain: "The water behind the wall couldn't get out. Its pressure added to the earth pressure until the wall gave way.",
+  slide: "The horizontal thrust beat the friction under the base, and the wall slid forward.",
+  over: "The overturning moment about the toe beat the restoring moment of the wall and the soil on the heel, and the wall tipped over.",
+  bear: "The pressure under the toe went past what the soil could carry, and the ground gave way.",
+  stem: "The cantilever stem cracked where it meets the base, where the bending is greatest.",
+};
+function endCard(k) {
+  const rows = KEYS.map((key) => {
+    const l = S.log[key];
+    return `<tr><td>${EL[key].icon} ${EL[key].name}</td><td>${l.hit} cured</td><td>${l.wrong ? `<b>${l.wrong} wrong fix</b>` : "–"}</td><td>${l.miss ? `<b>${l.miss} got through</b>` : "–"}</td></tr>`;
+  }).join("");
+  const worst = KEYS.slice().sort((a, b) => (S.log[b].miss + S.log[b].wrong) - (S.log[a].miss + S.log[a].wrong))[0];
+  cardEl.innerHTML = `<div><h1>The wall failed: ${CHECKS.find((c) => c.id === S.failed).name}</h1>
+    <p>${HOW[S.failed]}</p><p><b>The cure:</b> ${EL[k].why}</p>
+    <h2>Score ${S.score} · wave ${S.wave} · best ${store.get("best", 0)}</h2>
+    <table>${rows}</table>
+    ${S.log[worst].miss + S.log[worst].wrong ? `<p>Next run brings more <b>${EL[worst].icon} ${EL[worst].name}</b>. ${EL[worst].wrong}</p>` : ""}
+    <p class="dim">For the MCQs: factor of safety against sliding at least 1.4 (IS 456). Cantilever walls up to about 6 m; above that, counterforts.</p>
+    <button class="go">Again (Enter)</button></div>`;
+  cardEl.style.display = "grid"; cardOpen = true;
+  cardEl.querySelector(".go").onclick = begin;
+}
+
+// ----- loop -----
+S = fresh(); setGun(0); startCard();
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!cardOpen || S.over) update(dt);
+  draw(); hud();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "_about": "Bing News searches (newest first) for the News tab, each tied to a unit. Edit freely: q is the search, unit is drcs1..5 or ppv1..5. Only these words are sent to Bing News, nothing about you.",
+  "queries": [
+    {"q": "AI structural design engineering", "unit": "drcs1"},
+    {"q": "building collapse structural failure India", "unit": "drcs1"},
+    {"q": "3D printed building concrete", "unit": "drcs1"},
+    {"q": "self-healing concrete OR low-carbon concrete breakthrough", "unit": "drcs1"},
+    {"q": "retaining wall collapse landslide highway", "unit": "drcs2"},
+    {"q": "water tank collapse OR overhead tank failure", "unit": "drcs3"},
+    {"q": "parking garage collapse OR punching shear slab", "unit": "drcs4"},
+    {"q": "earthquake resistant building design", "unit": "drcs5"},
+    {"q": "seismic code IS 1893 OR base isolation building", "unit": "drcs5"},
+    {"q": "AI construction cost estimation", "unit": "ppv1"},
+    {"q": "BIM quantity takeoff automation", "unit": "ppv2"},
+    {"q": "cement steel price India construction", "unit": "ppv3"},
+    {"q": "construction robot site automation", "unit": "ppv3"},
+    {"q": "infrastructure project cost overrun delay India", "unit": "ppv4"},
+    {"q": "bridge project benefit cost OR public works economics", "unit": "ppv4"},
+    {"q": "property valuation circle rate India real estate", "unit": "ppv5"}
+  ]
+}

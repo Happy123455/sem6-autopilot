@@ -1,0 +1,85 @@
+0.0|5.35|in|Ladies and gentlemen! Live from a hill in Rajkot!
+5.2|9.0|in|Blue corner! Twenty-four metres of water tank!
+8.9|11.7|in|Big head! Skinny leg!
+11.7|16.1|in|Red corner! Thirty-nine metres a second! The Wind!
+16.1|18.4|in|Booooo!
+18.4|21.3|in|Get ready to... calculate!
+21.2|23.2|in|Ding ding!
+31.0|35.85|v1|Thirty-nine's my basic, that's me half asleep!
+31.0|35.85|v1|Times K-one, K-two, K-three: now watch me leap!
+35.7|40.6|v1|K-one! A hundred years you wanna stay?
+35.7|40.6|v1|One point oh six! You'll meet me on my worst day!
+40.4|45.85|v1|K-two! Table two! Point nine eight down low, I'm shy
+40.4|45.85|v1|One point one up at the top! Now I fly!
+45.6|50.55|v1|K-three! Three degrees! Under that, I'm only one
+45.6|50.55|v1|Your hill's one in seven! Degree mode! Eight! Now I run!
+50.3|55.15|p1|Hill or a cliff? Hill! That's figure fifteen!
+50.3|55.15|p1|Upwind or down? Up! Read the left side clean!
+55.0|60.6|p1|Hill height over length, times one point two! That's C!
+55.0|60.6|p1|Off the curve, point eight will do! That's S!
+60.4|64.5|p1|One plus C times S! So what's the score?
+64.4|67.1|p1|K-three! One point one four!
+67.0|71.6|c1|Big head! Skinny leg!
+67.0|71.6|c1|Ten metres wide on a four-metre peg!
+71.4|76.75|c1|Square the speed! Times point six! Pressure!
+71.4|76.75|c1|Times my shape, times my size: that's how hard he hits! Force!
+76.6|80.95|c1|Big head! Skinny leg!
+76.6|80.95|c1|Huff and puff, windbag! I don't beg!
+80.6|85.95|c1|Force times height! Add all four! Own it!
+80.6|85.95|c1|This is my... OVERTURNING! ...moment!
+85.7|87.6|v2|Round two! Force!
+87.3|91.75|v2|I'm round, but draw me flat! That's wrong! Shh, it's allowed!
+91.5|94.4|v2|Just my shadow on the wall! Now count it out loud!
+94.1|96.8|v2|Leg's a rectangle, seventeen by four! Sixty-eight!
+96.6|99.7|v2|Neck: average width seven, by two, no more! Fourteen!
+99.4|101.95|v2|Ten by four! That's no ego, it's water! Forty!
+101.7|104.4|v2|Triangle, ten by one! Half, like Sir taught ya! Five!
+104.1|106.75|p2|Shape is height over width! Which width do we pick?
+106.5|108.8|p2|The skinny leg! Not the head! That's the trick!
+108.5|111.1|p2|Twenty-four over four! I'm a six! Out of ten!
+110.8|113.95|p2|Table twenty-three, rough and round! Look again! Point eight two!
+113.7|117.6|p2|Not sure? Pick the number that's meaner to me!
+117.6|122.6|p2|Safe side, always! One! Two! Three!
+122.6|127.35|c2|Big head! Skinny leg!
+122.6|127.35|c2|Ten metres wide on a four-metre peg!
+127.1|132.3|c2|Square the speed! Times point six! Pressure!
+127.1|132.3|c2|Times my shape, times my size: that's how hard he hits! Force!
+132.1|136.6|c2|Big head! Skinny leg!
+132.1|136.6|c2|Huff and puff, windbag! I don't beg!
+136.3|141.9|c2|Force times height! Add all four! Own it!
+136.3|141.9|c2|This is my... OVERTURNING! ...moment!
+142.6|152.4|b|They laugh at my figure, but nobody asks why
+142.6|152.4|b|Every curve has a job when you stand up this high
+152.0|161.8|b|My hat is a dome, and a dome's one big squeeze
+152.0|161.8|b|So it hardly needs steel, and the dust slides with ease
+161.4|166.7|b|My head's pulled in hoops by the water inside
+161.4|166.7|b|And my neck slims it down, so my leg's not too wide
+166.3|173.6|b|My leg hides the stairs and the pump from the thieves
+166.3|173.6|b|Leave a motor outside? By the morning, it leaves!
+177.8|180.0|bd|Round three! Moment!
+179.7|182.4|bd|Leg! Eighty-one point nine seven! Ow!
+182.1|184.9|bd|Neck! Sixteen point eight seven! Ow!
+184.6|187.0|bd|Head! Fifty-two point eight one! Ow!
+186.7|189.4|bd|Hat! Six point six! Are you done?
+189.1|193.8|bd|Hardest hit? My leg. But it's down by the floor
+189.1|193.8|bd|Push near the hinge and you won't move a door!
+193.5|198.6|bd|Softer hit, my head, but it's twenty-one high
+193.5|198.6|bd|Push at the handle and watch that door fly!
+198.5|204.0|bd|Eleven-oh-nine! Nearly half of the lot!
+198.5|204.0|bd|Twenty-two sixty-three point four! That's all you've got?
+208.0|213.0|c3|Big head! Skinny leg!
+208.0|213.0|c3|Ten metres wide on a four-metre peg!
+212.7|217.95|c3|Square the speed! Times point six! Pressure!
+212.7|217.95|c3|Times my shape, times my size: that's how hard he hits! Force!
+217.7|222.4|c3|Big head! Skinny leg!
+217.7|222.4|c3|Huff and puff, windbag! I don't beg!
+222.0|227.1|c3|Twenty-two sixty-three point four! Own it!
+222.0|227.1|c3|This is my... OVERTURNING! ...moment!
+226.9|230.5|o|Pressure? Point six V squared!
+230.4|232.0|o|Which width? Skinny leg!
+231.8|233.8|o|Calculator? Degree mode!
+233.6|235.7|o|Hill? Figure fifteen!
+235.6|237.6|o|Cliff? Fourteen!
+237.5|240.5|o|So... who won?
+240.8|244.6|o|The question only asked for the moment.
+245.7|248.3|o|...My moment.

@@ -1,0 +1,130 @@
+{
+ "video": "ppv_u4c",
+ "title": "PPV Unit 4 short C: The crossing",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "flood",
+   "dur": 410,
+   "beats": [
+    10,
+    113,
+    266
+   ],
+   "ends": [
+    107,
+    260,
+    391
+   ],
+   "caps": [
+    "Every monsoon, the canal floods the track to the market.",
+    "For a week, the farmers can't get across. Tractors turn back, and the vegetables rot.",
+    "You're on the village council. A small culvert would fix it, for ten lakh."
+   ]
+  },
+  {
+   "id": "business",
+   "dur": 560,
+   "beats": [
+    10,
+    157,
+    309
+   ],
+   "ends": [
+    151,
+    303,
+    542
+   ],
+   "caps": [
+    "First test: judge it like a business. What does the culvert earn? No toll. Nothing.",
+    "By that test, it never gets built, and the farmers keep losing every monsoon.",
+    "But a council isn't a business. Public projects are judged by a different question: does the public get more out of it than it costs?"
+   ]
+  },
+  {
+   "id": "live",
+   "dur": 804,
+   "beats": [
+    10,
+    162,
+    425,
+    640
+   ],
+   "ends": [
+    156,
+    419,
+    634,
+    786
+   ],
+   "caps": [
+    "So live both. Left, no crossing. Right, the culvert, over its whole life.",
+    "On the left, the crops rot every monsoon. On the right, the tractors cross and the bus runs all year. What the users gain is the benefit.",
+    "But the road takes a strip of farmland, and throws dust on the houses beside it. Those losses are disbenefits.",
+    "And the council pays: ten lakh to build, and repairs every year. That's the cost."
+   ]
+  },
+  {
+   "id": "ratio",
+   "dur": 585,
+   "beats": [
+    10,
+    264,
+    495
+   ],
+   "ends": [
+    258,
+    489,
+    566
+   ],
+   "caps": [
+    "Bring it all to today's money, and make it one number: benefits minus disbenefits, divided by costs. That's the benefit cost ratio.",
+    "Here, eighteen lakh over ten: one point eight. Every rupee the council spends gives the public one rupee eighty back.",
+    "Above one, build it. Below one, don't."
+   ]
+  },
+  {
+   "id": "plans",
+   "dur": 995,
+   "beats": [
+    10,
+    183,
+    432,
+    507,
+    700
+   ],
+   "ends": [
+    177,
+    426,
+    507,
+    694,
+    976
+   ],
+   "caps": [
+    "Then a second plan: a wide bridge, so trucks can cross too. It costs twenty-five lakh.",
+    "Live both. The bridge brings far more benefit, thirty lakh against eighteen, and both ratios are above one. Which would you build?",
+    "",
+    "Look only at the extra. The bridge costs fifteen lakh more, but brings only twelve lakh more benefit.",
+    "Twelve over fifteen is less than one. That's the incremental benefit cost ratio. The extra trucks aren't worth the extra money. Build the culvert."
+   ]
+  },
+  {
+   "id": "quiz",
+   "dur": 319,
+   "beats": [
+    10,
+    150,
+    225
+   ],
+   "ends": [
+    144,
+    225,
+    301
+   ],
+   "caps": [
+    "Quick one: a project's benefit cost ratio is nought point nine. Build it?",
+    "",
+    "No. The public would get back less than it pays."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "video": "drcs_u2",
+ "title": "Design of Retaining Wall",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 552,
+   "beats": [
+    18,
+    144,
+    421
+   ],
+   "ends": [
+    132,
+    409,
+    522
+   ],
+   "caps": [
+    "DRCS, Unit 2: Design of Retaining Wall.",
+    "Wherever the ground changes level suddenly, like a road cut, a basement or a bridge approach, a wall has to hold the soil back.",
+    "Let's see how that wall behaves, and how to design it."
+   ]
+  },
+  {
+   "id": "types",
+   "dur": 1251,
+   "beats": [
+    18,
+    122,
+    363,
+    670,
+    1028
+   ],
+   "ends": [
+    111,
+    351,
+    659,
+    1017,
+    1220
+   ],
+   "caps": [
+    "A retaining wall holds soil at two different levels.",
+    "The simplest is the gravity wall, which resists the soil with its sheer weight. It's practical only for low heights.",
+    "The cantilever wall is the most common in RC. A vertical stem rises from a base slab, and the soil sitting on the heel helps hold it down.",
+    "For taller walls, counterforts, triangular ribs behind the stem, tie the stem to the base. When the ribs are in front, on the open side, they're called buttresses.",
+    "You'll see these walls along highways, around basements, at bridge abutments and on hill roads."
+   ]
+  },
+  {
+   "id": "rankine",
+   "dur": 1589,
+   "beats": [
+    18,
+    193,
+    494,
+    664,
+    967,
+    1186
+   ],
+   "ends": [
+    182,
+    483,
+    653,
+    956,
+    1174,
+    1558
+   ],
+   "caps": [
+    "Soil pushes on a wall, but how hard it pushes depends on how the wall moves.",
+    "If the wall moves slightly away from the soil, a wedge behind it starts to slide, and the pressure drops to its lowest value: active pressure.",
+    "If the wall is pushed into the soil, the soil resists strongly. That's passive pressure.",
+    "Rankine's theory gives the coefficients: Ka = (1 − sin φ) / (1 + sin φ), and Kp is its inverse.",
+    "For a typical sand with φ = 30°, Ka is one third and Kp is three.",
+    "Pressure grows linearly with depth, so the diagram is a triangle. The total thrust is P = Ka·γ·H²/2, acting at H/3 above the base."
+   ]
+  },
+  {
+   "id": "stability",
+   "dur": 1616,
+   "beats": [
+    18,
+    196,
+    529,
+    920,
+    1322
+   ],
+   "ends": [
+    184,
+    518,
+    908,
+    1311,
+    1585
+   ],
+   "caps": [
+    "Before designing any steel, the wall as a whole must be stable. There are three checks.",
+    "One: overturning. The earth thrust tries to tip the wall about its toe. The weight of the wall, and of the soil on the heel, must resist it with a good margin.",
+    "Two: sliding. The thrust tries to push the wall forward. Friction under the base must resist it with a factor of safety of at least 1.4, and a shear key below the base can help.",
+    "Three: bearing pressure. The soil under the base is squeezed hardest at the toe. The maximum pressure must stay below the safe bearing capacity, and the minimum must not drop below zero.",
+    "That last condition is met when the resultant falls within the middle third of the base, an eccentricity of B/6 or less."
+   ]
+  },
+  {
+   "id": "cantilever",
+   "dur": 1501,
+   "beats": [
+    18,
+    182,
+    454,
+    740,
+    965,
+    1259
+   ],
+   "ends": [
+    170,
+    443,
+    728,
+    953,
+    1247,
+    1471
+   ],
+   "caps": [
+    "Here's the trick to designing a cantilever wall: see it as three cantilevers.",
+    "The stem is a cantilever fixed at the base. Soil pushes it outward, so its main steel goes on the earth side, at the back face.",
+    "The heel is pressed down by the soil above it more than the ground pushes it up, so it bends downward. Its main steel goes at the top.",
+    "The toe is pushed up by the soil pressure under it, so it bends upward. Its main steel goes at the bottom.",
+    "For a first trial, take the base width about 0.5 to 0.6 times the height, and the toe about one third of the base.",
+    "Add distribution steel along the length, and provide weep holes so water never builds up behind the wall."
+   ]
+  },
+  {
+   "id": "counterfort",
+   "dur": 1314,
+   "beats": [
+    18,
+    245,
+    482,
+    738,
+    1025
+   ],
+   "ends": [
+    234,
+    471,
+    726,
+    1014,
+    1283
+   ],
+   "caps": [
+    "As walls get taller, above about 6 metres, the stem of a cantilever wall becomes thick and costly.",
+    "A counterfort wall adds triangular ribs behind the stem, usually spaced at a third to a half of the wall height.",
+    "Now the stem no longer acts as a cantilever. It spans horizontally between the counterforts, like a continuous slab.",
+    "The heel slab also spans between the counterforts, and each counterfort works like a tapered T-beam, tying the stem and heel together.",
+    "So the main steel in the stem runs horizontally, and each counterfort carries its main tension steel along its sloping back."
+   ]
+  },
+  {
+   "id": "ground",
+   "dur": 1306,
+   "beats": [
+    18,
+    206,
+    485,
+    709,
+    1078
+   ],
+   "ends": [
+    195,
+    473,
+    698,
+    1066,
+    1276
+   ],
+   "caps": [
+    "The basic triangle assumes dry, level backfill. Real sites are rarely that simple.",
+    "A surcharge, like a road or a building on top of the backfill, adds a uniform pressure of Ka times q over the full height.",
+    "A sloping backfill increases the pressure, and Rankine's coefficient then depends on the slope angle too.",
+    "Water is the biggest danger. Below the water table, use the submerged unit weight of the soil and add the full water pressure. Together, they can roughly double the thrust.",
+    "That's why drainage matters: weep holes and a filter layer stop water from building up behind the wall."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 984,
+   "beats": [
+    18,
+    90,
+    348,
+    547,
+    768,
+    905
+   ],
+   "ends": [
+    78,
+    337,
+    535,
+    757,
+    893,
+    953
+   ],
+   "caps": [
+    "Quick recap for your MCQ.",
+    "Ka = (1 − sin φ) / (1 + sin φ). For φ = 30°, Ka is one third.",
+    "Thrust P = Ka·γ·H²/2, acting at H/3 above the base.",
+    "Sliding needs a factor of safety of at least 1.4, and the resultant must stay in the middle third.",
+    "Main steel: stem at the back, heel at the top, toe at the bottom.",
+    "Next up: water tanks."
+   ]
+  }
+ ]
+}

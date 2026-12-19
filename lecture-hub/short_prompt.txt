@@ -1,0 +1,29 @@
+Make this Short an iterative problem-solving story (progressive engineering storytelling), not a summary of the lecture.
+
+WHO IT IS FOR: a B.Tech Civil student revising for MCQs on a phone. After one watch they should be able to explain the idea to a friend. If they are bored for three seconds, they swipe away.
+
+STEP 1 - PICK THE ONE IDEA. Find the single most important idea this lecture teaches (the one most likely to come in the exam) and build the whole Short around it. Leave out topics that don't fit the story; never cram. Ignore class talk: attendance, announcements, jokes and off-topic chat.
+
+STEP 2 - PICK THE ONE STORY SHAPE that fits that idea best:
+A) BUILD IT UP (the default for anything designed or built: structures, members, layouts, building services). Start with the most obvious first try anyone would think of. Show it fail in a real, visible way: it cracks, sags, slides, leaks, floods, overturns, costs too much, or the room is too hot. Make exactly one change that fixes only that failure; that change brings the next, smaller problem. Repeat for 3 to 5 rounds. Hold back the real name until the end, then reveal it: "...and that is what engineers call a counterfort retaining wall."
+B) WHAT GOES WRONG (for rules, procedures, specifications, measurement rules and code clauses): someone does it the careless way, we see what it costs, and the rule arrives as the fix.
+C) FACE-OFF (for comparisons, types and money decisions): live both choices side by side through the same situation, round by round, and say who is winning after every round.
+D) FOLLOW ONE THING (for flows and processes: water, waste, loads, air, money over the years, the steps of a method): follow one drop, one load or one rupee from start to end; each stop is one step.
+E) DETECTIVE (for defects, failures and their causes): open on the symptom (a crack, a damp patch, a tilt, a leak), test the suspects one at a time, then reveal the cause and the cure.
+F) TAKE IT AWAY (for anything whose purpose is not obvious): remove it, show what happens without it, then put it back.
+
+STEP 3 - KEEP IT FAST.
+- First three seconds: a problem or a question, never a title, a greeting or "in this video".
+- A new picture every 2 to 4 seconds. One idea per sentence. Short spoken sentences.
+- Show every failure happening; don't just describe it. Name each fix right after we have seen why it is needed, never before.
+- Keep one scene the whole way: the same wall, building, pipe or plot changes as the story goes. Don't jump between unrelated diagrams.
+- After each round, say where we stand in a few words: "Still leaking." "That held. But..."
+- Talk to the viewer: "You need to hold back this soil. First thought?"
+- Use a number only when it matters, and give the reason it exists. No worked calculations. At most one formula, shown as an idea ("double the bar, four times the weight"), never read out symbol by symbol.
+- On-screen text: at most five words at a time, as labels on the drawing, not bullet-point slides.
+
+STEP 4 - END ON THE REVEAL. Name the final design, rule or answer, and give the takeaway in one sentence. Then ask one quick exam-style question, pause for a beat, and answer it.
+
+ACCURACY: use only what the lecture says, and keep its terms, code names and values exact. If the lecture gives no reason for something, don't invent one.
+
+VISUALS: draw the real thing (the beam, the slab, the drain, the room, the site) as clean engineering illustrations, with cut-aways where they help. Show forces, water and money as things you can see moving. No stock photos, no text-heavy slides.

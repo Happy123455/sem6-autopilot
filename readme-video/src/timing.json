@@ -1,0 +1,129 @@
+[
+ {
+  "id": "intro",
+  "dur": 322,
+  "beats": [
+   15,
+   153
+  ],
+  "ends": [
+   145,
+   301
+  ],
+  "caps": [
+   "This is a semester of civil engineering that mostly runs itself.",
+   "I go to class. My phone records the lecture. After that, I don't touch anything."
+  ]
+ },
+ {
+  "id": "lecture",
+  "dur": 685,
+  "beats": [
+   15,
+   229,
+   422
+  ],
+  "ends": [
+   220,
+   414,
+   664
+  ],
+  "caps": [
+   "The recording lands on my Mac. The hub looks at the timetable, works out which subject it was, and files it.",
+   "NotebookLM reads it. Out come an infographic, flashcards, the homework, and the exam hints.",
+   "Then it makes a short video of the lecture, and the hub uploads that to YouTube. About twenty-five minutes, and nobody at the keyboard."
+  ]
+ },
+ {
+  "id": "lms",
+  "dur": 525,
+  "beats": [
+   15,
+   148,
+   321
+  ],
+  "ends": [
+   139,
+   312,
+   503
+  ],
+  "caps": [
+   "Notes get posted on the university portal, if you remember to look.",
+   "So twice a day, the Mac logs in, checks all five subjects, and takes only what's new.",
+   "The slides become a searchable mind map of the unit, coloured by how well I know each topic."
+  ]
+ },
+ {
+  "id": "algo",
+  "dur": 730,
+  "beats": [
+   15,
+   154,
+   386,
+   539
+  ],
+  "ends": [
+   145,
+   378,
+   531,
+   708
+  ],
+  "caps": [
+   "Then there's my own YouTube feed, where every video is on the syllabus.",
+   "A short earns points for naming the topic, for views, for likes, for 3D animation, and a little for my taste.",
+   "Then Gemini watches it, and answers one question: does this really teach it?",
+   "Three thousand two hundred found. About half got in. I approved seventy-three by hand."
+  ]
+ },
+ {
+  "id": "learn",
+  "dur": 512,
+  "beats": [
+   15,
+   69,
+   297
+  ],
+  "ends": [
+   60,
+   289,
+   490
+  ],
+  "caps": [
+   "And it keeps learning from me.",
+   "If I skip one kind of video, it comes less often. If I get a question wrong, the lesson that answers it comes next.",
+   "Does the guess work? The shorts it scored lowest, I skipped twice as often as the ones it scored highest."
+  ]
+ },
+ {
+  "id": "make",
+  "dur": 374,
+  "beats": [
+   15,
+   79
+  ],
+  "ends": [
+   70,
+   352
+  ],
+  "caps": [
+   "Some topics need more than a short.",
+   "So there's a narrated explainer for every unit of two subjects, a water tank that boxes the wind, and a game where you hold up a retaining wall."
+  ]
+ },
+ {
+  "id": "outro",
+  "dur": 200,
+  "beats": [
+   15,
+   99
+  ],
+  "ends": [
+   91,
+   179
+  ],
+  "caps": [
+   "It's on my laptop, my phone, and my watch.",
+   "I go to class. The rest is already done."
+  ]
+ }
+]

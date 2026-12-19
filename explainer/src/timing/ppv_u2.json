@@ -1,0 +1,298 @@
+{
+ "video": "ppv_u2",
+ "title": "PPV Unit 2: Quantity Estimation of Structural Elements",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 1334,
+   "beats": [
+    18,
+    135,
+    441,
+    774,
+    1113
+   ],
+   "ends": [
+    124,
+    430,
+    763,
+    1102,
+    1304
+   ],
+   "caps": [
+    "The truck is empty, and the column is only half poured.",
+    "By the time the next truck arrives, the first half has set. The column now has a weak joint through its middle, and it has to be broken out and cast again.",
+    "Same house, same family. The walls are measured. Now the concrete: the footings, a porch with columns and a beam, the roof slab, the stairs and the lintels.",
+    "Concrete arrives already mixed, and it starts setting on the way. Order too little, and you get that joint. Order too much, and you pay for concrete that hardens in the drum.",
+    "So before every pour, we need the volume of each element, and the weight of the steel inside it."
+   ]
+  },
+  {
+   "id": "foundation",
+   "dur": 1600,
+   "beats": [
+    18,
+    265,
+    441,
+    609,
+    762,
+    1140,
+    1220,
+    1452
+   ],
+   "ends": [
+    253,
+    430,
+    598,
+    751,
+    1128,
+    1209,
+    1441,
+    1569
+   ],
+   "caps": [
+    "Start at the bottom, under one porch column. First we dig a pit: its length, breadth and depth give the excavation.",
+    "At the bottom goes a thin bed of plain concrete, so the footing isn't cast on mud.",
+    "On it sits the footing: a block, then a sloped top that narrows toward the column.",
+    "The block is easy. The sloped part is a pyramid with its top cut off.",
+    "Its top is small and its bottom is big, so neither one alone gives the volume. We take an average of three areas, the bottom, the top and one in between, times the height.",
+    "Then the column, up to ground level.",
+    "Now fill the pit back. The first bill charged for refilling the whole pit. But half of that pit is now concrete.",
+    "Backfill is simply what we dug, minus everything we buried."
+   ]
+  },
+  {
+   "id": "frame",
+   "dur": 1515,
+   "beats": [
+    18,
+    205,
+    496,
+    787,
+    872,
+    947,
+    1042,
+    1130,
+    1290
+   ],
+   "ends": [
+    194,
+    485,
+    776,
+    861,
+    947,
+    1030,
+    1119,
+    1278,
+    1484
+   ],
+   "caps": [
+    "Up top, the porch columns, the beam and the roof slab are cast together, in one piece.",
+    "First try: measure each one in full. The column to its top, the beam from column centre to column centre, and the slab edge to edge.",
+    "Look at one joint. That same block of concrete is in the column, in the beam and in the slab. We've ordered it, and paid for it, three times.",
+    "How would you make sure it's counted only once?",
+    "",
+    "Decide once who owns each piece, and stick to it.",
+    "The slab takes its full area and thickness.",
+    "The beam takes only what hangs below the slab, between the column faces.",
+    "And the column runs up to the underside of the slab. Now every cubic metre is counted once."
+   ]
+  },
+  {
+   "id": "stair",
+   "dur": 1517,
+   "beats": [
+    18,
+    170,
+    490,
+    703,
+    812,
+    944,
+    1207
+   ],
+   "ends": [
+    158,
+    479,
+    692,
+    800,
+    932,
+    1195,
+    1486
+   ],
+   "caps": [
+    "The staircase to the roof looks complicated, but it's just three simple shapes.",
+    "Underneath is a sloping slab, the waist slab. Measure it along the slope, not on the plan. Like a ladder against a wall, the slope is always longer.",
+    "On top sit the steps. Each step is a triangle: half of a rectangle, the rise times the tread.",
+    "At the turn is the landing, a plain flat slab.",
+    "Over every door and window, a lintel carries the wall above.",
+    "First try: make it exactly as long as the opening. Its ends have nothing to sit on, and the wall cracks above the door.",
+    "So a lintel runs past the opening and rests on the wall at both ends. Its length is the opening, plus a seat at each end, called the bearing."
+   ]
+  },
+  {
+   "id": "steel",
+   "dur": 1438,
+   "beats": [
+    18,
+    323,
+    494,
+    554,
+    845,
+    969
+   ],
+   "ends": [
+    311,
+    483,
+    554,
+    834,
+    957,
+    1407
+   ],
+   "caps": [
+    "Now the steel inside all this. Steel is sold by weight, so we need two things: the length of every bar, and how heavy one metre of it is.",
+    "Here's a bar, and one twice as thick. How much heavier is a metre of the thick one?",
+    "",
+    "Not twice. Four times. Weight follows the area of the bar's cross-section, and doubling the width makes that area four times bigger.",
+    "Like a pizza twice as wide: it's four times the pizza.",
+    "That's why the handy rule takes the diameter squared, divided by 162, for kilograms per metre. The 162 isn't magic. It's just steel's density and pi, packed into one number."
+   ]
+  },
+  {
+   "id": "bbs",
+   "dur": 1970,
+   "beats": [
+    18,
+    266,
+    621,
+    896,
+    1138,
+    1391,
+    1632
+   ],
+   "ends": [
+    254,
+    610,
+    885,
+    1127,
+    1379,
+    1620,
+    1940
+   ],
+   "caps": [
+    "The bar bender works from one list: each bar's shape, size, number and cutting length. That's the bar bending schedule.",
+    "First try: cut each bar to the lengths on the drawing. After bending, every bar comes out too long, and the extra goes to scrap. Steel is the costliest thing on site.",
+    "The reason: the drawing measures the outside of each bend. The bar's real length runs through its middle, and cuts the corner short.",
+    "Like the inside lane of a running track, it's shorter. So we subtract a little at each bend, and more for a sharper one.",
+    "Hooks are the opposite. A bar's end curls round to grip the concrete, and that curl needs extra length. So we add it.",
+    "Where a bar is cranked up on a slant, the slant is longer than the flat run it replaces. Add that little extra too.",
+    "Straight length, plus hooks and cranks, minus bends: that's the cutting length. A stirrup is the same idea: its loop, minus its bends, plus two hooks."
+   ]
+  },
+  {
+   "id": "earth",
+   "dur": 2142,
+   "beats": [
+    18,
+    242,
+    476,
+    669,
+    919,
+    1210,
+    1501,
+    1681,
+    1877
+   ],
+   "ends": [
+    231,
+    465,
+    658,
+    908,
+    1199,
+    1489,
+    1669,
+    1866,
+    2112
+   ],
+   "caps": [
+    "Beside the plot, an access road has to be built out to the fields, and on the way it crosses a small canal.",
+    "Where the ground is higher than the road, we cut it away. Where it's lower, we fill it up. Both are paid by volume.",
+    "But the ground isn't flat. So every few metres, we take a cross-section and find its area.",
+    "First try: one section for the whole road. Halfway along, the ground rises, and the estimate comes up badly short.",
+    "So between each pair of sections, average the two areas, and multiply by the distance between them. That's the average end area method.",
+    "Where the ground curves rather than slopes, the middle section matters more. The prismoidal formula gives it extra weight, so it's more exact.",
+    "The canal is partly dug below ground, and partly built up as banks on either side.",
+    "Dig deeper, and there's spare earth to haul away. Dig shallower, and we have to buy earth for the banks.",
+    "At one depth, the earth we dig exactly fills the banks. That's the balancing depth: nothing to haul, nothing to buy."
+   ]
+  },
+  {
+   "id": "road",
+   "dur": 1098,
+   "beats": [
+    18,
+    267,
+    545,
+    870
+   ],
+   "ends": [
+    256,
+    533,
+    859,
+    1068
+   ],
+   "caps": [
+    "The road itself is a stack of layers: rolled soil at the bottom, then stone layers, then a thin black asphalt top.",
+    "Each layer is just its area times its thickness. The thin coats of bitumen sprayed between layers are paid by area, like paint.",
+    "Where the road crosses the canal, a culvert lets the water pass underneath: two side walls, a slab across the top, and wing walls to guide the flow.",
+    "Nothing new to learn here. It's walls and slabs again, measured exactly the way we measured the house."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1930,
+   "beats": [
+    18,
+    147,
+    355,
+    578,
+    809,
+    1019,
+    1160,
+    1336,
+    1396,
+    1465,
+    1574,
+    1634
+   ],
+   "ends": [
+    136,
+    344,
+    567,
+    798,
+    1008,
+    1149,
+    1325,
+    1396,
+    1453,
+    1562,
+    1634,
+    1899
+   ],
+   "caps": [
+    "This time, every truck matched its pour, and nothing went to scrap.",
+    "Every element is a volume. Dig, bed, footing, column, then backfill whatever space is left.",
+    "At joints, count each piece once: the slab in full, the beam below the slab, the column up to the slab.",
+    "A staircase is a sloping slab, triangular steps and a landing. A lintel needs a seat at both ends.",
+    "Steel weight follows the diameter squared. Cutting length: add hooks and cranks, subtract bends.",
+    "Earthwork: average two sections. The balancing depth wastes nothing.",
+    "Two quick ones. In a bar bending schedule, do bends add length, or take it away?",
+    "",
+    "They take it away. Hooks add.",
+    "And where a beam meets the slab, who owns the concrete?",
+    "",
+    "The slab. The beam starts below it. Next: what each of these items costs, in Unit 3, specifications and rate analysis."
+   ]
+  }
+ ]
+}

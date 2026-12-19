@@ -1,0 +1,123 @@
+{
+ "video": "ppv_u4b",
+ "title": "PPV Unit 4 short B: The mixer",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "mixer",
+   "dur": 629,
+   "beats": [
+    10,
+    185,
+    417
+   ],
+   "ends": [
+    179,
+    411,
+    610
+   ],
+   "caps": [
+    "You're a contractor. You need a concrete mixer for five years, and you have three lakh in the bank.",
+    "Buy one for three lakh? Or hire one for eighty thousand a year? Five years of hire is four lakh, so buying looks cheaper.",
+    "But while you hire, your money sits in the bank and earns. So don't just add it up. Live both, side by side."
+   ]
+  },
+  {
+   "id": "live",
+   "dur": 1092,
+   "beats": [
+    10,
+    190,
+    375,
+    641,
+    800
+   ],
+   "ends": [
+    184,
+    369,
+    635,
+    794,
+    1073
+   ],
+   "caps": [
+    "Left, you buy. Your three lakh goes on the mixer. The bank is empty, but the mixer is yours.",
+    "Right, you hire. Your three lakh stays in the bank at eight percent, and you pay eighty thousand a year.",
+    "Year one: interest in, hire out. Year two: interest in, hire out. Year three, the same. Year four, you're down to forty-eight thousand.",
+    "Year five: the interest comes in, you pay the last bill, and you're twenty-eight thousand short.",
+    "So five years of hire really needs about three lakh twenty thousand in the bank today. That's its present worth. Buying needs three. Buying wins."
+   ]
+  },
+  {
+   "id": "tax",
+   "dur": 1119,
+   "beats": [
+    10,
+    246,
+    384,
+    698,
+    876
+   ],
+   "ends": [
+    240,
+    378,
+    692,
+    870,
+    1101
+   ],
+   "caps": [
+    "But you pay thirty percent tax on profit, and every cost cuts your profit. So thirty percent of each cost comes back to you.",
+    "Hire: the whole bill counts, so twenty-four thousand comes back every year.",
+    "Buy: you can't claim three lakh at once. You claim sixty thousand a year, as the mixer wears out. That's depreciation. So only eighteen thousand comes back each year.",
+    "Live it again, with tax. The hirer gets more back every year, and the bank keeps more of it, earning.",
+    "After five years, the buyer has one lakh six thousand. The hirer has one lakh twelve thousand. Now hiring wins."
+   ]
+  },
+  {
+   "id": "inflation",
+   "dur": 774,
+   "beats": [
+    10,
+    251,
+    359,
+    552
+   ],
+   "ends": [
+    245,
+    353,
+    546,
+    756
+   ],
+   "caps": [
+    "One more thing: prices rise about six percent a year. That's inflation. So the hire company puts its rate up every year.",
+    "The bought mixer was paid for once. Its price can't go up.",
+    "Live it again. Year by year, the hire bill gets bigger, and the hirer's bank drains faster and faster.",
+    "The hirer ends with only fifty-two thousand. The buyer still has one lakh six thousand. Buying wins again."
+   ]
+  },
+  {
+   "id": "rule",
+   "dur": 763,
+   "beats": [
+    10,
+    167,
+    314,
+    522,
+    597
+   ],
+   "ends": [
+    161,
+    308,
+    516,
+    597,
+    745
+   ],
+   "caps": [
+    "So: on price, buy won. After tax, hire won. With inflation, buy won again.",
+    "So always compare after tax, with every future bill grown by inflation.",
+    "Quick one: the bank pays eight percent, and prices rise six. How much richer does your money really get each year?",
+    "",
+    "About two percent. Interest minus inflation. That's the real interest rate."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "built": "2026-01-01",
+  "from": {
+    "note": "Example. Copy to taste.json and put in your own interests and channels."
+  },
+  "interests": [
+    {
+      "id": "eng3d",
+      "label": "Engineering in 3D animation",
+      "weight": 1.0,
+      "on": true,
+      "words": [
+        "3d animation",
+        "animated",
+        "how it works"
+      ]
+    },
+    {
+      "id": "whatif",
+      "label": "What happens if...",
+      "weight": 1.0,
+      "on": true,
+      "words": [
+        "what happens",
+        "what if"
+      ]
+    },
+    {
+      "id": "disaster",
+      "label": "Failures and collapses",
+      "weight": 0.7,
+      "on": true,
+      "words": [
+        "collapse",
+        "failure",
+        "disaster"
+      ]
+    }
+  ],
+  "channels": [
+    "Practical Engineering"
+  ],
+  "masala": [
+    {
+      "topic": "d2.stability",
+      "hook": "disaster",
+      "q": "retaining wall failure overturning sliding"
+    }
+  ]
+}

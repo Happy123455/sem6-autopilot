@@ -1,0 +1,35 @@
+// Syllabus Shorts on the Galaxy Watch (owner's request, 18 Dec 2026). Plain Android drawing, no Compose: a small app, black
+// screen, nothing running when it's closed. It has the phone app's id and key, which is what lets the two talk.
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "com.syllabusshorts.watch"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.syllabusshorts.app"
+        minSdkVersion 30
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        debug {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// sign-in screens of Play services: not used here
+configurations.configureEach { exclude group: 'androidx.fragment' }
+
+dependencies {
+    // the same androidx version as the phone app, so nothing more has to be downloaded; R8 drops what isn't used
+    implementation "androidx.core:core:$rootProject.ext.androidxCoreVersion"
+    implementation "com.google.android.gms:play-services-wearable:19.0.0"
+}

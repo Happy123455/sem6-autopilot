@@ -1,0 +1,57 @@
+{
+  "name": "drcs-explainers",
+  "version": "1.0.0",
+  "description": "Motion-graphic explainer videos for DRCS (2301CV601) and PPV (2301CV602)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "^4.0.548",
+    "@remotion/three": "4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "check": "tsc --noEmit",
+    "render:u1": "remotion render DRCS-U1 out/DRCS_Unit1.mp4",
+    "render:u2": "remotion render DRCS-U2 out/DRCS_Unit2.mp4",
+    "render:u3": "remotion render DRCS-U3 out/DRCS_Unit3.mp4 --gl=angle",
+    "render:u4": "remotion render DRCS-U4 out/DRCS_Unit4.mp4 --gl=angle",
+    "render:u5": "remotion render DRCS-U5 out/DRCS_Unit5.mp4 --gl=angle",
+    "render:ppv1": "remotion render PPV-U1 out/PPV_Unit1.mp4 --gl=angle",
+    "render:ppv2": "remotion render PPV-U2 out/PPV_Unit2.mp4 --gl=angle",
+    "render:ppv3": "remotion render PPV-U3 out/PPV_Unit3.mp4 --gl=angle",
+    "render:ppv4": "remotion render PPV-U4 out/PPV_Unit4.mp4 --gl=angle",
+    "render:ppv5": "remotion render PPV-U5 out/PPV_Unit5.mp4 --gl=angle",
+    "render:ppv5s": "remotion render PPV-U5S out/PPV_Unit5_Short.mp4 --gl=angle",
+    "render:ppv4a": "remotion render PPV-U4A out/PPV_Unit4A_Roof.mp4 --gl=angle",
+    "render:ppv4b": "remotion render PPV-U4B out/PPV_Unit4B_Mixer.mp4 --gl=angle",
+    "render:ppv4c": "remotion render PPV-U4C out/PPV_Unit4C_Crossing.mp4 --gl=angle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

@@ -1,0 +1,4 @@
+include ':app'
+include ':wear'   // the Galaxy Watch app
+
+apply from: 'capacitor.settings.gradle'

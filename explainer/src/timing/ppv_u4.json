@@ -1,0 +1,317 @@
+{
+ "video": "ppv_u4",
+ "title": "PPV Unit 4: Construction Economics",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 866,
+   "beats": [
+    18,
+    148,
+    490,
+    667
+   ],
+   "ends": [
+    137,
+    479,
+    656,
+    836
+   ],
+   "caps": [
+    "Year eight, and the roof is leaking again. This is its third coating.",
+    "Eight years ago the family had two choices. A cheap coating that lasts about four years, or a proper membrane. It cost more than twice as much, but lasts fifteen.",
+    "They picked the cheap one. Cheapest on the day. Not cheapest over the life of the roof.",
+    "This unit is about making that choice properly, when money comes and goes at different times."
+   ]
+  },
+  {
+   "id": "decide",
+   "dur": 1143,
+   "beats": [
+    18,
+    257,
+    517,
+    739,
+    835,
+    962
+   ],
+   "ends": [
+    246,
+    505,
+    728,
+    824,
+    950,
+    1113
+   ],
+   "caps": [
+    "Every choice on a building is a choice between cash flows: what you pay now, what you pay later, and what you save.",
+    "So decide in steps. First, list every real option. Even doing nothing, which here means buckets and a damp ceiling.",
+    "Next, write down every rupee each option costs or saves over its whole life, not just on day one.",
+    "Then bring them to the same footing, and compare.",
+    "Only then weigh what money can't measure, like safety and comfort.",
+    "The family skipped the second step. They compared price tags, not lifetimes."
+   ]
+  },
+  {
+   "id": "tvm",
+   "dur": 1288,
+   "beats": [
+    18,
+    236,
+    411,
+    702,
+    904,
+    1080
+   ],
+   "ends": [
+    225,
+    400,
+    691,
+    893,
+    1068,
+    1257
+   ],
+   "caps": [
+    "\"The same footing\" hides a problem. Would you rather have a lakh of rupees today, or a lakh a year from now?",
+    "Today. Put it in the bank at eight percent, and in a year it's one lakh eight thousand.",
+    "So one lakh eight thousand next year is worth exactly one lakh today. That's the time value of money: the sooner you have it, the more it's worth.",
+    "And the growth snowballs. Next year you earn interest on this year's interest too. That's compounding.",
+    "Run it backwards, and you find what a future payment is worth today. That's discounting.",
+    "A repair bill twelve years away costs much less in today's money than its price tag says."
+   ]
+  },
+  {
+   "id": "cfd",
+   "dur": 1081,
+   "beats": [
+    18,
+    205,
+    468,
+    630,
+    788
+   ],
+   "ends": [
+    194,
+    457,
+    619,
+    776,
+    1050
+   ],
+   "caps": [
+    "Before comparing, draw it. A cash flow diagram is just a time line marked in years.",
+    "Year zero is today. Money paid out is an arrow pointing down. Money coming in, or saved, is an arrow pointing up.",
+    "The cheap coating: a small arrow down today, and another every four years.",
+    "The membrane: one big arrow down today, then nothing for fifteen years.",
+    "Now the whole life sits on one line, and you can see what the family missed. Lots of small arrows can add up to more than one big one."
+   ]
+  },
+  {
+   "id": "equiv",
+   "dur": 1887,
+   "beats": [
+    18,
+    325,
+    404,
+    479,
+    651,
+    858,
+    1081,
+    1296,
+    1437,
+    1685
+   ],
+   "ends": [
+    313,
+    393,
+    479,
+    640,
+    847,
+    1069,
+    1284,
+    1426,
+    1673,
+    1856
+   ],
+   "caps": [
+    "First try: just add up the arrows. But that treats a rupee in year twelve like a rupee today, and far-off bills look bigger than they really are.",
+    "So how do you put them on the same footing?",
+    "",
+    "Move every arrow to the same moment, using interest. Only then can they be added.",
+    "Bring everything back to today, and you get the present worth. For costs, the lower present worth wins.",
+    "Or spread everything into equal yearly amounts, like the instalments on a loan. That's the annual worth.",
+    "It's the fair way to compare things with different lives, like a four-year coating and a fifteen-year membrane.",
+    "Or carry everything forward to the end, and you get the future worth.",
+    "Done properly, all three pick the same winner. That's equivalence: different amounts at different times that are worth the same.",
+    "For this roof, the membrane wins, even after the coating's later bills are discounted."
+   ]
+  },
+  {
+   "id": "tax",
+   "dur": 1664,
+   "beats": [
+    18,
+    223,
+    405,
+    637,
+    763,
+    1129,
+    1332,
+    1466
+   ],
+   "ends": [
+    212,
+    393,
+    626,
+    751,
+    1117,
+    1321,
+    1454,
+    1634
+   ],
+   "caps": [
+    "The contractor faces a choice too: buy a concrete mixer, or hire one each time it's needed.",
+    "Counted plainly, buying is a little cheaper. The mixer pays for itself in a few years.",
+    "But a contractor pays tax on profit. And every business cost lowers the profit, so it lowers the tax too.",
+    "Hire charges count as a cost the same year they're paid.",
+    "A mixer that's bought doesn't. Its price can only be claimed bit by bit, as it wears out. That yearly claim is depreciation: a cost on paper, with no cash leaving.",
+    "So hiring gets its tax saving now, and buying gets it later. And money later is worth less.",
+    "After tax, the gap closes, and here hiring comes out ahead.",
+    "So compare alternatives on their cash flows after tax. Tax can change the winner."
+   ]
+  },
+  {
+   "id": "inflation",
+   "dur": 1255,
+   "beats": [
+    18,
+    265,
+    450,
+    739,
+    1045
+   ],
+   "ends": [
+    253,
+    439,
+    728,
+    1033,
+    1224
+   ],
+   "caps": [
+    "One more thing moves with time: prices. Look at the ledger. Each re-coat cost more than the last. That's inflation.",
+    "The family budgeted every re-coat at the first price, and every time, the money fell short.",
+    "Inflation shrinks what a rupee can buy. If the bank pays eight percent but prices rise six, you're only about two percent better off.",
+    "So grow future costs by inflation first, then discount them. Otherwise every repair, running cost and replacement is underestimated.",
+    "For this roof, that makes the coating's repeat bills bigger still, and the membrane's lead wider."
+   ]
+  },
+  {
+   "id": "public",
+   "dur": 1288,
+   "beats": [
+    18,
+    206,
+    453,
+    755,
+    997,
+    1122
+   ],
+   "ends": [
+    194,
+    441,
+    743,
+    985,
+    1111,
+    1257
+   ],
+   "caps": [
+    "The access road from Unit 2 was built by the council, and the council earns nothing from it.",
+    "Judged like a business, it would never have been built. So the question changes: does the public get more out of it than it costs?",
+    "The benefits go to the people who use it. Farmers reach the market faster, vehicles wear out less, and the crossing stays open in the monsoon.",
+    "There are losses too, called disbenefits: farmland taken for the road, and dust and noise for the houses beside it.",
+    "And the costs: building it, then maintaining it for decades.",
+    "Public works last a long time, so they're judged over a long life."
+   ]
+  },
+  {
+   "id": "bc",
+   "dur": 1690,
+   "beats": [
+    18,
+    358,
+    503,
+    716,
+    885,
+    960,
+    1251,
+    1447
+   ],
+   "ends": [
+    346,
+    491,
+    705,
+    873,
+    960,
+    1240,
+    1436,
+    1660
+   ],
+   "caps": [
+    "Put it on one line. What the public gains, minus what it loses, divided by what it costs, all brought to the same moment. That's the benefit cost ratio.",
+    "Above one, the public gets more than it pays: build it. Below one, don't.",
+    "The council actually had two plans: our small culvert, or a wider bridge that trucks could use too.",
+    "Both came out above one, and the bridge brings far more benefit. Which would you build?",
+    "",
+    "Don't just pick the bigger benefit. Look at the extra. The bridge costs a lot more. Does that extra money buy at least as much extra benefit?",
+    "Divide the extra benefit by the extra cost. That's the incremental benefit cost ratio.",
+    "For the bridge, it came out below one. The extra trucks weren't worth the extra cost, so the culvert was built."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1882,
+   "beats": [
+    18,
+    172,
+    398,
+    552,
+    699,
+    822,
+    1090,
+    1270,
+    1330,
+    1450,
+    1572,
+    1632
+   ],
+   "ends": [
+    161,
+    387,
+    540,
+    688,
+    811,
+    1079,
+    1258,
+    1330,
+    1438,
+    1561,
+    1632,
+    1851
+   ],
+   "caps": [
+    "This time, the family chose the roof by its whole life, not its price tag.",
+    "Money now is worth more than the same money later. Interest grows it forward, and discounting brings it back.",
+    "Draw the cash flow diagram: arrows down for money out, up for money in.",
+    "Compare only at the same moment: present, annual or future worth.",
+    "Compare after tax, and grow future costs with inflation.",
+    "For public projects: benefits minus disbenefits, over costs. Above one is worth it. Between two plans, judge the extra.",
+    "Two quick ones. Two roofs with different lives: which worth makes the comparison fair?",
+    "",
+    "Annual worth. It spreads each one over its own life.",
+    "And a benefit cost ratio of nought point nine: build it?",
+    "",
+    "No. The public would pay more than it gets. Next: Unit 5, valuation. What is this house worth now?"
+   ]
+  }
+ ]
+}

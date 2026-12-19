@@ -1,0 +1,350 @@
+{
+ "video": "ppv_u3",
+ "title": "PPV Unit 3: Civil Work Specification and Rate Analysis",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "dur": 1239,
+   "beats": [
+    18,
+    162,
+    395,
+    631,
+    900,
+    984
+   ],
+   "ends": [
+    151,
+    384,
+    620,
+    888,
+    973,
+    1209
+   ],
+   "caps": [
+    "One monsoon, and the new compound wall is already falling apart.",
+    "The bricks soak up every shower and crumble. The mortar rubs off like powder. And a crack runs straight down the wall.",
+    "The contract said one line: brick wall in cement mortar. It never said which bricks, what mix, or how to lay them.",
+    "So the contractor used the cheapest of everything. Nothing in the contract said otherwise. The wall was built exactly as written.",
+    "Now it has to come down and go up again.",
+    "This unit is about two pieces of paper. One says exactly what to build. The other works out what it should cost."
+   ]
+  },
+  {
+   "id": "spec",
+   "dur": 1575,
+   "beats": [
+    18,
+    292,
+    463,
+    609,
+    864,
+    1101,
+    1333
+   ],
+   "ends": [
+    281,
+    451,
+    598,
+    853,
+    1089,
+    1322,
+    1544
+   ],
+   "caps": [
+    "That missing piece of paper is the specification. It says exactly what materials to use, and exactly how the work must be done.",
+    "The drawing gives the wall's size and shape. The specification gives its quality.",
+    "Write only \"good bricks\", and every contractor prices a different brick.",
+    "So a specification has three jobs. First, every contractor prices the same thing, so the tenders can be compared.",
+    "Second, the engineer on site knows what to accept and what to send back. Ours had nothing to reject those bricks with.",
+    "Third, it's part of the contract. When there's an argument, the written words settle it. Ours settled it for the contractor.",
+    "And it sets the cost. Better quality, higher rate. So the specification comes first, and the rate follows."
+   ]
+  },
+  {
+   "id": "types",
+   "dur": 1756,
+   "beats": [
+    18,
+    225,
+    515,
+    693,
+    811,
+    1056,
+    1381
+   ],
+   "ends": [
+    214,
+    503,
+    681,
+    799,
+    1044,
+    1370,
+    1726
+   ],
+   "caps": [
+    "Our contract's one line was a real kind of specification. Just the wrong kind for a contract.",
+    "A general specification gives one line for each part of the building. It's written early, to fix the class of building and price the estimate.",
+    "A first-class building gets better materials on every line than a third-class one.",
+    "It's fine for an estimate. It was never meant to build from.",
+    "A detailed specification gives every item its own page: what it's made of, how it's done, and how it's measured.",
+    "Public works departments publish standard specifications. And for a branded product, like a waterproofing compound, we follow the maker's own specification.",
+    "When drafting, give every sentence one meaning. \"Best quality\" means nothing in an argument. \"First-class bricks, as per the Indian Standard\" means exactly one thing."
+   ]
+  },
+  {
+   "id": "materials",
+   "dur": 1825,
+   "beats": [
+    18,
+    232,
+    351,
+    426,
+    619,
+    741,
+    1020,
+    1153,
+    1410,
+    1656
+   ],
+   "ends": [
+    221,
+    340,
+    426,
+    608,
+    730,
+    1009,
+    1142,
+    1398,
+    1645,
+    1795
+   ],
+   "caps": [
+    "A detailed specification starts with the materials, and every line has to be something you can check on site.",
+    "There's no laboratory on site. How would you check a brick?",
+    "",
+    "Strike two together. A well-burnt brick rings like metal. A soft one gives a dull thud.",
+    "Scratch it with a fingernail. A good brick shows no mark.",
+    "Soak it for a day, and weigh it again. A good brick drinks very little. One that drinks a lot pulls rain into the wall, just like ours.",
+    "All three ask the same question: was this brick burnt properly?",
+    "The other materials get lines like it. Cement fresh and free of lumps. Sand clean, without silt. Water fit to drink.",
+    "The mortar mix is written as a ratio, like one part cement to six of sand. More cement is stronger, and dearer.",
+    "Ours just said \"cement mortar\", so it got as little cement as possible."
+   ]
+  },
+  {
+   "id": "works",
+   "dur": 1721,
+   "beats": [
+    18,
+    212,
+    468,
+    548,
+    744,
+    902,
+    1176,
+    1336,
+    1559
+   ],
+   "ends": [
+    201,
+    456,
+    536,
+    732,
+    890,
+    1164,
+    1324,
+    1548,
+    1690
+   ],
+   "caps": [
+    "Good bricks can still make a bad wall. So the specification also says how the work is done.",
+    "First, our bricks went in dry. A dry brick is a sponge: it sucks the water out of the mortar before the cement can harden.",
+    "So, soak the bricks before laying them.",
+    "Second, nobody watered the wall. Cement doesn't harden by drying. It needs water to harden.",
+    "So, keep the new wall wet for at least a week, while the cement is still hardening.",
+    "Then the crack. Our bricks were stacked, each vertical joint right above the one below. A crack just follows that straight line down.",
+    "So, stagger the joints. Then a crack has to turn at every brick, and it stops.",
+    "The rest is on screen: frog up, thin full joints, every course level. Each has a reason like these.",
+    "None of these rules was written down, so none of them could be enforced."
+   ]
+  },
+  {
+   "id": "sor",
+   "dur": 1763,
+   "beats": [
+    18,
+    300,
+    559,
+    695,
+    974,
+    1207,
+    1409
+   ],
+   "ends": [
+    288,
+    548,
+    684,
+    963,
+    1195,
+    1397,
+    1733
+   ],
+   "caps": [
+    "Now the second piece of paper. In Unit 1, every quantity in the estimate was multiplied by a rate. But where does a rate come from?",
+    "First try: the schedule of rates. It's a book from the public works department, with a rate for each standard item in the region.",
+    "Government estimates are made from it, and tenders are checked against it.",
+    "We budgeted the rebuild from it. Halfway through, the money ran short. Bricks now cost more than the book said. The book was last year's.",
+    "A schedule of rates is revised only now and then. The market rate is what the work actually costs here, today.",
+    "And some items aren't in the book at all, like the special waterproofing the family wants for the roof.",
+    "So we work out the rate ourselves, from what the work actually uses. That's rate analysis. The book's own rates were worked out the same way, just at older prices."
+   ]
+  },
+  {
+   "id": "rate",
+   "dur": 1365,
+   "beats": [
+    18,
+    294,
+    514,
+    712,
+    828,
+    1104
+   ],
+   "ends": [
+    283,
+    503,
+    701,
+    816,
+    1093,
+    1335
+   ],
+   "caps": [
+    "Rate analysis works out the cost of one unit of an item, like one cubic metre of brickwork, from everything that goes into it.",
+    "Think of pricing one cake. You add up the ingredients, the cook's time and the oven, and then something for the shop.",
+    "Brickwork is the same: materials, labour and tools. Then overheads and profit on top.",
+    "So anything that changes one of those changes the rate.",
+    "A better specification needs better materials. A kiln far away adds transport. A big job spreads the fixed costs thinner.",
+    "Wages, the height of the work and the season change it too. That's why the same wall costs differently in two towns."
+   ]
+  },
+  {
+   "id": "quantities",
+   "dur": 2081,
+   "beats": [
+    18,
+    221,
+    467,
+    765,
+    871,
+    995,
+    1225,
+    1378,
+    1569,
+    1840
+   ],
+   "ends": [
+    210,
+    456,
+    754,
+    859,
+    984,
+    1213,
+    1367,
+    1557,
+    1828,
+    2051
+   ],
+   "caps": [
+    "Now fill in the recipe. The materials come from the shape of the wall, and the labour comes from a book.",
+    "We work it for ten cubic metres. For just one, small items like cement and labour come out in awkward fractions.",
+    "Bricks first. A brick with its share of joint is a block about twenty by ten by ten centimetres. Five hundred of those fill a cubic metre.",
+    "So ten cubic metres takes five thousand bricks.",
+    "The gaps between them are mortar, roughly a quarter of the wall.",
+    "But mortar shrinks when it's mixed. Water fills the air gaps between the sand grains, and the cement slips in too.",
+    "So we buy about a third more dry material than the wet mortar we need.",
+    "One to six means seven parts in all. One of the seven is cement, and six are sand.",
+    "Labour isn't guessed. A standard data book says how many days of a mason, a helper and a water carrier each cubic metre needs.",
+    "Multiply by the day's wages, and the labour is priced. Add a small share for tools and scaffolding."
+   ]
+  },
+  {
+   "id": "overheads",
+   "dur": 1935,
+   "beats": [
+    18,
+    279,
+    354,
+    491,
+    740,
+    1026,
+    1259,
+    1536
+   ],
+   "ends": [
+    268,
+    354,
+    480,
+    729,
+    1014,
+    1248,
+    1524,
+    1904
+   ],
+   "caps": [
+    "Our rate added up materials, labour and tools. Every contractor quoted about fifteen percent more. Were they all cheating?",
+    "",
+    "No. They were paying for things that don't sit inside any single brick.",
+    "The site office, the supervisor and the watchman exist only because this job exists. Those are job overheads.",
+    "The contractor's head office, accounts staff and phone bills are shared across every job the firm runs. Those are general overheads.",
+    "Then profit: the reward for taking the risk. Leave these out, and no honest contractor can work at your rate.",
+    "Now the recipe is complete. Divide the total by ten, and that's the rate for one cubic metre, the number in the abstract sheet.",
+    "Every other item works the same way; only the ingredients change. Concrete adds formwork, reinforced concrete adds steel, and plaster and flooring are priced by area."
+   ]
+  },
+  {
+   "id": "recap",
+   "dur": 1753,
+   "beats": [
+    18,
+    146,
+    327,
+    558,
+    816,
+    1016,
+    1126,
+    1186,
+    1263,
+    1384,
+    1444
+   ],
+   "ends": [
+    135,
+    315,
+    546,
+    805,
+    1004,
+    1115,
+    1186,
+    1251,
+    1372,
+    1444,
+    1722
+   ],
+   "caps": [
+    "This time the wall went up exactly as written, at a fair rate.",
+    "A specification says how good. General for the estimate, detailed for the contract.",
+    "Materials are specified by checks you can do on site. Works are specified by how to lay, join and cure.",
+    "The schedule of rates is the official price list. When it's out of date, or the item isn't in it, analyse the rate yourself.",
+    "A rate is a recipe: materials, labour and tools for one unit, plus overheads and profit.",
+    "Two quick ones. Why soak bricks before laying them?",
+    "",
+    "So they don't suck the water out of the mortar.",
+    "And which overheads exist only because of this one job?",
+    "",
+    "Job overheads, like the site office and the watchman. Next: Unit 4, construction economics. When is it worth paying more today?"
+   ]
+  }
+ ]
+}

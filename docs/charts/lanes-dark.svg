@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="What I skip changes what I'm shown. Share skipped each week. This week my own videos drop from every 5th card to every 7th">
+<rect width="760" height="350" rx="12" fill="#191919"/>
+<text x="28.0" y="40.0" font-size="21" fill="#efefef" text-anchor="start" font-weight="600">What I skip changes what I'm shown</text>
+<text x="28.0" y="66.0" font-size="15" fill="#9c9c9c" text-anchor="start" font-weight="400">Share skipped each week. This week my own videos drop from every 5th card to every 7th</text>
+<line x1="74" x2="590" y1="300.0" y2="300.0" stroke="#383838"/>
+<text x="64.0" y="305.0" font-size="14" fill="#9c9c9c" text-anchor="end" font-weight="400">0%</text>
+<line x1="74" x2="590" y1="252.5" y2="252.5" stroke="#383838"/>
+<text x="64.0" y="257.5" font-size="14" fill="#9c9c9c" text-anchor="end" font-weight="400">20%</text>
+<line x1="74" x2="590" y1="205.0" y2="205.0" stroke="#383838"/>
+<text x="64.0" y="210.0" font-size="14" fill="#9c9c9c" text-anchor="end" font-weight="400">40%</text>
+<line x1="74" x2="590" y1="157.5" y2="157.5" stroke="#383838"/>
+<text x="64.0" y="162.5" font-size="14" fill="#9c9c9c" text-anchor="end" font-weight="400">60%</text>
+<line x1="74" x2="590" y1="110.0" y2="110.0" stroke="#383838"/>
+<text x="64.0" y="115.0" font-size="14" fill="#9c9c9c" text-anchor="end" font-weight="400">80%</text>
+<text x="124.0" y="324.0" font-size="14" fill="#9c9c9c" text-anchor="middle" font-weight="400">28 Nov to 5 Dec</text>
+<text x="347.0" y="324.0" font-size="14" fill="#9c9c9c" text-anchor="middle" font-weight="400">5 to 12 Dec</text>
+<text x="570.0" y="324.0" font-size="14" fill="#9c9c9c" text-anchor="middle" font-weight="400">12 to 19 Dec</text>
+<polyline points="124.0,205.0 347.0,214.5 570.0,138.5" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="124.0" cy="205.0" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="347.0" cy="214.5" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="570.0" cy="138.5" r="5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="584.0" y="143.5" font-size="15" fill="#efefef" text-anchor="start" font-weight="600">My own videos, 68%</text>
+<polyline points="124.0,276.2 347.0,269.1 570.0,262.0" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="124.0" cy="276.2" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="347.0" cy="269.1" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="570.0" cy="262.0" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="584.0" y="267.0" font-size="15" fill="#efefef" text-anchor="start" font-weight="600">YouTube shorts, 16%</text>
+</svg>

@@ -1,0 +1,164 @@
+{
+  "_about": "Syllabus topics (from syllabus/*.pdf) and which seconds of our own videos teach each one. Scene value: a topic id, or a list of {from: sentence index, topic} where a scene covers two topics. 'intro' / 'review' are unit-level cards; null leaves the scene out of the feed.",
+  "subjects": [
+    {
+      "id": "drcs", "code": "2301CV601", "name": "DRCS",
+      "units": [
+        {"n": 1, "name": "Structural layout and design", "topics": [
+          ["d1.loads", "Loads as per IS 875"],
+          ["d1.lateral", "Lateral loads: wind and seismic"],
+          ["d1.flow", "Distribution and flow of loads"],
+          ["d1.combos", "Load combinations"],
+          ["d1.layout", "Structural layout guidelines"],
+          ["d1.g3", "Analysis, design and detailing of a G+3 frame"]
+        ]},
+        {"n": 2, "name": "Retaining wall", "topics": [
+          ["d2.types", "Types and applications"],
+          ["d2.pressure", "Behaviour: active and passive pressure"],
+          ["d2.stability", "Stability criteria"],
+          ["d2.cantilever", "Cantilever retaining wall"],
+          ["d2.counterfort", "Counterfort retaining wall"],
+          ["d2.ground", "Various ground conditions"]
+        ]},
+        {"n": 3, "name": "Water tanks", "topics": [
+          ["d3.classify", "Classification of water tanks"],
+          ["d3.analysis", "Method of analysis: wall–base joints"],
+          ["d3.stress", "Permissible stresses and IS 3370"],
+          ["d3.circular", "Circular tank: hoop tension"],
+          ["d3.rect", "Rectangular tank"],
+          ["d3.underground", "Underground tanks: uplift, full and empty cases"],
+          ["d3.intze", "Intze tank"]
+        ]},
+        {"n": 4, "name": "Flat slab", "topics": [
+          ["d4.why", "Flat slab, drop panel and column head"],
+          ["d4.ddm", "Direct design method"],
+          ["d4.strips", "Column strip and middle strip moments"],
+          ["d4.transfer", "Moment and shear transfer to columns"],
+          ["d4.shear", "Shear check"],
+          ["d4.limits", "Limitations of the direct design method"],
+          ["d4.efm", "Equivalent frame method"]
+        ]},
+        {"n": 5, "name": "Earthquake resistant design", "topics": [
+          ["d5.philosophy", "Earthquake resistant design philosophy"],
+          ["d5.coeff", "Seismic coefficient method"],
+          ["d5.virtues", "Four virtues: strength, stiffness, ductility, configuration"],
+          ["d5.capacity", "Capacity design concept"],
+          ["d5.ductile", "Ductile detailing (IS 13920)"],
+          ["d5.irregular", "Structural irregularities"]
+        ]}
+      ]
+    },
+    {
+      "id": "ppv", "code": "2301CV602", "name": "PPV",
+      "units": [
+        {"n": 1, "name": "Introduction to estimation", "topics": [
+          ["p1.definition", "Estimate: definition and purpose"],
+          ["p1.units", "Measurement units"],
+          ["p1.approx", "Types of approximate estimates"],
+          ["p1.sheets", "Measurement sheet and abstract sheet"],
+          ["p1.terms", "Estimation terminology"],
+          ["p1.longshort", "Long wall–short wall method"],
+          ["p1.centreline", "Centre line method"],
+          ["p1.is1200", "Accuracy and deductions (IS 1200)"]
+        ]},
+        {"n": 2, "name": "Quantities of structural elements", "topics": [
+          ["p2.foundation", "Foundation"],
+          ["p2.frame", "Column, beam and slab"],
+          ["p2.stair", "Staircase"],
+          ["p2.lintel", "Lintel"],
+          ["p2.steel", "Reinforcement quantity"],
+          ["p2.bbs", "Bar bending schedule"],
+          ["p2.earthwork", "Cutting and filling: road and canal"],
+          ["p2.asphalt", "Asphalt road"],
+          ["p2.culvert", "Culvert"]
+        ]},
+        {"n": 3, "name": "Specification and rate analysis", "topics": [
+          ["p3.spec", "Specification: definition, objectives, importance"],
+          ["p3.types", "Types of specification and drafting"],
+          ["p3.materials", "Specification of materials"],
+          ["p3.works", "Specification of works"],
+          ["p3.sor", "Schedule of rates and market rate"],
+          ["p3.rate", "Rate analysis and factors affecting it"],
+          ["p3.quantities", "Manpower and materials for a given quantity"],
+          ["p3.overheads", "Overhead expenses and profit"]
+        ]},
+        {"n": 4, "name": "Construction economics", "topics": [
+          ["p4.decide", "Economic decision making"],
+          ["p4.tvm", "Time value of money"],
+          ["p4.cfd", "Cash flow diagram"],
+          ["p4.equiv", "Evaluation of alternatives by equivalence"],
+          ["p4.tax", "Effect of taxation"],
+          ["p4.inflation", "Effect of inflation"],
+          ["p4.public", "Evaluation of public projects"],
+          ["p4.bc", "Benefit cost ratio method"]
+        ]},
+        {"n": 5, "name": "Valuation", "topics": [
+          ["p5.vpc", "Value, price and cost"],
+          ["p5.depreciation", "Depreciation"],
+          ["p5.obsolescence", "Obsolescence"],
+          ["p5.sinking", "Sinking fund"],
+          ["p5.types", "Types of value and their significance"],
+          ["p5.factors", "Factors affecting value"],
+          ["p5.tenure", "Leasehold and freehold"],
+          ["p5.easement", "Easement"],
+          ["p5.rent", "Rent and standard rent"],
+          ["p5.income", "Gross income, outgoings, net income"],
+          ["p5.capvalue", "Capitalized value and years' purchase"],
+          ["p5.tables", "Valuation tables"],
+          ["p5.methods", "Methods of valuation"],
+          ["p5.other", "Valuing other types of property"]
+        ]}
+      ]
+    }
+  ],
+  "videos": {
+    "drcs_u1": {"subject": "drcs", "unit": 1, "kind": "full", "file": "DRCS_Unit1_Structural_Layout_and_Design.mp4", "scenes": {
+      "intro": null, "loads": "d1.loads", "seismic": "d1.lateral", "flow": "d1.flow", "combos": "d1.combos",
+      "layout": "d1.layout", "g3": "d1.g3", "recap": "review"}},
+    "drcs_u2": {"subject": "drcs", "unit": 2, "kind": "full", "file": "DRCS_Unit2_Retaining_Wall.mp4", "scenes": {
+      "intro": null, "types": "d2.types", "rankine": "d2.pressure", "stability": "d2.stability",
+      "cantilever": "d2.cantilever", "counterfort": "d2.counterfort", "ground": "d2.ground", "recap": "review"}},
+    "drcs_u3": {"subject": "drcs", "unit": 3, "kind": "full", "file": "DRCS_Unit3_Water_Tanks.mp4", "scenes": {
+      "intro": null, "classify": [{"from": 0, "topic": "d3.classify"}, {"from": 5, "topic": "d3.analysis"}],
+      "stress": "d3.stress", "circular": "d3.circular", "rect": "d3.rect", "underground": "d3.underground",
+      "intze": "d3.intze", "recap": "review"}},
+    "drcs_u4": {"subject": "drcs", "unit": 4, "kind": "full", "file": "DRCS_Unit4_Flat_Slab.mp4", "scenes": {
+      "intro": null, "why": "d4.why", "ddm": "d4.ddm", "strips": "d4.strips", "transfer": "d4.transfer",
+      "shear": "d4.shear", "efm": [{"from": 0, "topic": "d4.limits"}, {"from": 5, "topic": "d4.efm"}], "recap": "review"}},
+    "drcs_u5": {"subject": "drcs", "unit": 5, "kind": "full", "file": "DRCS_Unit5_Earthquake_Resistant_Design.mp4", "scenes": {
+      "intro": null, "philosophy": "d5.philosophy", "coeff": "d5.coeff", "dist": "d5.coeff", "stiff": "d5.virtues",
+      "capacity": [{"from": 0, "topic": "d5.virtues"}, {"from": 6, "topic": "d5.capacity"}],
+      "ductile": "d5.ductile", "vertical": "d5.irregular",
+      "plan": [{"from": 0, "topic": "d5.irregular"}, {"from": 8, "topic": "d5.virtues"}], "recap": "review"}},
+    "ppv_u1": {"subject": "ppv", "unit": 1, "kind": "full", "file": "PPV_Unit1_Introduction_to_Estimation.mp4", "scenes": {
+      "intro": "p1.definition", "units": "p1.units", "approx": "p1.approx", "sheets": "p1.sheets", "terms": "p1.terms",
+      "walls": [{"from": 0, "topic": "p1.longshort"}, {"from": 7, "topic": "p1.centreline"}],
+      "is1200": "p1.is1200", "recap": "review"}},
+    "ppv_u2": {"subject": "ppv", "unit": 2, "kind": "full", "file": "PPV_Unit2_Quantities_of_Structural_Elements.mp4", "scenes": {
+      "intro": "intro", "foundation": "p2.foundation", "frame": "p2.frame",
+      "stair": [{"from": 0, "topic": "p2.stair"}, {"from": 4, "topic": "p2.lintel"}],
+      "steel": "p2.steel", "bbs": "p2.bbs", "earth": "p2.earthwork",
+      "road": [{"from": 0, "topic": "p2.asphalt"}, {"from": 2, "topic": "p2.culvert"}], "recap": "review"}},
+    "ppv_u3": {"subject": "ppv", "unit": 3, "kind": "full", "file": "PPV_Unit3_Specification_and_Rate_Analysis.mp4", "scenes": {
+      "intro": "intro", "spec": "p3.spec", "types": "p3.types", "materials": "p3.materials", "works": "p3.works",
+      "sor": "p3.sor", "rate": "p3.rate", "quantities": "p3.quantities", "overheads": "p3.overheads", "recap": "review"}},
+    "ppv_u4": {"subject": "ppv", "unit": 4, "kind": "full", "file": "PPV_Unit4_Construction_Economics.mp4", "scenes": {
+      "intro": "intro", "decide": "p4.decide", "tvm": "p4.tvm", "cfd": "p4.cfd", "equiv": "p4.equiv",
+      "tax": "p4.tax", "inflation": "p4.inflation", "public": "p4.public", "bc": "p4.bc", "recap": "review"}},
+    "ppv_u5": {"subject": "ppv", "unit": 5, "kind": "full", "file": "PPV_Unit5_Valuation.mp4", "scenes": {
+      "intro": "intro", "vpc": "p5.vpc",
+      "wear": [{"from": 0, "topic": "p5.depreciation"}, {"from": 4, "topic": "p5.obsolescence"}],
+      "sink": "p5.sinking", "types": "p5.types",
+      "land": [{"from": 0, "topic": "p5.factors"}, {"from": 3, "topic": "p5.tenure"}],
+      "ease": "p5.easement", "rent": "p5.rent", "income": "p5.income",
+      "cap": [{"from": 0, "topic": "p5.capvalue"}, {"from": 6, "topic": "p5.tables"}],
+      "methods": [{"from": 0, "topic": "p5.methods"}, {"from": 5, "topic": "p5.other"}], "recap": "review"}},
+    "ppv_u5s": {"subject": "ppv", "unit": 5, "kind": "short", "file": "PPV_Unit5_Valuation_Short.mp4", "scenes": {
+      "hook": "intro", "vpc": "p5.vpc",
+      "wear": [{"from": 0, "topic": "p5.depreciation"}, {"from": 2, "topic": "p5.obsolescence"}],
+      "roof": "p5.sinking", "types": "p5.types",
+      "land": [{"from": 0, "topic": "p5.factors"}, {"from": 1, "topic": "p5.tenure"}],
+      "path": "p5.easement", "rent": "p5.rent", "keep": "p5.income", "worth": "p5.capvalue",
+      "methods": [{"from": 0, "topic": "p5.methods"}, {"from": 2, "topic": "p5.other"}], "end": "review"}}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "appId": "com.syllabusshorts.app",
+  "appName": "Syllabus Shorts",
+  "webDir": "dist",
+  "server": {"androidScheme": "http", "cleartext": true},
+  "android": {"allowMixedContent": true, "backgroundColor": "#0b0d10"}
+}

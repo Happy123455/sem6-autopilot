@@ -1,0 +1,143 @@
+{
+ "video": "ppv_u4a",
+ "title": "PPV Unit 4 short A: The roof",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "hook",
+   "dur": 541,
+   "beats": [
+    18,
+    157,
+    344
+   ],
+   "ends": [
+    146,
+    333,
+    511
+   ],
+   "caps": [
+    "Your roof is leaking. Again. It's the third coating in eight years.",
+    "Eight years ago, you had a choice. A cheap coating for twenty-eight thousand, that lasts four years.",
+    "Or a proper membrane for sixty-five thousand, that lasts fifteen. You picked the cheap one."
+   ]
+  },
+  {
+   "id": "add",
+   "dur": 558,
+   "beats": [
+    18,
+    160,
+    338
+   ],
+   "ends": [
+    149,
+    326,
+    528
+   ],
+   "caps": [
+    "This time, you do it properly. You add up every bill over fifteen years.",
+    "Coating: four coats, over a lakh. Membrane: sixty-five thousand, once. Easy win.",
+    "But the coating seller says: you don't pay my bills today. Until then, that money sits in the bank, earning."
+   ]
+  },
+  {
+   "id": "tvm",
+   "dur": 552,
+   "beats": [
+    18,
+    149,
+    354
+   ],
+   "ends": [
+    138,
+    343,
+    521
+   ],
+   "caps": [
+    "He has a point. Would you rather have a lakh today, or a lakh next year?",
+    "Today. In the bank at eight percent, it's one lakh eight thousand next year. That's the time value of money.",
+    "Run it backwards, and a bill twelve years away is worth much less today. That's discounting."
+   ]
+  },
+  {
+   "id": "cfd",
+   "dur": 347,
+   "beats": [
+    18,
+    208
+   ],
+   "ends": [
+    197,
+    316
+   ],
+   "caps": [
+    "So, before comparing, draw it. A line for the years, and an arrow down for every rupee you pay.",
+    "That's a cash flow diagram. Money in would be an arrow up."
+   ]
+  },
+  {
+   "id": "pw",
+   "dur": 691,
+   "beats": [
+    18,
+    148,
+    390
+   ],
+   "ends": [
+    137,
+    379,
+    660
+   ],
+   "caps": [
+    "Now slide every arrow back to today, so they can be added fairly.",
+    "The four coats come to about seventy-five thousand in today's money. That's their present worth. The membrane is still cheaper.",
+    "Different amounts at different times, worth the same today: that's equivalence. Carry them all to the end instead, the future worth, and the same roof wins."
+   ]
+  },
+  {
+   "id": "aw",
+   "dur": 660,
+   "beats": [
+    18,
+    197,
+    422
+   ],
+   "ends": [
+    186,
+    411,
+    630
+   ],
+   "caps": [
+    "One problem. The fourth coat lasts past year fifteen, so you're not comparing like with like.",
+    "So spread each one over its own life, as an equal yearly amount, like an EMI. That's the annual worth.",
+    "Coating, about eighty-five hundred a year. Membrane, about seventy-six hundred. The membrane wins, fairly."
+   ]
+  },
+  {
+   "id": "decide",
+   "dur": 798,
+   "beats": [
+    18,
+    257,
+    433,
+    599,
+    674
+   ],
+   "ends": [
+    245,
+    421,
+    588,
+    674,
+    767
+   ],
+   "caps": [
+    "Look at what you just did. You listed the options. You counted every rupee over the whole life. You put them on the same day.",
+    "Then you weighed what money can't, like no more buckets. That's economic decision making.",
+    "Quick one: two roofs that last a different number of years. Which worth compares them fairly?",
+    "",
+    "Annual worth. Each one is spread over its own life."
+   ]
+  }
+ ]
+}

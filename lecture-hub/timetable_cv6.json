@@ -1,0 +1,136 @@
+{
+  "division": "CV-6",
+  "effective_from": "2026-12-07",
+  "my_electives": ["BUM", "BAD"],
+  "my_batch": "B2",
+  "_not_taken": "Subjects on the CV-6 timetable the owner did NOT choose (CC&B and CE&T fill Wednesday 12:10-13:50 and Saturday; HCT and TETP are the other electives). A recording in their slot is filed with \"not_taken\": true and skipped everywhere (no NotebookLM upload, no infographic, not in the mind map or the feed), and a recording is never re-filed into one of them.",
+  "not_taken": ["CCB", "CET", "HCT", "TETP"],
+  "_no_processing": "Software Training is like a free lecture (owner, 15 Dec 2026): a recording in its slot is only kept on the Mac. GL = a guest lecture (company or expert), chosen for one day in the planner: treated the same.",
+  "no_processing": ["ST", "GL", "LAB"],
+  "_semester_notebook": "Every Sem 6 recording goes to this one NotebookLM notebook. A subject's own notebook_url (if filled) overrides it.",
+  "semester_notebook_url": "https://notebook.google.com/notebook/YOUR-NOTEBOOK-ID",
+  "subjects": {
+    "DRCS": {
+      "code": "2301CV601",
+      "name": "Design of Reinforced Concrete Structure",
+      "faculty": ["DKJ", "DDH"],
+      "notebook_url": "",
+      "keywords": ["reinforced concrete", "RCC", "limit state", "IS 456", "beam", "slab", "column", "footing", "singly reinforced", "doubly reinforced", "T-beam", "flexure", "shear reinforcement", "stirrups", "development length", "fck", "fy", "moment of resistance", "neutral axis", "deflection", "one way slab", "two way slab", "staircase", "working stress"]
+    },
+    "PPV": {
+      "code": "2301CV602",
+      "name": "Professional Practices and Valuation",
+      "faculty": ["CSR"],
+      "notebook_url": "",
+      "keywords": ["valuation", "estimate", "estimation", "rate analysis", "specification", "tender", "contract", "depreciation", "sinking fund", "market value", "book value", "rent", "lease", "professional ethics", "arbitration", "quantity", "abstract", "measurement book", "mortgage", "easement"]
+    },
+    "BAD": {
+      "code": "2301CV621",
+      "name": "Basic Architectural Design",
+      "faculty": ["SGG"],
+      "notebook_url": "",
+      "keywords": ["architecture", "architectural", "design principles", "proportion", "scale", "balance", "rhythm", "form", "space", "elevation", "plan", "orientation", "building bye-laws", "FSI", "setback", "anthropometry", "circulation", "landscape", "aesthetics", "residential planning"]
+    },
+    "HCT": {
+      "code": "2301CV623",
+      "name": "Highway Construction Technology",
+      "faculty": ["DAJ"],
+      "notebook_url": "",
+      "keywords": ["highway", "pavement", "bitumen", "bituminous", "WBM", "subgrade", "base course", "flexible pavement", "rigid pavement", "aggregate", "compaction", "road construction", "hot mix", "IRC", "CBR"]
+    },
+    "BUM": {
+      "code": "2301CV631",
+      "name": "Building Utilities Management",
+      "faculty": ["MAJ"],
+      "notebook_url": "",
+      "keywords": ["plumbing", "water supply", "drainage", "sanitation", "electrical", "wiring", "HVAC", "ventilation", "air conditioning", "lift", "elevator", "escalator", "fire safety", "fire fighting", "sprinkler", "lighting", "acoustics", "rainwater harvesting", "building services", "pumps"]
+    },
+    "TETP": {
+      "code": "2301CV634",
+      "name": "Traffic Engineering and Transportation Planning",
+      "faculty": ["DAJ"],
+      "notebook_url": "",
+      "keywords": ["traffic", "traffic volume", "spot speed", "origin destination", "OD survey", "signal", "intersection", "level of service", "PCU", "capacity", "parking", "accident", "trip generation", "modal split", "transportation planning", "traffic flow"]
+    },
+    "ES": {
+      "code": "2301MN522",
+      "name": "Entrepreneurship",
+      "faculty": ["DMD"],
+      "notebook_url": "",
+      "keywords": ["entrepreneur", "entrepreneurship", "startup", "business plan", "innovation", "market", "customer", "funding", "venture capital", "angel investor", "business model", "canvas", "MSME", "idea", "pitch", "profit", "risk"]
+    },
+    "CET": {
+      "code": "2501CV611",
+      "name": "Construction Equipment And Techniques",
+      "faculty": ["CSR"],
+      "notebook_url": "",
+      "keywords": ["equipment", "excavator", "bulldozer", "dozer", "scraper", "crane", "hoist", "dumper", "concrete mixer", "batching plant", "compactor", "roller", "dewatering", "formwork", "owning cost", "operating cost", "earthmoving", "pile driving", "tunnelling"]
+    },
+    "CCB": {
+      "code": "2501CV612",
+      "name": "Construction Contracting And Billing",
+      "faculty": ["CSR"],
+      "notebook_url": "",
+      "keywords": ["contract", "contractor", "billing", "running bill", "final bill", "tender", "bid", "earnest money", "security deposit", "measurement", "BOQ", "bill of quantities", "work order", "escalation", "retention", "invoice", "GST", "claims", "variation"]
+    },
+    "ST": {
+      "code": "SOFTWARE",
+      "name": "Software Training",
+      "faculty": ["SGG"],
+      "notebook_url": "",
+      "keywords": ["software", "AutoCAD", "Revit", "STAAD", "ETABS", "click", "toolbar", "command", "layer", "draw", "model", "render", "file", "save", "export", "menu"]
+    },
+    "LAB": {
+      "code": "LAB",
+      "name": "Lab work",
+      "faculty": [],
+      "notebook_url": "",
+      "keywords": []
+    },
+    "GL": {
+      "code": "GUEST",
+      "name": "Guest Lecture",
+      "faculty": [],
+      "notebook_url": "",
+      "keywords": []
+    }
+  },
+  "_slot_format": "day, start, end, then 'options': every subject/batch the PDF lists for that cell. 'mine' is what the phone records under by default.",
+  "slots": [
+    {"day": "Mon", "start": "07:45", "end": "08:40", "mine": "PPV",  "type": "Lecture",  "options": ["PPV"]},
+    {"day": "Mon", "start": "08:40", "end": "09:35", "mine": "BUM",  "type": "Lecture",  "options": ["BUM", "TETP"]},
+    {"day": "Mon", "start": "09:50", "end": "11:30", "mine": "ST",   "type": "Training", "options": ["ST", "DRCS"]},
+    {"day": "Mon", "start": "12:10", "end": "13:50", "mine": "BUM",  "type": "Tutorial", "options": ["BUM", "TETP"]},
+
+    {"day": "Tue", "start": "07:45", "end": "08:40", "mine": "PPV",  "type": "Lecture",  "options": ["PPV"]},
+    {"day": "Tue", "start": "08:40", "end": "09:35", "mine": "BUM",  "type": "Lecture",  "options": ["BUM", "TETP"]},
+    {"day": "Tue", "start": "09:50", "end": "10:40", "mine": "DRCS", "type": "Lecture",  "options": ["DRCS"]},
+    {"day": "Tue", "start": "10:40", "end": "11:30", "mine": "DRCS", "type": "Lecture",  "options": ["DRCS"]},
+    {"day": "Tue", "start": "12:10", "end": "13:50", "mine": "DRCS", "type": "Tutorial", "options": ["DRCS", "PPV"]},
+
+    {"day": "Wed", "start": "07:45", "end": "08:40", "mine": "DRCS", "type": "Lecture",  "options": ["DRCS"]},
+    {"day": "Wed", "start": "08:40", "end": "09:35", "mine": "DRCS", "type": "Lecture",  "options": ["DRCS"]},
+    {"day": "Wed", "start": "09:50", "end": "11:30", "mine": "DRCS", "type": "Tutorial", "options": ["DRCS", "ST"]},
+    {"day": "Wed", "start": "12:10", "end": "13:00", "mine": "CCB",  "type": "Lecture",  "options": ["CCB"]},
+    {"day": "Wed", "start": "13:00", "end": "13:50", "mine": "CET",  "type": "Lecture",  "options": ["CET"]},
+
+    {"day": "Thu", "start": "07:45", "end": "08:40", "mine": "PPV",  "type": "Lecture",  "options": ["PPV"]},
+    {"day": "Thu", "start": "08:40", "end": "09:35", "mine": "BAD",  "type": "Lecture",  "options": ["BAD", "HCT"]},
+    {"day": "Thu", "start": "09:50", "end": "10:40", "mine": "ES",   "type": "Lecture",  "options": ["ES"]},
+    {"day": "Thu", "start": "10:40", "end": "11:30", "mine": "BUM",  "type": "Lecture",  "options": ["BUM", "TETP"]},
+    {"day": "Thu", "start": "12:10", "end": "13:50", "mine": "PPV",  "type": "Tutorial", "options": ["PPV", "DRCS"]},
+
+    {"day": "Fri", "start": "07:45", "end": "08:40", "mine": "BAD",  "type": "Lecture",  "options": ["BAD", "HCT"]},
+    {"day": "Fri", "start": "08:40", "end": "09:35", "mine": "BAD",  "type": "Lecture",  "options": ["BAD", "HCT"]},
+    {"day": "Fri", "start": "09:50", "end": "10:40", "mine": "ES",   "type": "Lecture",  "options": ["ES"]},
+    {"day": "Fri", "start": "10:40", "end": "11:30", "mine": "ES",   "type": "Lecture",  "options": ["ES"]},
+    {"day": "Fri", "start": "12:10", "end": "13:50", "mine": "BAD",  "type": "Tutorial", "options": ["BAD", "HCT"]},
+
+    {"day": "Sat", "start": "07:45", "end": "08:40", "mine": "CCB",  "type": "Lecture",  "options": ["CCB"]},
+    {"day": "Sat", "start": "08:40", "end": "09:35", "mine": "CCB",  "type": "Lecture",  "options": ["CCB"]},
+    {"day": "Sat", "start": "09:50", "end": "10:40", "mine": "CET",  "type": "Lecture",  "options": ["CET"]},
+    {"day": "Sat", "start": "10:40", "end": "11:30", "mine": "CET",  "type": "Lecture",  "options": ["CET"]},
+    {"day": "Sat", "start": "12:10", "end": "13:00", "mine": "CCB",  "type": "Tutorial", "options": ["CCB"]},
+    {"day": "Sat", "start": "13:00", "end": "13:50", "mine": "CET",  "type": "Tutorial", "options": ["CET"]}
+  ]
+}

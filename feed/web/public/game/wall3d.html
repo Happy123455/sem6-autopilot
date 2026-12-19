@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Hold the Wall 3D · DRCS Unit 2</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #e6edf3; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas#gl { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; cursor: none; }
+  #xh { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none; transition: opacity .2s; }
+  #xh svg { width: 100%; height: 100%; filter: drop-shadow(0 0 4px #000); }
+  #xh.frozen svg circle { stroke: #fff; }
+  #hud { position: fixed; top: 10px; left: 12px; right: 12px; display: flex; gap: 16px; align-items: flex-start; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #hud .sc { font-weight: 800; font-size: 22px; }
+  #hud .sc small { display: block; font-size: 11px; font-weight: 500; opacity: .8; }
+  #bars { margin-left: auto; display: grid; grid-template-columns: auto 120px; gap: 3px 8px; font-size: 11.5px; align-items: center; }
+  #bars .b { height: 7px; border-radius: 4px; background: #ffffff26; position: relative; overflow: hidden; }
+  #bars .b i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width .25s; }
+  #bars .b u { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 2px; background: #fff; opacity: .8; }
+  #guns { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 8px; }
+  #guns button { width: 74px; padding: 7px 4px 6px; border-radius: 14px; border: 2px solid #ffffff22; background: #0d1117bb; color: #e6edf3; font: inherit; font-size: 11px; cursor: pointer; }
+  #guns button b { display: block; font-size: 22px; line-height: 1.1; }
+  #guns button.on { border-color: var(--c); box-shadow: 0 0 18px var(--c); background: #1f2630dd; }
+  #guns button kbd { opacity: .5; font-size: 10px; }
+  #toast { position: fixed; left: 50%; top: 66px; transform: translateX(-50%); max-width: min(560px, 92vw); text-align: center; font-size: 14px; padding: 8px 14px; border-radius: 12px; background: #000b; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #pick { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.6); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 26px; border-radius: 22px; background: #0d1117cc; border: 3px solid var(--c, #fff); box-shadow: 0 0 40px var(--c, #fff); opacity: 0; pointer-events: none; transition: opacity .15s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  #pick.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  #pick b { font-size: 54px; line-height: 1; color: var(--c); }
+  #pick span { font-size: 40px; }
+  #pick i { font-style: normal; font-weight: 800; font-size: 20px; }
+  #cam { position: fixed; right: 12px; bottom: 88px; width: 240px; border-radius: 12px; overflow: hidden; border: 2px solid #ffffff30; background: #000; display: none; }
+  #cam canvas { display: block; width: 100%; }
+  @media (max-height: 500px) { #cam { width: 140px; bottom: 74px; right: 8px; opacity: .85; } }
+  #cam .st { position: absolute; left: 6px; top: 4px; font-size: 11px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+  #card { position: fixed; inset: 0; display: grid; place-items: center; background: #000a; backdrop-filter: blur(3px); }
+  #card > div { width: min(580px, 92vw); max-height: 90vh; overflow: auto; background: #161b22; border: 1px solid #30363d; border-radius: 18px; padding: 20px 22px; }
+  #card h1 { margin: 0 0 4px; font-size: 24px; }
+  #card h2 { margin: 14px 0 6px; font-size: 15px; }
+  #card p { margin: 6px 0; }
+  #card table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  #card td { padding: 5px 4px; border-top: 1px solid #30363d; vertical-align: top; }
+  #card .go { margin-top: 10px; width: 100%; padding: 12px; font: inherit; font-size: 16px; font-weight: 700; border: 0; border-radius: 12px; background: #2f81f7; color: #fff; cursor: pointer; }
+  #card .alt { background: #30363d; }
+  #card .dim { opacity: .65; font-size: 12.5px; }
+  #card label { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
+  #calib { position: fixed; inset: 0; pointer-events: none; display: none; }
+  #calib .dot { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 3px solid #f2c94c; box-shadow: 0 0 24px #f2c94c; }
+  #calib .dot i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#f2c94c var(--p, 0%), transparent 0); opacity: .55; }
+  #calib .msg { position: absolute; left: 50%; bottom: 26%; transform: translateX(-50%); font-size: 18px; font-weight: 700; text-align: center; text-shadow: 0 2px 6px #000; width: 90vw; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="xh"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="12" fill="none" stroke="#f2c94c" stroke-width="2.5"/><path d="M22 2v10M22 32v10M2 22h10M32 22h10" stroke="#fff" stroke-width="2"/></svg></div>
+<div id="hud">
+  <div class="sc"><span id="score">0</span><small>score · wave <span id="wave">1</span> · best <span id="best">0</span></small></div>
+  <div class="sc"><span id="combo">×1</span><small>combo</small></div>
+  <div class="sc" id="handst" style="font-size:13px"></div>
+  <div id="bars"></div>
+</div>
+<div id="guns"></div>
+<div id="cam"><canvas id="camc" width="240" height="180"></canvas><span class="st" id="camst"></span></div>
+<div id="calib"><div class="dot"><i></i></div><div class="msg"></div></div>
+<div id="pick"></div>
+<div id="toast"></div>
+<div id="card"></div>
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<script type="module">
+// Hold the Wall 3D: the retaining-wall game (DRCS Unit 2) as a first-person shooter, aimed with your hand.
+// Make a finger gun in front of the camera, point at the screen, and do the recoil flick (tilt the gun up) to fire.
+// Your other hand holds up 1–5 fingers to pick the fix. Mouse / touch / keys work too.
+//
+// The game: every enemy is a real failure of a retaining wall and only its real cure stops it (elemental immunity):
+// water pressure → weep holes, sliding → shear key, overturning → longer heel, bearing → wider toe, tall stem → counterfort.
+// What gets through lowers that safety check; under 1.0 the wall fails the way a real one would.
+// Replay: failures you got wrong come back more often (shared with the 2D version), waves speed up, pairs from wave 3.
+//
+// Battery: the hand model runs at 30 fps only while a hand is in view (5 fps while it looks for one), on a 640×480
+// (saver: 320×240) camera, on the GPU; rendering is capped (saver: 30 fps, lower resolution); everything pauses when hidden.
+import * as THREE from "three";
+
+// ---------------- the syllabus part ----------------
+const EL = {
+  water: {name: "Water pressure", icon: "💧", c: 0x3ea6ff, cure: "drain", check: "drain",
+    why: "Weep holes and a drain let the water out, so there's no water pressure on the back of the wall.",
+    wrong: "Water behind the wall adds full water pressure. Only drainage (weep holes) removes it."},
+  slide: {name: "Sliding", icon: "➡️", c: 0xf2994a, cure: "key", check: "slide",
+    why: "A shear key digs into the soil below the base and adds passive resistance against sliding.",
+    wrong: "The thrust pushes the whole wall sideways. Base friction isn't enough: add a shear key."},
+  overturn: {name: "Overturning", icon: "↻", c: 0xb37feb, cure: "heel", check: "over",
+    why: "A longer heel carries more soil on top of it, and that weight holds the wall down against tipping.",
+    wrong: "The earth's push tries to tip the wall about its toe. The soil sitting on a longer heel resists that."},
+  bearing: {name: "Bearing failure", icon: "⬇", c: 0xe3b341, cure: "toe", check: "bear",
+    why: "A wider toe spreads the load over more ground, so the pressure under the toe stays below what the soil can take.",
+    wrong: "Too much pressure under the toe and the soil gives way. Widen the base at the toe."},
+  tall: {name: "Tall wall bending", icon: "📏", c: 0xf85149, cure: "cf", check: "stem",
+    why: "Above about 6 m a cantilever stem bends too much. Counterforts tie the stem to the heel, so the stem spans between them like a slab.",
+    wrong: "A very tall cantilever stem bends hugely at its base. Past about 6 m, use a counterfort wall."},
+};
+const GUNS = [
+  {id: "drain", name: "Weep holes", icon: "💧", c: 0x3ea6ff}, {id: "key", name: "Shear key", icon: "⛏", c: 0xf2994a},
+  {id: "heel", name: "Longer heel", icon: "⟶", c: 0xb37feb}, {id: "toe", name: "Wider toe", icon: "⟵", c: 0xe3b341},
+  {id: "cf", name: "Counterfort", icon: "🔺", c: 0xf85149},
+];
+const CHECKS = [{id: "drain", name: "Drainage"}, {id: "slide", name: "FS sliding"}, {id: "over", name: "FS overturning"}, {id: "bear", name: "Bearing"}, {id: "stem", name: "Stem bending"}];
+const HOW = {
+  drain: "The water behind the wall couldn't get out. Its pressure added to the earth pressure until the wall gave way.",
+  slide: "The horizontal thrust beat the friction under the base, and the wall slid forward.",
+  over: "The overturning moment about the toe beat the restoring moment of the wall and the soil on the heel, and the wall tipped over.",
+  bear: "The pressure under the toe went past what the soil could carry, and the ground gave way.",
+  stem: "The cantilever stem cracked where it meets the base, where the bending is greatest.",
+};
+const KEYS = Object.keys(EL);
+const hex = (c) => "#" + c.toString(16).padStart(6, "0");
+const store = {get: (k, d) => { try { return JSON.parse(localStorage.getItem("wall." + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem("wall." + k, JSON.stringify(v))};
+const settings = Object.assign({saver: /Android|iPhone|iPad/i.test(navigator.userAgent), preview: true, thumb: false}, store.get("settings3d", {}));
+
+// ---------------- renderer and the world ----------------
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({canvas, antialias: !settings.saver, powerPreference: settings.saver ? "low-power" : "high-performance"});
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8fb8d8);
+scene.fog = new THREE.Fog(0x8fb8d8, 30, 110);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 200);
+const EYE = new THREE.Vector3(0, 1.65, 1.2);       // you stand on top of the wall, looking out over the backfill
+camera.position.copy(EYE);
+scene.add(camera);
+const GUN_REST = new THREE.Vector3(0.16, -0.15, -0.5);   // where the gun rests in front of the camera
+function resize() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, settings.saver ? 1 : 1.5));
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  // the gun sits in the lower right whatever the screen's shape (a portrait phone sees less to the side)
+  GUN_REST.set(0.1 + 0.07 * Math.min(1.8, camera.aspect), -0.15, -0.5);
+}
+addEventListener("resize", resize); resize();
+
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x5a4630, 1.4));
+const sun = new THREE.DirectionalLight(0xfff1d6, 1.6); sun.position.set(-20, 30, 10); scene.add(sun);
+// the backfill: earth behind the wall stretching away from you, with the soil texture drawn on a canvas
+function soilTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  x.fillStyle = "#6b5236"; x.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 900; i++) { x.fillStyle = ["#7a5f40", "#5a4530", "#806548", "#4d3b29"][i % 4]; x.fillRect(Math.random() * 128, Math.random() * 128, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({map: soilTex()}));
+ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -98); scene.add(ground);
+// groundwater: rises behind the wall when drainage is failing
+const water = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), new THREE.MeshLambertMaterial({color: 0x2f7fd0, transparent: true, opacity: 0.0}));
+water.rotation.x = -Math.PI / 2; water.position.set(0, 0.02, -60); scene.add(water);
+// the wall's coping in front of you (you stand on top of the stem), weep holes seen on its face below, and the wall running off left and right
+const concrete = new THREE.MeshLambertMaterial({color: 0xa8b0b8});
+const wall = new THREE.Group(); scene.add(wall);
+const coping = new THREE.Mesh(new THREE.BoxGeometry(60, 0.5, 0.5), concrete); coping.position.set(0, 0.95, 0.2); wall.add(coping);
+const stemFace = new THREE.Mesh(new THREE.BoxGeometry(60, 7, 0.45), concrete); stemFace.position.set(0, -2.6, 0.45); wall.add(stemFace);
+const lowGround = new THREE.Mesh(new THREE.PlaneGeometry(200, 60), new THREE.MeshLambertMaterial({color: 0x55703a})); // the ground in front, 6 m down (behind you)
+lowGround.rotation.x = -Math.PI / 2; lowGround.position.set(0, -6, 31); scene.add(lowGround);
+const crackMat = new THREE.LineBasicMaterial({color: 0x111111});
+const crack = new THREE.Line(new THREE.BufferGeometry().setFromPoints([[-0.4, 0.75], [0.1, 0.5], [-0.15, 0.25], [0.3, 0.0]].map(([x, y]) => new THREE.Vector3(x, y, -0.06))), crackMat);
+crack.visible = false; coping.add(crack);
+// depth: trees, posts, a far embankment
+const treeMat = new THREE.MeshLambertMaterial({color: 0x2f6b3a}), trunk = new THREE.MeshLambertMaterial({color: 0x5b3f26});
+for (let i = 0; i < 26; i++) {
+  const g = new THREE.Group(), x = (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 30), z = -20 - Math.random() * 80;
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 1.4, 5), trunk); t.position.y = 0.7; g.add(t);
+  const l = new THREE.Mesh(new THREE.ConeGeometry(1.2, 3.2, 6), treeMat); l.position.y = 2.8; g.add(l);
+  g.position.set(x, 0, z); g.scale.setScalar(0.8 + Math.random() * 0.8); scene.add(g);
+}
+const berm = new THREE.Mesh(new THREE.CylinderGeometry(80, 90, 8, 24, 1, true, Math.PI * 0.75, Math.PI * 0.5), new THREE.MeshLambertMaterial({color: 0x7d6a4c, side: THREE.DoubleSide}));
+berm.position.set(0, 2, -10); scene.add(berm);
+
+// the gun in your hand (in front of the camera): a low-poly pistol with a glowing strip in the fix's colour
+const gun = new THREE.Group(); camera.add(gun);
+const gunMat = new THREE.MeshLambertMaterial({color: 0x2b3038});
+const glowMat = new THREE.MeshBasicMaterial({color: 0x3ea6ff});
+const body = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.3), gunMat); gun.add(body);
+const grip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.07), gunMat); grip.position.set(0, -0.09, 0.09); grip.rotation.x = -0.25; gun.add(grip);
+const strip = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.015, 0.22), glowMat); strip.position.set(0, 0.03, -0.02); gun.add(strip);
+const flash = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0})); flash.position.set(0, 0, -0.18); gun.add(flash);
+gun.scale.setScalar(0.55);
+gun.position.copy(GUN_REST);
+resize();
+
+// ---------------- enemies, shots, particles ----------------
+const iconTex = new Map();
+function labelSprite(k) {
+  if (!iconTex.has(k)) {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d");
+    x.font = "64px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(EL[k].icon, 128, 46);
+    x.font = "bold 26px system-ui"; x.fillStyle = "#fff"; x.strokeStyle = "#000"; x.lineWidth = 5; x.strokeText(EL[k].name, 128, 104); x.fillText(EL[k].name, 128, 104);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; iconTex.set(k, t);
+  }
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: iconTex.get(k), depthWrite: false, fog: false}));
+  s.scale.set(3.4, 1.7, 1); return s;
+}
+const orbGeo = new THREE.IcosahedronGeometry(1, 1), shellGeo = new THREE.IcosahedronGeometry(1, 2);
+let S;
+function fresh() {
+  return {score: 0, wave: 0, combo: 1, gun: 0, enemies: [], fx: [], fs: Object.fromEntries(CHECKS.map((c) => [c.id, 2.0])),
+    spawnLeft: 0, spawnT: 0, over: false, failed: null, shake: 0, t: 0, fallT: 0,
+    log: Object.fromEntries(KEYS.map((k) => [k, {hit: 0, miss: 0, wrong: 0}]))};
+}
+function pickEl() {
+  const w = store.get("weights", {}), ws = KEYS.map((k) => 1 + (w[k] || 0));
+  let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < KEYS.length; i++) if ((r -= ws[i]) < 0) return KEYS[i];
+  return KEYS[0];
+}
+function spawn() {
+  const els = [pickEl()];
+  if (S.wave >= 3 && Math.random() < Math.min(0.45, 0.12 * (S.wave - 2))) { let b = pickEl(); if (b === els[0]) b = KEYS[(KEYS.indexOf(b) + 1) % KEYS.length]; els.push(b); }
+  const g = new THREE.Group();
+  const e = {g, els, x: (Math.random() - 0.5) * 22, z: -70 - Math.random() * 15, y: 1 + Math.random() * 2.6, v: (3.2 + S.wave * 0.45) * (0.8 + Math.random() * 0.4), wob: Math.random() * 6, r: 0.9, immune: 0};
+  buildEnemy(e); g.position.set(e.x, e.y, e.z); scene.add(g); S.enemies.push(e);
+}
+function buildEnemy(e) {
+  e.g.clear();
+  const inner = EL[e.els[0]], outer = EL[e.els[e.els.length - 1]];
+  const core = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({color: inner.c, emissive: inner.c, emissiveIntensity: 0.55, flatShading: true, roughness: 0.4}));
+  core.scale.setScalar(1.05); e.g.add(core); e.core = core;
+  if (e.els.length > 1) {
+    const sh = new THREE.Mesh(shellGeo, new THREE.MeshStandardMaterial({color: outer.c, emissive: outer.c, emissiveIntensity: 0.6, transparent: true, opacity: 0.45, wireframe: true}));
+    sh.scale.setScalar(1.6); e.g.add(sh); e.shell = sh;
+  } else e.shell = null;
+  e.r = e.els.length > 1 ? 1.6 : 1.1;
+  const lab = labelSprite(e.els[e.els.length - 1]); lab.position.y = e.r + 1.1; e.g.add(lab);
+}
+function nextWave() {
+  S.wave++; S.spawnLeft = 5 + S.wave * 2; S.spawnT = 1.5;
+  toast(S.wave === 1 ? (hand.on ? "Finger gun, point, flick up to fire. Other hand: 1–5 fingers picks the fix." : "Aim with the mouse, click to fire, 1–5 to pick the fix.") :
+    `Wave ${S.wave}${S.wave === 3 ? ": some failures come in pairs now. Cure the outer shell first." : ""}`);
+}
+function burst(pos, color, n = 40) {
+  const geo = new THREE.BufferGeometry(), p = new Float32Array(n * 3), v = [];
+  for (let i = 0; i < n; i++) { p.set([pos.x, pos.y, pos.z], i * 3); v.push(new THREE.Vector3((Math.random() - 0.5) * 9, Math.random() * 7, (Math.random() - 0.5) * 9)); }
+  geo.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color, size: 0.18, transparent: true}));
+  scene.add(pts); S.fx.push({obj: pts, v, t: 0.9, kind: "burst"});
+}
+function tracer(from, to, color) {
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([from, to]), new THREE.LineBasicMaterial({color, transparent: true}));
+  scene.add(l); S.fx.push({obj: l, t: 0.15, kind: "line"});
+}
+
+// ---------------- aiming and firing ----------------
+const aim = {x: 0, y: 0, shown: {x: 0, y: 0}, frozen: false};  // -1..1 screen coords (y up)
+const ray = new THREE.Raycaster(), tmp = new THREE.Vector3();
+function fire(ax = aim.x, ay = aim.y) {
+  if (!S || S.over || cardOpen) return null;
+  const gn = GUNS[S.gun];
+  ray.setFromCamera(new THREE.Vector2(ax, ay), camera);
+  // hand aim is coarse: an enemy counts as hit if the ray passes within its radius × 1.35 (× 1.15 with a mouse)
+  const slack = pad.on ? 1.25 : hand.on ? 1.35 : 1.15;
+  let best = null, bd = Infinity;
+  for (const e of S.enemies) {
+    if (e.dead) continue;
+    const c = e.g.position, d = ray.ray.distanceSqToPoint(c), along = tmp.copy(c).sub(ray.ray.origin).dot(ray.ray.direction);
+    if (along > 0 && d < (e.r * slack) ** 2 && along < bd) { bd = along; best = e; }
+  }
+  const muzzle = flash.getWorldPosition(new THREE.Vector3());
+  const end = best ? best.g.position.clone() : ray.ray.at(80, new THREE.Vector3());
+  tracer(muzzle, end, gn.c);
+  gunKick = 1; flash.material.opacity = 1;
+  beep(420 + S.gun * 70, 0.05, "square", 0.05);
+  return best ? (hit(best, gn) ? "ok" : "immune") : "miss";
+}
+function hit(e, gn) {
+  const k = e.els[e.els.length - 1], el = EL[k];
+  if (el.cure === gn.id) {
+    e.els.pop(); S.log[k].hit++; S.score += 10 * S.combo; S.combo = Math.min(9, S.combo + 1);
+    burst(e.g.position, el.c, e.els.length ? 25 : 60);
+    if (S.log[k].hit <= 2 || Math.random() < 0.15) toast(`${el.icon} ${el.name}: ${el.why}`, 4.5);
+    beep(880, 0.08); beep(1320, 0.12, "triangle", 0.05);
+    if (!e.els.length) { e.dead = true; scene.remove(e.g); } else buildEnemy(e);
+    return true;
+  } else {
+    e.immune = 0.5; S.combo = 1; S.log[k].wrong++;
+    toast(`✗ IMMUNE. ${GUNS.find((g) => g.id === gn.id).name} doesn't stop ${el.name.toLowerCase()}. ${el.wrong}`, 4.5);
+    beep(150, 0.18, "sawtooth", 0.05);
+    return false;
+  }
+}
+function reach(e) {
+  e.dead = true; scene.remove(e.g); S.combo = 1; S.shake = 1;
+  beep(90, 0.3, "sawtooth", 0.08);
+  for (const k of e.els) {
+    const el = EL[k]; S.log[k].miss++;
+    S.fs[el.check] -= 0.35 + S.wave * 0.02;
+    toast(`${el.icon} ${el.name} got through: ${CHECKS.find((c) => c.id === el.check).name} ↓`, 2.5);
+    if (S.fs[el.check] < 1.0 && !S.over) return fail(el.check, k);
+  }
+}
+function fail(check, k) {
+  S.over = true; S.failed = check; S.fallT = 0; S.shake = 2; beep(60, 1.0, "sawtooth", 0.12);
+  const w = store.get("weights", {});
+  for (const key of KEYS) w[key] = Math.max(0, Math.min(6, (w[key] || 0) * 0.7 + S.log[key].miss + S.log[key].wrong * 0.5 - S.log[key].hit * 0.15));
+  store.set("weights", w); store.set("best", Math.max(store.get("best", 0), S.score)); store.set("runs", store.get("runs", 0) + 1);
+  setTimeout(() => endCard(k), 2200);
+}
+
+// ---------------- the hands: camera + MediaPipe hand landmarks (up to two hands) ----------------
+// GUN HAND (the one you point with, found at calibration): the crosshair follows where the hand is in the camera
+// picture (the index knuckle and tip, which the model places steadily), plus a little of the finger's 3D direction.
+// A 3-point calibration (centre, right, top) learns the mirroring and your arm's range.
+// FIRE: the recoil flick. Seen from the front, tilting the gun up makes the index finger suddenly stand up in the
+// picture: "lift" = how far the tip is above the knuckle (in hand sizes) + the finger's pitch. A jump in lift bigger
+// than your calibrated flick, within 0.25 s, fires, at the aim from just BEFORE the flick (the crosshair freezes).
+// OTHER HAND: hold up 1–5 fingers to pick the fix (held steady for a fifth of a second); it flashes on screen.
+const hand = {on: false, video: null, landmarker: null, seen: 0, last: 0, gun: false, gunSeen: 0, hist: [], armed: true, lastFire: 0,
+  fps: 0, frames: 0, fpsT: 0, gunHand: null, selHand: null, selCount: 0, selHist: [], selApplied: 0, selGone: 0, lift: 0, gunSide: null, rec: null};
+const DEF_CAL = {c: {yaw: 0, pitch: 0, hx: 0.5, hy: 0.45}, sx: -2.3, sy: 2.6, px: -4.0, py: -4.6, thr: 0.35, side: null};
+let cal = store.get("cal3d2", null);
+class OneEuro {
+  constructor(minCut, beta) { this.minCut = minCut; this.beta = beta; this.x = null; }
+  f(x, t) {
+    const al = (dt, cut) => 1 / (1 + 1 / (2 * Math.PI * cut * dt));
+    if (this.x === null || t - this.t > 500) { this.x = x; this.dx = 0; this.t = t; return x; }
+    const dt = Math.max(1e-3, (t - this.t) / 1000); this.t = t;
+    this.dx += al(dt, 1) * ((x - this.x) / dt - this.dx);
+    this.x += al(dt, this.minCut + this.beta * Math.abs(this.dx)) * (x - this.x);
+    return this.x;
+  }
+}
+// steady when the hand is still, quick when it moves
+const fx = new OneEuro(1.2, 0.9), fy = new OneEuro(1.2, 0.9);
+const V = (p) => new THREE.Vector3(p.x, p.y, p.z);
+const d2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function features(w, im) {
+  const d = V(w[8]).sub(V(w[5])).normalize().add(V(w[5]).sub(V(w[0])).normalize().multiplyScalar(0.6)).normalize();
+  const yaw = Math.atan2(d.x, -d.z), pitch = Math.atan2(-d.y, Math.hypot(d.x, d.z) * Math.sign(-d.z || 1));
+  const sc = d2(im[0], im[9]) || 0.1;                                   // hand size in the picture
+  const hx = 0.6 * im[5].x + 0.4 * im[8].x, hy = 0.6 * im[5].y + 0.4 * im[8].y;
+  const lift = (im[5].y - im[8].y) / sc + 0.6 * pitch;
+  return {yaw, pitch, hx, hy, lift, cx: (im[0].x + im[9].x) / 2};
+}
+function pose(w) {
+  const r = (tip, mcp) => V(w[tip]).distanceTo(V(w[0])) / Math.max(1e-4, V(w[mcp]).distanceTo(V(w[0])));
+  const palm = Math.max(1e-4, V(w[0]).distanceTo(V(w[9])));
+  const idx = r(8, 5), mid = r(12, 9), ring = r(16, 13), pink = r(20, 17);
+  const thumbOut = V(w[4]).distanceTo(V(w[9])) / palm > 0.8 && V(w[4]).distanceTo(V(w[5])) / palm > 0.5;
+  const ext = [idx > 1.4, mid > 1.4, ring > 1.4, pink > 1.35];
+  return {gun: idx > 1.3 && !(ring > 1.4 && pink > 1.35), count: ext.filter(Boolean).length + (thumbOut ? 1 : 0), idx, ring, pink, thumbOut};
+}
+function toAim(f, c = cal || DEF_CAL) {
+  const ax = 0.65 * (f.hx - c.c.hx) * c.px + 0.35 * (f.yaw - c.c.yaw) * c.sx;
+  const ay = 0.65 * (f.hy - c.c.hy) * c.py + 0.35 * (f.pitch - c.c.pitch) * c.sy;
+  return {x: Math.max(-1.15, Math.min(1.15, ax)), y: Math.max(-1.15, Math.min(1.15, ay))};
+}
+async function startHand() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error(location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+      ? "The camera only works on https or localhost. On the phone: plug in the USB cable (the Mac sets up localhost by itself) and open http://localhost:5180/game/wall3d.html in Chrome."
+      : "This browser has no camera access.");
+  }
+  setHandStatus("Loading the hand model…");
+  const {FilesetResolver, HandLandmarker} = await import("./vendor/mp/vision_bundle.mjs");
+  const files = await FilesetResolver.forVisionTasks(new URL("./vendor/mp", location.href).href);
+  const opts = (delegate) => ({baseOptions: {modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate},
+    runningMode: "VIDEO", numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5});
+  try { hand.landmarker = await HandLandmarker.createFromOptions(files, opts("GPU")); }
+  catch { hand.landmarker = await HandLandmarker.createFromOptions(files, opts("CPU")); }
+  setHandStatus("Starting the camera…");
+  const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", "");
+  v.srcObject = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: "user",
+    width: {ideal: settings.saver ? 480 : 960}, height: {ideal: settings.saver ? 360 : 540}, frameRate: {ideal: 30, max: 30}}});
+  await v.play();
+  hand.video = v; hand.on = true;
+  document.getElementById("cam").style.display = settings.preview ? "block" : "none";
+  track();
+}
+function track() {
+  const v = hand.video;
+  const next = () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(onFrame) : requestAnimationFrame(onFrame));
+  function onFrame() {
+    if (!hand.on) return;
+    const now = performance.now();
+    // battery: every camera frame while a hand is in view; 5 times a second while it looks for one; nothing when hidden
+    const gap = document.hidden ? 1e9 : now - hand.seen < 1500 ? 0 : 200;
+    if (now - hand.last >= gap) {
+      hand.last = now;
+      const res = hand.landmarker.detectForVideo(v, now);
+      hand.frames++;
+      onHands(res, now);
+      if (settings.preview) drawPreview(res);
+    }
+    if (now - hand.fpsT > 1000) { hand.fps = hand.frames; hand.frames = 0; hand.fpsT = now; }
+    next();
+  }
+  next();
+}
+// which hand is which: the gun hand stays on its side of the picture (learnt at calibration, or from the first finger gun)
+function onHands(res, now) {
+  const hs = (res.landmarks || []).map((im, i) => { const w = res.worldLandmarks[i]; return {im, w, p: pose(w), f: features(w, im)}; });
+  if (hand.rec) hand.rec.frames.push({t: Math.round(now - hand.rec.t0), h: hs.map((h) => ({im: h.im.map((p) => [+p.x.toFixed(4), +p.y.toFixed(4), +p.z.toFixed(4)]),
+    w: h.w.map((p) => [+p.x.toFixed(4), +p.y.toFixed(4), +p.z.toFixed(4)])}))});
+  if (hs.length) hand.seen = now;
+  if (pad.on) { hand.gunHand = null; hand.gun = false; hand.selHand = hs.length ? hs.reduce((a, b) => (b.p.count > a.p.count ? b : a)) : null; onSelector(hand.selHand, now); return; }
+  const side = (cal && cal.side) || hand.gunSide;
+  let g = null, s = null;
+  if (hs.length >= 2) {
+    const [a, b] = hs.slice(0, 2).sort((x, y) => x.f.cx - y.f.cx);       // a: left in the picture, b: right
+    if (side) [g, s] = side === "L" ? [a, b] : [b, a];
+    else if (a.p.gun !== b.p.gun) [g, s] = a.p.gun ? [a, b] : [b, a];
+    else [g, s] = [b, a];
+  } else if (hs.length === 1) {
+    const h = hs[0], hSide = h.f.cx < 0.5 ? "L" : "R";
+    if (!side) { if (h.p.gun) g = h; else s = h; }
+    else if (hSide === side || (h.p.gun && Math.abs(h.f.cx - 0.5) < 0.12)) g = h; else s = h;
+  }
+  if (g && g.p.gun && !cal) hand.gunSide = g.f.cx < 0.5 ? "L" : "R";
+  hand.gunHand = g; hand.selHand = s;
+  onSelector(s, now);
+  if (calib.active) { if (g) calib.sample(g.f, g.p, now); return; }
+  if (!g) { hand.gun = false; return; }
+  onGun(g, now);
+}
+function onSelector(s, now) {
+  if (!s) { if (!hand.selGone) hand.selGone = now; if (now - hand.selGone > 500) { hand.selApplied = 0; hand.selHist = []; } hand.selCount = 0; return; }
+  hand.selGone = 0;
+  const n = Math.max(0, Math.min(5, s.p.count));
+  hand.selHist.push({t: now, n}); while (hand.selHist.length && now - hand.selHist[0].t > 220) hand.selHist.shift();
+  hand.selCount = n;
+  const steady = hand.selHist.length >= 4 && hand.selHist.every((x) => x.n === n);
+  if (steady && n >= 1 && n !== hand.selApplied) { hand.selApplied = n; if (S && !S.over) { setGun(n - 1); showPick(n - 1); } }
+}
+function onGun(g, now) {
+  const {f, p} = g;
+  if (p.gun) hand.gunSeen = now;
+  hand.gun = now - hand.gunSeen < 400;               // sticky: the flick can hide the finger for a moment
+  const a = toAim(f);
+  const sx = fx.f(a.x, now), sy = fy.f(a.y, now);
+  hand.hist.push({t: now, lift: f.lift, x: sx, y: sy});
+  while (hand.hist.length && now - hand.hist[0].t > 500) hand.hist.shift();
+  const thr = (cal || DEF_CAL).thr;
+  let lo = null;                                     // where the flick started: the lowest lift in the last 250 ms
+  for (const h of hand.hist) if (now - h.t <= 250 && (!lo || h.lift < lo.lift)) lo = h;
+  const rise = lo ? f.lift - lo.lift : 0;
+  hand.lift = rise / thr;
+  aim.frozen = rise > thr * 0.4;
+  if (!aim.frozen) { aim.x = sx; aim.y = sy; }
+  if (rise > thr && hand.gun && hand.armed && now - hand.lastFire > 250) { hand.armed = false; hand.lastFire = now; fire(lo.x, lo.y); }
+  if (!hand.armed && (rise < thr * 0.3 || now - hand.lastFire > 700)) hand.armed = true;
+}
+// what the camera sees, mirrored: the gun hand green, the other hand blue with its finger count, the flick meter
+const camc = document.getElementById("camc"), cx2 = camc.getContext("2d");
+const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+function drawPreview(res) {
+  const W = camc.width, H = camc.height;
+  cx2.save(); cx2.translate(W, 0); cx2.scale(-1, 1);
+  cx2.drawImage(hand.video, 0, 0, W, H);
+  cx2.fillStyle = "#0006"; cx2.fillRect(0, 0, W, H);
+  for (const [h, col] of [[hand.gunHand, hand.gun ? "#3fb950" : "#f2c94c"], [hand.selHand, "#3ea6ff"]]) {
+    if (!h) continue;
+    cx2.strokeStyle = col; cx2.lineWidth = 2; cx2.beginPath();
+    for (const [a, b] of BONES) { cx2.moveTo(h.im[a].x * W, h.im[a].y * H); cx2.lineTo(h.im[b].x * W, h.im[b].y * H); }
+    cx2.stroke();
+  }
+  cx2.restore();
+  cx2.font = "bold 12px system-ui"; cx2.fillStyle = "#fff";
+  if (hand.selHand) { cx2.font = "bold 30px system-ui"; cx2.fillStyle = "#3ea6ff"; cx2.fillText(String(hand.selCount), (1 - hand.selHand.im[0].x) * W - 8, hand.selHand.im[0].y * H + 30); }
+  // flick meter: fills as you tilt; full = fire
+  cx2.fillStyle = "#ffffff30"; cx2.fillRect(W - 12, 8, 6, H - 16);
+  const m = Math.max(0, Math.min(1, hand.lift)); cx2.fillStyle = m >= 1 ? "#f85149" : "#f2c94c"; cx2.fillRect(W - 12, 8 + (H - 16) * (1 - m), 6, (H - 16) * m);
+  document.getElementById("camst").textContent = `${hand.gunHand ? (hand.gun ? "🔫 gun" : "✋ make the gun") : "no gun hand"}${hand.selHand ? ` · ${hand.selCount} fingers` : ""} · ${hand.fps} fps`;
+}
+function setHandStatus(s) { document.getElementById("handst").textContent = s; }
+// the pick, big in the middle of the screen
+const pickBox = document.getElementById("pick");
+let pickTimer = 0;
+function showPick(i) {
+  const gn = GUNS[i];
+  pickBox.innerHTML = `<b>${i + 1}</b><span>${gn.icon}</span><i>${gn.name}</i>`;
+  pickBox.style.setProperty("--c", hex(gn.c));
+  pickBox.classList.remove("on"); void pickBox.offsetWidth; pickBox.classList.add("on");
+  clearTimeout(pickTimer); pickTimer = setTimeout(() => pickBox.classList.remove("on"), 900);
+  beep(600 + i * 80, 0.08, "triangle", 0.07);
+}
+
+// ---------------- calibration: centre, right, top (gun hand), then three recoil flicks ----------------
+const calibEl = document.getElementById("calib"), dotEl = calibEl.querySelector(".dot"), msgEl = calibEl.querySelector(".msg");
+const calib = {
+  active: false, step: 0, samples: [], holdT: 0, pts: {}, flicks: [], hist: [], sides: [],
+  steps: [{key: "c", x: 0, y: 0, msg: "Finger gun with your shooting hand, point at the yellow circle, hold still."},
+          {key: "r", x: 0.8, y: 0, msg: "Point at the circle on the right. Hold still."},
+          {key: "t", x: 0, y: 0.7, msg: "Point at the circle near the top. Hold still."},
+          {key: "f", x: 0, y: 0, msg: "Point at the centre and do the recoil flick (tilt the gun up), 3 times."}],
+  start() { this.active = true; this.step = 0; this.pts = {}; this.flicks = []; this.sides = []; this.peak = 0; this.show(); calibEl.style.display = "block"; },
+  show() {
+    const s = this.steps[this.step];
+    dotEl.style.left = `${(s.x + 1) / 2 * 100}%`; dotEl.style.top = `${(1 - s.y) / 2 * 100}%`; dotEl.style.setProperty("--p", "0%");
+    msgEl.textContent = `${this.step + 1}/4 · ${s.msg}`; this.samples = []; this.holdT = 0; this.hist = [];
+  },
+  sample(f, p, now) {
+    const s = this.steps[this.step];
+    if (!p.gun && s.key !== "f") { this.samples = []; this.holdT = 0; dotEl.style.setProperty("--p", "0%"); return; }
+    if (s.key === "f") {
+      this.hist.push({t: now, lift: f.lift});
+      while (this.hist.length && now - this.hist[0].t > 300) this.hist.shift();
+      const rise = f.lift - Math.min(...this.hist.map((h) => h.lift));
+      if (rise > 0.18 && (!this.lastF || now - this.lastF > 500)) { this.peak = Math.max(this.peak, rise); this.peakT = now; }
+      if (this.peak && now - this.peakT > 150) {
+        this.flicks.push(this.peak); this.lastF = now; this.peak = 0; beep(900, 0.07);
+        dotEl.style.setProperty("--p", `${this.flicks.length / 3 * 100}%`);
+        if (this.flicks.length >= 3) this.finish();
+      }
+      return;
+    }
+    // hold still for about a second, then average the last samples
+    const last = this.samples[this.samples.length - 1];
+    if (last && Math.abs(last.hx - f.hx) + Math.abs(last.hy - f.hy) > 0.03) { this.samples = []; this.holdT = now; }
+    if (!this.holdT) this.holdT = now;
+    this.samples.push(f); this.sides.push(f.cx < 0.5 ? "L" : "R");
+    const pr = Math.min(1, (now - this.holdT) / 1000);
+    dotEl.style.setProperty("--p", `${pr * 100}%`);
+    if (pr >= 1) {
+      const xs = this.samples.slice(-12), m = (k) => xs.reduce((a, x) => a + x[k], 0) / xs.length;
+      this.pts[s.key] = {yaw: m("yaw"), pitch: m("pitch"), hx: m("hx"), hy: m("hy")};
+      beep(900, 0.07); this.step++; this.show();
+    }
+  },
+  finish() {
+    const {c, r, t} = this.pts;
+    const safe = (num, den, def) => (Math.abs(den) > 0.03 ? num / den : def);
+    const flick = this.flicks.slice().sort((a, b) => a - b)[1];
+    const L = this.sides.filter((x) => x === "L").length;
+    cal = {c, sx: safe(0.8, r.yaw - c.yaw, DEF_CAL.sx), px: safe(0.8, r.hx - c.hx, DEF_CAL.px),
+      sy: safe(0.7, t.pitch - c.pitch, DEF_CAL.sy), py: safe(0.7, t.hy - c.hy, DEF_CAL.py),
+      thr: Math.max(0.2, flick * 0.55), side: L > this.sides.length / 2 ? "L" : "R"};
+    // a signal that barely moved between the points can't steer: the other one takes over
+    if (Math.abs(r.yaw - c.yaw) <= 0.03) cal.sx = 0;
+    if (Math.abs(t.pitch - c.pitch) <= 0.03) cal.sy = 0;
+    store.set("cal3d2", cal);
+    this.active = false; calibEl.style.display = "none";
+    toast(`Calibrated. Now hold up 1–5 fingers with your other hand to pick the fix.`, 3.5);
+    this.done?.();
+  },
+};
+// a 10-second recording of what the camera sees of your hands, saved on the Mac (feed kv "wall3d-handlog"), to tune the thresholds
+async function recordHands() {
+  const steps = [[0, "Point the finger gun around the screen, slowly"], [3500, "Now do the recoil flick 3 times"], [7500, "Other hand: show 1, 2, 3, 4, 5 fingers"], [12000, ""]];
+  hand.rec = {t0: performance.now(), frames: []};
+  calibEl.style.display = "block"; dotEl.style.display = "none";
+  for (let i = 0; i < steps.length - 1; i++) { msgEl.textContent = `📼 ${steps[i][1]}`; await new Promise((r) => setTimeout(r, steps[i + 1][0] - steps[i][0])); }
+  const rec = hand.rec; hand.rec = null;
+  calibEl.style.display = "none"; dotEl.style.display = "";
+  const body = {at: Date.now(), ua: navigator.userAgent, w: hand.video.videoWidth, h: hand.video.videoHeight, cal, frames: rec.frames};
+  const r = await fetch("/api/kv/wall3d-handlog", {method: "PUT", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}).catch(() => null);
+  toast(r?.ok ? `Saved ${rec.frames.length} frames on the Mac. Tell Claude it's recorded.` : "Couldn't save the recording to the Mac.", 5);
+}
+
+// ---------------- the phone as the gun (game/pad.html on the phone, over the USB cable) ----------------
+// The phone sends where its top edge points (-1..1), shots (with the aim from before the recoil flick) and fix picks;
+// the game sends back each shot's result (the phone buzzes) and the current fix. The camera, if on, only picks the fix.
+const pad = {on: false, ws: null, phones: 0, last: 0};
+const pfx = new OneEuro(1.5, 0.6), pfy = new OneEuro(1.5, 0.6);
+function padSend(o) { if (pad.ws?.readyState === 1) pad.ws.send(JSON.stringify(o)); }
+function padConnect() {
+  const ws = pad.ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/pad?role=game`);
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data), now = performance.now();
+    if (d.t === "peers") { pad.phones = d.pad; padChip(); if (!d.pad && pad.on) { pad.on = false; toast("📱 Phone gun disconnected", 2.5); } }
+    else if (d.t === "aim") {
+      if (!pad.on) { pad.on = true; padChip(); toast("📱 Phone gun connected. Top edge at the screen; 🎯 Re-centre on the phone if it's off.", 3.5); if (S) padSend({t: "gun", i: S.gun}); }
+      pad.last = now; aim.x = pfx.f(d.x, now); aim.y = pfy.f(d.y, now); aim.frozen = false;
+    }
+    else if (d.t === "fire") padSend({t: "hit", r: fire(d.x, d.y)});
+    else if (d.t === "gun") { if (S && S.gun !== d.i) { setGun(d.i); showPick(d.i); } }
+    else if (d.t === "ping") padSend({t: "pong", at: d.at});
+    else if (d.t === "start" && cardOpen) phoneStart();
+  };
+  ws.onclose = () => { pad.on = false; pad.phones = 0; padChip(); setTimeout(padConnect, 2000); };
+}
+function padChip() { const c = document.getElementById("padst"); if (c) c.textContent = pad.on ? "📱 Phone gun connected" : pad.phones ? "📱 Phone page open: move the phone" : "📱 No phone yet: open 📱 Phone gun in the app (USB cable in)"; }
+async function phoneStart() {
+  settings.camPick = cardEl.querySelector("#o-campick")?.checked ?? settings.camPick; store.set("settings3d", settings);
+  begin();
+  if (settings.camPick && !hand.on) { try { await startHand(); } catch (e) { toast(`Camera off (${e.message || e}); pick the fix on the phone.`, 3); } setHandStatus(""); }
+}
+padConnect();
+
+// ---------------- input: mouse, touch, keys ----------------
+const gunsEl = document.getElementById("guns");
+GUNS.forEach((gn, i) => {
+  const b = document.createElement("button"); b.style.setProperty("--c", hex(gn.c));
+  b.innerHTML = `<b>${gn.icon}</b>${gn.name}<br><kbd>${i + 1}</kbd>`;
+  b.onpointerdown = (e) => { e.stopPropagation(); setGun(i); };
+  gunsEl.appendChild(b);
+});
+function setGun(i) { if (!S) return; if (S.gun !== i) padSend({t: "gun", i}); S.gun = i; [...gunsEl.children].forEach((b, k) => b.classList.toggle("on", k === i)); glowMat.color.setHex(GUNS[i].c); }
+const toNdc = (e) => ({x: (e.clientX / innerWidth) * 2 - 1, y: -(e.clientY / innerHeight) * 2 + 1});
+addEventListener("pointermove", (e) => { if (!pad.on && (!hand.on || !hand.gun)) { const n = toNdc(e); aim.x = n.x; aim.y = n.y; } });
+canvas.addEventListener("pointerdown", (e) => { if (pad.on) return fire(); const n = toNdc(e); if (!hand.on || !hand.gun) { aim.x = n.x; aim.y = n.y; } fire(n.x, n.y); });
+addEventListener("keydown", (e) => {
+  const n = Number(e.key); if (n >= 1 && n <= 5) setGun(n - 1);
+  if (e.key === " ") fire();
+  if (e.key === "Enter" && cardOpen) cardEl.querySelector(".go")?.click();
+});
+addEventListener("wheel", (e) => { if (S) setGun((S.gun + (e.deltaY > 0 ? 1 : 4)) % 5); });
+
+// ---------------- sound (tiny synth, no files) ----------------
+let ac = null;
+function beep(f, d, type = "sine", vol = 0.08) {
+  try {
+    ac ||= new AudioContext();
+    const o = ac.createOscillator(), v = ac.createGain();
+    o.type = type; o.frequency.value = f; v.gain.value = vol; v.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+    o.connect(v).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+  } catch {}
+}
+const toastEl = document.getElementById("toast");
+let toastT = 0;
+function toast(s, secs = 3.2) { toastEl.textContent = s; toastEl.style.opacity = 1; toastT = secs; }
+
+// ---------------- cards ----------------
+const cardEl = document.getElementById("card");
+let cardOpen = true;
+function startCard() {
+  const w = store.get("weights", {}), runs = store.get("runs", 0);
+  const weak = KEYS.filter((k) => (w[k] || 0) >= 1).map((k) => `${EL[k].icon} ${EL[k].name}`);
+  cardEl.innerHTML = `<div><h1>🧱 Hold the Wall 3D</h1><p class="dim">DRCS Unit 2 · Retaining walls · you're standing on top of the wall</p>
+    <p>Failures roll across the backfill towards your wall. Each is immune to everything except its real cure.</p>
+    <table>${KEYS.map((k) => { const g = GUNS.find((x) => x.id === EL[k].cure); return `<tr><td>${EL[k].icon} <b>${EL[k].name}</b></td><td>→ ${g.icon} ${g.name} <span class="dim">(${GUNS.indexOf(g) + 1})</span></td></tr>`; }).join("")}</table>
+    ${weak.length ? `<p>More of these this run (you missed them before): <b>${weak.join(", ")}</b></p>` : ""}
+    <h2>Controls</h2>
+    <p>🔫 <b>Shooting hand:</b> finger gun, point at the screen, <b>flick it up</b> (the recoil) to fire. The crosshair follows your hand.</p>
+    <p>✋ <b>Other hand:</b> hold up <b>1–5 fingers</b> to pick the fix. Keep both hands in the camera, about an arm's length away, in good light.</p>
+    <p>📱 <b>Phone as the gun:</b> open <b>📱 Phone gun</b> in the app with the USB cable in; point its top edge at the screen, thumb on the trigger or flick it up.</p>
+    <p class="dim">🖱 Mouse: aim, click, 1–5 or wheel. 📱 Touch: tap to fire, buttons for the fix.</p>
+    <label><input type="checkbox" id="o-saver" ${settings.saver ? "checked" : ""}> Battery saver (30 fps, lower resolution, smaller camera picture)</label>
+    <label><input type="checkbox" id="o-prev" ${settings.preview ? "checked" : ""}> Show the camera preview</label>
+    <label><input type="checkbox" id="o-thumb" ${settings.thumb ? "checked" : ""}> Thumb drop also fires (hammer)</label>
+    <button class="go" id="b-phone">📱 Phone as the gun</button>
+    <label><input type="checkbox" id="o-campick" ${settings.camPick !== false ? "checked" : ""}> …and the camera picks the fix (hold up 1–5 fingers)</label>
+    <p class="dim" id="padst"></p>
+    <button class="go alt" id="b-hand">✋ Play with my hand${cal ? "" : " (calibrate first, 15 s)"}</button>
+    ${cal ? `<button class="go alt" id="b-recal">Recalibrate</button>` : ""}
+    <button class="go alt" id="b-rec">📼 Record 12 s of my hands (to tune it)</button>
+    <button class="go alt" id="b-mouse">🖱 Play with mouse / touch</button>
+    <p class="dim" id="err"></p></div>`;
+  cardEl.style.display = "grid"; cardOpen = true;
+  const opt = () => {
+    settings.saver = cardEl.querySelector("#o-saver").checked; settings.preview = cardEl.querySelector("#o-prev").checked; settings.thumb = cardEl.querySelector("#o-thumb").checked;
+    store.set("settings3d", settings); resize();
+  };
+  const withHand = async (recal) => {
+    opt();
+    try {
+      if (!hand.on) await startHand();
+      setHandStatus("");
+      if (recal || !cal) { cardEl.style.display = "none"; calib.done = begin; calib.start(); } else begin();
+    } catch (e) { cardEl.querySelector("#err").textContent = e.message || String(e); setHandStatus(""); }
+  };
+  cardEl.querySelector("#b-hand").onclick = () => withHand(false);
+  cardEl.querySelector("#b-phone").onclick = () => { opt(); phoneStart(); };
+  padChip();
+  cardEl.querySelector("#b-recal")?.addEventListener("click", () => withHand(true));
+  cardEl.querySelector("#b-mouse").onclick = () => { opt(); begin(); };
+  cardEl.querySelector("#b-rec").onclick = async () => {
+    opt();
+    try { if (!hand.on) await startHand(); setHandStatus(""); cardEl.style.display = "none"; await recordHands(); startCard(); }
+    catch (e) { cardEl.querySelector("#err").textContent = e.message || String(e); }
+  };
+}
+function begin() {
+  if (S) for (const e of S.enemies) scene.remove(e.g);
+  if (S) for (const f of S.fx) scene.remove(f.obj);
+  cardEl.style.display = "none"; cardOpen = false; S = fresh(); setGun(0);
+  wall.rotation.set(0, 0, 0); wall.position.set(0, 0, 0); crack.visible = false; water.material.opacity = 0;
+  nextWave();
+}
+function endCard(k) {
+  const rows = KEYS.map((key) => { const l = S.log[key]; return `<tr><td>${EL[key].icon} ${EL[key].name}</td><td>${l.hit} cured</td><td>${l.wrong ? `<b>${l.wrong} wrong fix</b>` : "–"}</td><td>${l.miss ? `<b>${l.miss} got through</b>` : "–"}</td></tr>`; }).join("");
+  const worst = KEYS.slice().sort((a, b) => (S.log[b].miss + S.log[b].wrong) - (S.log[a].miss + S.log[a].wrong))[0];
+  cardEl.innerHTML = `<div><h1>The wall failed: ${CHECKS.find((c) => c.id === S.failed).name}</h1>
+    <p>${HOW[S.failed]}</p><p><b>The cure:</b> ${EL[k].why}</p>
+    <h2>Score ${S.score} · wave ${S.wave} · best ${store.get("best", 0)}</h2><table>${rows}</table>
+    ${S.log[worst].miss + S.log[worst].wrong ? `<p>Next run brings more <b>${EL[worst].icon} ${EL[worst].name}</b>. ${EL[worst].wrong}</p>` : ""}
+    <p class="dim">For the MCQs: factor of safety against sliding at least 1.4 (IS 456). Cantilever walls up to about 6 m; above that, counterforts.</p>
+    <button class="go">Again (Enter)</button><button class="go alt" id="b-menu">Menu</button></div>`;
+  cardEl.style.display = "grid"; cardOpen = true;
+  cardEl.querySelector(".go").onclick = begin;
+  cardEl.querySelector("#b-menu").onclick = startCard;
+}
+
+// ---------------- the loop ----------------
+const xh = document.getElementById("xh"), barsEl = document.getElementById("bars");
+barsEl.innerHTML = CHECKS.map((c) => `<span>${c.name}</span><div class="b"><i id="b-${c.id}"></i><u></u></div>`).join("");
+let gunKick = 0, last = performance.now(), lastRender = 0;
+function update(dt) {
+  S.t += dt;
+  if (S.over) {
+    // the failure, felt from on top of the wall
+    S.fallT = Math.min(2, S.fallT + dt);
+    const k = S.fallT / 2;
+    if (S.failed === "over") wall.rotation.x = -0.5 * k * k;
+    if (S.failed === "slide") wall.position.z = 3 * k;
+    if (S.failed === "bear") { wall.position.y = -1.2 * k; wall.rotation.z = 0.12 * k; }
+    if (S.failed === "stem") { crack.visible = true; wall.rotation.x = -0.25 * k * k; }
+    if (S.failed === "drain") { water.material.opacity = 0.75; water.position.y = 1.2 * k; wall.rotation.x = -0.3 * k * k; }
+    return;
+  }
+  if (S.spawnLeft > 0 && (S.spawnT -= dt) <= 0) { spawn(); S.spawnLeft--; S.spawnT = Math.max(0.6, 2.2 - S.wave * 0.14) * (0.7 + Math.random() * 0.6); }
+  if (S.spawnLeft === 0 && S.enemies.every((e) => e.dead)) { S.score += 50 * S.wave; for (const c of CHECKS) S.fs[c.id] = Math.min(2, S.fs[c.id] + 0.25); S.enemies = []; nextWave(); }
+  for (const e of S.enemies) {
+    if (e.dead) continue;
+    e.z += e.v * dt; e.immune = Math.max(0, e.immune - dt);
+    e.g.position.set(e.x + Math.sin(S.t * 0.9 + e.wob) * 0.8, e.y + Math.sin(S.t * 2.2 + e.wob) * 0.25, e.z);
+    e.core.rotation.y += dt * 1.2; e.core.rotation.x += dt * 0.7; if (e.shell) e.shell.rotation.y -= dt * 0.8;
+    e.core.material.emissiveIntensity = e.immune > 0 ? 0.05 : 0.55;
+    if (e.z > -1.5) reach(e);
+  }
+  S.enemies = S.enemies.filter((e) => !e.dead);
+  water.material.opacity = Math.max(0, (2 - S.fs.drain) * 0.35); water.position.y = 0.02 + Math.max(0, 1.6 - S.fs.drain) * 0.4;
+  crack.visible = S.fs.stem < 1.5;
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) { last = now; return; }
+  if (settings.saver && now - lastRender < 31) return;        // battery saver: 30 fps
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; lastRender = now;
+  if (S && (!cardOpen || S.over)) update(dt);
+  for (const f of S ? S.fx : []) {
+    f.t -= dt;
+    if (f.kind === "burst") { const p = f.obj.geometry.attributes.position; for (let i = 0; i < f.v.length; i++) { f.v[i].y -= 12 * dt; p.setXYZ(i, p.getX(i) + f.v[i].x * dt, p.getY(i) + f.v[i].y * dt, p.getZ(i) + f.v[i].z * dt); } p.needsUpdate = true; }
+    f.obj.material.opacity = Math.max(0, f.t / (f.kind === "line" ? 0.15 : 0.9));
+    if (f.t <= 0) { scene.remove(f.obj); f.obj.geometry.dispose(); }
+  }
+  if (S) S.fx = S.fx.filter((f) => f.t > 0);
+  if (toastT > 0 && (toastT -= dt) <= 0) toastEl.style.opacity = 0;
+  // crosshair (smoothly), and the camera leans a little towards where you aim, for depth
+  aim.shown.x += (aim.x - aim.shown.x) * Math.min(1, dt * 25); aim.shown.y += (aim.y - aim.shown.y) * Math.min(1, dt * 25);
+  xh.style.transform = `translate(${(aim.shown.x + 1) / 2 * innerWidth}px, ${(1 - aim.shown.y) / 2 * innerHeight}px)`;
+  xh.classList.toggle("frozen", aim.frozen); xh.style.opacity = hand.on && !hand.gun && !pad.on && !cardOpen ? 0.35 : 1;
+  const shake = S ? (S.shake = Math.max(0, S.shake - dt * 2.5)) : 0;
+  camera.position.set(EYE.x + (Math.random() - 0.5) * 0.08 * shake, EYE.y + (Math.random() - 0.5) * 0.06 * shake, EYE.z);
+  if (S?.over) camera.position.add(wall.position);
+  camera.rotation.set(aim.shown.y * 0.12 + (S?.over ? wall.rotation.x : 0), -aim.shown.x * 0.16, S?.over ? wall.rotation.z : 0, "YXZ");
+  // the gun follows the crosshair, kicks up when it fires
+  gunKick = Math.max(0, gunKick - dt * 6); flash.material.opacity = Math.max(0, flash.material.opacity - dt * 12);
+  gun.position.set(GUN_REST.x + aim.shown.x * 0.06, GUN_REST.y + aim.shown.y * 0.04 + gunKick * 0.02, GUN_REST.z + gunKick * 0.05);
+  gun.rotation.set(aim.shown.y * 0.35 + gunKick * 0.45, -aim.shown.x * 0.45, 0);
+  if (S) {
+    document.getElementById("score").textContent = S.score; document.getElementById("wave").textContent = S.wave;
+    document.getElementById("combo").textContent = "×" + S.combo; document.getElementById("best").textContent = Math.max(store.get("best", 0), S.score);
+    for (const c of CHECKS) { const v = S.fs[c.id], el = document.getElementById("b-" + c.id); el.style.width = `${Math.max(0, Math.min(1, v / 2)) * 100}%`; el.style.background = v < 1.2 ? "#f85149" : v < 1.5 ? "#e3b341" : "#3fb950"; }
+  }
+  renderer.render(scene, camera);
+}
+startCard();
+requestAnimationFrame(frame);
+window.__wall = {get S() { return S; }, camera, begin, fire, setGun, spawn, update, aim, hand, calib, features, pose, toAim, onHands, showPick, pad};   // for testing
+</script>
+</body>
+</html>

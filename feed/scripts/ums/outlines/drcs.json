@@ -1,0 +1,1174 @@
+{
+ "_about": "Hand-made outlines of the DRCS e-notes for the unit mind maps (enote_mindmap.py). Each deck is matched by its UMS title. A node: t = title, k = theory | sum, p = [first, last] slide, topics = syllabus topic ids it is scored by (inherited by its children), c = children. A deck that isn't here gets an outline made from its slide titles.",
+ "subject": "drcs",
+ "units": {
+  "1": "Structural layout and design",
+  "2": "Retaining wall",
+  "3": "Water tanks",
+  "4": "Flat slab",
+  "5": "Earthquake resistant design"
+ },
+ "syllabus_kinds": {
+  "d1.loads": "theory",
+  "d1.lateral": "theory",
+  "d1.flow": "theory",
+  "d1.combos": "theory",
+  "d1.layout": "theory",
+  "d1.g3": "sum",
+  "d2.types": "theory",
+  "d2.pressure": "theory",
+  "d2.stability": "sum",
+  "d2.cantilever": "sum",
+  "d2.counterfort": "sum",
+  "d2.ground": "theory",
+  "d3.classify": "theory",
+  "d3.analysis": "theory",
+  "d3.stress": "theory",
+  "d3.circular": "sum",
+  "d3.rect": "sum",
+  "d3.underground": "sum",
+  "d3.intze": "sum",
+  "d4.why": "theory",
+  "d4.ddm": "theory",
+  "d4.strips": "theory",
+  "d4.transfer": "theory",
+  "d4.shear": "sum",
+  "d4.limits": "theory",
+  "d4.efm": "theory",
+  "d5.philosophy": "theory",
+  "d5.coeff": "sum",
+  "d5.virtues": "theory",
+  "d5.capacity": "theory",
+  "d5.ductile": "theory",
+  "d5.irregular": "theory"
+ },
+ "decks": [
+  {
+   "title": "Unit 1_1_Structural Layout & Design_Loads",
+   "unit": 1,
+   "part": "1.1",
+   "name": "Loads, load combinations and wind load",
+   "nodes": [
+    {
+     "t": "IS codes and reference books",
+     "k": "theory",
+     "p": [
+      3,
+      3
+     ],
+     "topics": [
+      "d1.loads"
+     ]
+    },
+    {
+     "t": "Loads on a building",
+     "k": "theory",
+     "p": [
+      5,
+      15
+     ],
+     "topics": [
+      "d1.loads"
+     ],
+     "c": [
+      {
+       "t": "Why loads matter · types of load",
+       "p": [
+        5,
+        6
+       ]
+      },
+      {
+       "t": "Dead load (IS 875 Part 1)",
+       "p": [
+        7,
+        7
+       ]
+      },
+      {
+       "t": "Dead load of a wall on a beam",
+       "k": "sum",
+       "p": [
+        8,
+        8
+       ]
+      },
+      {
+       "t": "Live (imposed) load · occupancy classes (IS 875 Part 2)",
+       "p": [
+        9,
+        11
+       ]
+      },
+      {
+       "t": "Wind load (IS 875 Part 3)",
+       "p": [
+        12,
+        12
+       ],
+       "topics": [
+        "d1.lateral"
+       ]
+      },
+      {
+       "t": "Earthquake load (IS 1893)",
+       "p": [
+        13,
+        13
+       ],
+       "topics": [
+        "d1.lateral"
+       ]
+      },
+      {
+       "t": "Failures under lateral load",
+       "p": [
+        14,
+        15
+       ],
+       "topics": [
+        "d1.lateral"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Partial safety factors and load combinations",
+     "k": "theory",
+     "p": [
+      16,
+      18
+     ],
+     "topics": [
+      "d1.combos"
+     ],
+     "c": [
+      {
+       "t": "Partial safety factors for loads",
+       "p": [
+        16,
+        17
+       ]
+      },
+      {
+       "t": "Load combinations: collapse and serviceability",
+       "p": [
+        18,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Methods of structural analysis",
+     "k": "theory",
+     "p": [
+      19,
+      19
+     ],
+     "topics": [
+      "d1.g3"
+     ]
+    },
+    {
+     "t": "Wind load calculation (IS 875 Part 3)",
+     "k": "sum",
+     "p": [
+      20,
+      66
+     ],
+     "topics": [
+      "d1.lateral"
+     ],
+     "c": [
+      {
+       "t": "Example 1 · 7-storey building, 15 m × 15 m",
+       "p": [
+        22,
+        44
+       ],
+       "c": [
+        {
+         "t": "Given data and building height",
+         "p": [
+          22,
+          25
+         ]
+        },
+        {
+         "t": "Step 1 · Basic wind speed Vb",
+         "p": [
+          26,
+          26
+         ]
+        },
+        {
+         "t": "Step 2 · Design wind speed Vz = Vb·k1·k2·k3",
+         "p": [
+          27,
+          34
+         ],
+         "c": [
+          {
+           "t": "k1 · probability factor",
+           "p": [
+            27,
+            28
+           ]
+          },
+          {
+           "t": "k2 · terrain category, height and size",
+           "p": [
+            29,
+            32
+           ]
+          },
+          {
+           "t": "k3 · topography factor",
+           "p": [
+            33,
+            33
+           ]
+          },
+          {
+           "t": "Vz at each height",
+           "p": [
+            34,
+            34
+           ]
+          }
+         ]
+        },
+        {
+         "t": "Step 3 · Design wind pressure pz = 0.6 Vz²",
+         "p": [
+          35,
+          35
+         ]
+        },
+        {
+         "t": "Step 4 · Wind force F = Cf·Ae·pd",
+         "p": [
+          36,
+          40
+         ],
+         "c": [
+          {
+           "t": "Force coefficient Cf",
+           "p": [
+            36,
+            38
+           ]
+          },
+          {
+           "t": "Panel widths and force per metre",
+           "p": [
+            39,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "t": "Forces at each floor level",
+         "p": [
+          41,
+          44
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Example 2 · Elevated water tank on a hill",
+       "p": [
+        45,
+        66
+       ],
+       "c": [
+        {
+         "t": "Given data",
+         "p": [
+          45,
+          47
+         ]
+        },
+        {
+         "t": "Vb, k1 and k2",
+         "p": [
+          48,
+          51
+         ]
+        },
+        {
+         "t": "k3 on a hill: slope, crest and factor S",
+         "p": [
+          52,
+          58
+         ]
+        },
+        {
+         "t": "Vz and design pressure",
+         "p": [
+          59,
+          60
+         ]
+        },
+        {
+         "t": "Force coefficient and wind forces",
+         "p": [
+          61,
+          64
+         ]
+        },
+        {
+         "t": "Overturning moment at the base",
+         "p": [
+          65,
+          66
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit 1_2_Structural Layout & Design_Planning & Slab Design",
+   "unit": 1,
+   "part": "1.2",
+   "name": "Structural planning and slab design",
+   "nodes": [
+    {
+     "t": "Structural planning: layout guidelines",
+     "k": "theory",
+     "p": [
+      3,
+      20
+     ],
+     "topics": [
+      "d1.layout"
+     ],
+     "c": [
+      {
+       "t": "What structural planning covers",
+       "p": [
+        4,
+        4
+       ]
+      },
+      {
+       "t": "Position of columns",
+       "p": [
+        5,
+        11
+       ],
+       "c": [
+        {
+         "t": "At corners and beam intersections",
+         "p": [
+          5,
+          6
+         ]
+        },
+        {
+         "t": "To reduce bending moment in beams",
+         "p": [
+          7,
+          7
+         ]
+        },
+        {
+         "t": "To avoid long beam spans",
+         "p": [
+          8,
+          8
+         ]
+        },
+        {
+         "t": "On a property line: strap or combined footing",
+         "p": [
+          9,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Orientation of columns",
+       "p": [
+        12,
+        12
+       ]
+      },
+      {
+       "t": "Position of beams",
+       "p": [
+        13,
+        14
+       ]
+      },
+      {
+       "t": "Spanning of slabs: one-way or two-way",
+       "p": [
+        15,
+        15
+       ]
+      },
+      {
+       "t": "Naming schemes for the layout",
+       "p": [
+        16,
+        20
+       ],
+       "c": [
+        {
+         "t": "Column reference scheme",
+         "p": [
+          16,
+          18
+         ]
+        },
+        {
+         "t": "Grid reference scheme",
+         "p": [
+          19,
+          19
+         ]
+        },
+        {
+         "t": "Private sector scheme",
+         "p": [
+          20,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "G+3 building: plan and structural layout",
+     "k": "theory",
+     "p": [
+      21,
+      24
+     ],
+     "topics": [
+      "d1.layout",
+      "d1.g3"
+     ]
+    },
+    {
+     "t": "One-way continuous slab (S1–S7)",
+     "k": "sum",
+     "p": [
+      25,
+      46
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "a) Effective depth from span/depth ratio",
+       "p": [
+        27,
+        29
+       ]
+      },
+      {
+       "t": "b) Effective span",
+       "p": [
+        30,
+        31
+       ]
+      },
+      {
+       "t": "c) Load calculation",
+       "p": [
+        32,
+        33
+       ]
+      },
+      {
+       "t": "d) Bending moments by IS coefficients",
+       "p": [
+        34,
+        35
+       ]
+      },
+      {
+       "t": "e) Depth check for flexure",
+       "p": [
+        36,
+        36
+       ]
+      },
+      {
+       "t": "f) Main steel along the short span",
+       "p": [
+        37,
+        41
+       ]
+      },
+      {
+       "t": "g) Distribution steel",
+       "p": [
+        42,
+        42
+       ]
+      },
+      {
+       "t": "h) Crack check (bar spacing)",
+       "p": [
+        43,
+        43
+       ]
+      },
+      {
+       "t": "i) Shear check",
+       "p": [
+        44,
+        46
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Two-way slab (S8)",
+     "k": "sum",
+     "p": [
+      47,
+      70
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "Panel layout and edge conditions",
+       "p": [
+        48,
+        48
+       ]
+      },
+      {
+       "t": "a) Effective depth",
+       "p": [
+        49,
+        51
+       ]
+      },
+      {
+       "t": "b) Effective span both ways",
+       "p": [
+        52,
+        54
+       ]
+      },
+      {
+       "t": "c) Load calculation",
+       "p": [
+        55,
+        55
+       ]
+      },
+      {
+       "t": "d) Moments by Annex D coefficients (αx, αy)",
+       "p": [
+        56,
+        60
+       ]
+      },
+      {
+       "t": "e) Depth check",
+       "p": [
+        61,
+        61
+       ]
+      },
+      {
+       "t": "f) Main steel both ways",
+       "p": [
+        62,
+        65
+       ]
+      },
+      {
+       "t": "g) Edge strip steel",
+       "p": [
+        66,
+        66
+       ]
+      },
+      {
+       "t": "h) Torsion steel at the corners",
+       "p": [
+        67,
+        68
+       ]
+      },
+      {
+       "t": "i) Crack check",
+       "p": [
+        69,
+        70
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit 1_3_Structural Layout & Design_Beam Design",
+   "unit": 1,
+   "part": "1.3",
+   "name": "Beam design",
+   "nodes": [
+    {
+     "t": "Load transfer from slab to beam",
+     "k": "theory",
+     "p": [
+      3,
+      5
+     ],
+     "topics": [
+      "d1.flow"
+     ]
+    },
+    {
+     "t": "Loads on beams B33–B35",
+     "k": "sum",
+     "p": [
+      6,
+      9
+     ],
+     "topics": [
+      "d1.flow"
+     ]
+    },
+    {
+     "t": "Analysis by moment distribution",
+     "k": "sum",
+     "p": [
+      10,
+      18
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "Fixed end moments",
+       "p": [
+        10,
+        10
+       ]
+      },
+      {
+       "t": "Stiffness and distribution factors",
+       "p": [
+        11,
+        12
+       ]
+      },
+      {
+       "t": "Moment distribution table",
+       "p": [
+        13,
+        14
+       ]
+      },
+      {
+       "t": "Reactions, shear force and bending moment diagrams",
+       "p": [
+        15,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Flexural steel for B33–B35",
+     "k": "sum",
+     "p": [
+      19,
+      22
+     ],
+     "topics": [
+      "d1.g3"
+     ]
+    },
+    {
+     "t": "Shear steel (stirrups)",
+     "k": "sum",
+     "p": [
+      23,
+      26
+     ],
+     "topics": [
+      "d1.g3"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit 1_4_Structural Layout & Design_Column & Footing Design",
+   "unit": 1,
+   "part": "1.4",
+   "name": "Column and footing design",
+   "nodes": [
+    {
+     "t": "Load on a column: tributary area",
+     "k": "sum",
+     "p": [
+      3,
+      10
+     ],
+     "topics": [
+      "d1.flow"
+     ],
+     "c": [
+      {
+       "t": "Tributary area of column C10",
+       "p": [
+        4,
+        5
+       ]
+      },
+      {
+       "t": "Slab, beam and wall loads per floor",
+       "p": [
+        6,
+        9
+       ]
+      },
+      {
+       "t": "Load at each floor down to the footing",
+       "p": [
+        10,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Design of column C10",
+     "k": "sum",
+     "p": [
+      11,
+      22
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "Code rules for columns (IS 456 cl. 26.5.3, 39.6)",
+       "k": "theory",
+       "p": [
+        12,
+        13
+       ]
+      },
+      {
+       "t": "Effective length and slenderness",
+       "p": [
+        14,
+        15
+       ]
+      },
+      {
+       "t": "Biaxial moments",
+       "p": [
+        16,
+        16
+       ]
+      },
+      {
+       "t": "Steel from the SP 16 interaction chart",
+       "p": [
+        17,
+        19
+       ]
+      },
+      {
+       "t": "Puz and the biaxial check",
+       "p": [
+        20,
+        20
+       ]
+      },
+      {
+       "t": "Lateral ties",
+       "p": [
+        21,
+        21
+       ]
+      },
+      {
+       "t": "Cross-section detail",
+       "p": [
+        22,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Footings: types and soil pressure",
+     "k": "theory",
+     "p": [
+      23,
+      31
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "What a footing does",
+       "p": [
+        25,
+        26
+       ]
+      },
+      {
+       "t": "Types: isolated, combined, raft, pile",
+       "p": [
+        27,
+        30
+       ]
+      },
+      {
+       "t": "Soil pressure under a footing",
+       "p": [
+        31,
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Design of the footing for C10",
+     "k": "sum",
+     "p": [
+      32,
+      46
+     ],
+     "topics": [
+      "d1.g3"
+     ],
+     "c": [
+      {
+       "t": "Size from safe bearing capacity",
+       "p": [
+        32,
+        33
+       ]
+      },
+      {
+       "t": "Bending moment at the column face",
+       "p": [
+        34,
+        34
+       ]
+      },
+      {
+       "t": "Depth from the moment",
+       "p": [
+        35,
+        35
+       ]
+      },
+      {
+       "t": "Steel both ways",
+       "p": [
+        36,
+        37
+       ]
+      },
+      {
+       "t": "One-way shear",
+       "p": [
+        38,
+        40
+       ]
+      },
+      {
+       "t": "Two-way (punching) shear",
+       "p": [
+        41,
+        44
+       ]
+      },
+      {
+       "t": "Reinforcement details",
+       "p": [
+        45,
+        46
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Unit 4 : Design of Flat Slab",
+   "unit": 4,
+   "part": "4",
+   "name": "Design of flat slab",
+   "nodes": [
+    {
+     "t": "What a flat slab is",
+     "k": "theory",
+     "p": [
+      9,
+      15
+     ],
+     "topics": [
+      "d4.why"
+     ],
+     "c": [
+      {
+       "t": "How slab loads travel: one-way, two-way, flat",
+       "p": [
+        9,
+        10
+       ],
+       "x": "fs-travel"
+      },
+      {
+       "t": "Flat slab definition (IS 456 cl. 31.1)",
+       "p": [
+        11,
+        11
+       ],
+       "x": "fs-define"
+      },
+      {
+       "t": "Advantages and disadvantages",
+       "p": [
+        12,
+        12
+       ],
+       "x": "fs-pros"
+      },
+      {
+       "t": "Types: drop panel and column head",
+       "p": [
+        13,
+        15
+       ],
+       "x": "fs-types"
+      }
+     ]
+    },
+    {
+     "t": "Methods of analysis",
+     "k": "theory",
+     "p": [
+      16,
+      18
+     ],
+     "topics": [
+      "d4.ddm"
+     ],
+     "c": [
+      {
+       "t": "Direct design vs equivalent frame method",
+       "p": [
+        16,
+        17
+       ],
+       "topics": [
+        "d4.ddm",
+        "d4.efm"
+       ],
+       "x": "fs-methods"
+      },
+      {
+       "t": "Conditions for the direct design method",
+       "p": [
+        18,
+        18
+       ],
+       "topics": [
+        "d4.limits"
+       ],
+       "x": "fs-limits"
+      }
+     ]
+    },
+    {
+     "t": "Design steps for a flat slab",
+     "k": "theory",
+     "p": [
+      19,
+      20
+     ],
+     "topics": [
+      "d4.ddm"
+     ],
+     "x": "fs-steps"
+    },
+    {
+     "t": "Example · interior panel 6 m × 5 m",
+     "k": "sum",
+     "p": [
+      21,
+      57
+     ],
+     "topics": [
+      "d4.ddm"
+     ],
+     "c": [
+      {
+       "t": "Given data",
+       "p": [
+        21,
+        22
+       ],
+       "x": "ex-given"
+      },
+      {
+       "t": "1a) Slab thickness from span/depth",
+       "p": [
+        23,
+        25
+       ],
+       "x": "ex-thickness"
+      },
+      {
+       "t": "1b) Column strip and middle strip widths",
+       "p": [
+        26,
+        27
+       ],
+       "topics": [
+        "d4.strips"
+       ],
+       "x": "ex-strips"
+      },
+      {
+       "t": "1c) Drop panel size",
+       "p": [
+        28,
+        29
+       ],
+       "topics": [
+        "d4.why"
+       ],
+       "x": "ex-drop"
+      },
+      {
+       "t": "1d) Column head size",
+       "p": [
+        30,
+        31
+       ],
+       "topics": [
+        "d4.why"
+       ],
+       "x": "ex-head"
+      },
+      {
+       "t": "2) Loads",
+       "p": [
+        32,
+        32
+       ],
+       "x": "ex-loads"
+      },
+      {
+       "t": "3) Stiffness and αc (IS 456 cl. 31.4.6)",
+       "p": [
+        33,
+        34
+       ],
+       "topics": [
+        "d4.limits"
+       ],
+       "x": "ex-stiffness"
+      },
+      {
+       "t": "4) Pattern loading check",
+       "p": [
+        35,
+        36
+       ],
+       "topics": [
+        "d4.limits"
+       ],
+       "x": "ex-pattern"
+      },
+      {
+       "t": "5) Total design moment M0 (cl. 31.4.2)",
+       "p": [
+        37,
+        39
+       ],
+       "x": "ex-m0"
+      },
+      {
+       "t": "6) Steel in column and middle strips",
+       "p": [
+        40,
+        43
+       ],
+       "topics": [
+        "d4.strips"
+       ],
+       "x": "ex-steel"
+      },
+      {
+       "t": "7–8) Moment transferred to the columns",
+       "p": [
+        44,
+        48
+       ],
+       "topics": [
+        "d4.transfer"
+       ],
+       "x": "ex-transfer"
+      },
+      {
+       "t": "9) Steel for the flexural couple",
+       "p": [
+        49,
+        50
+       ],
+       "topics": [
+        "d4.transfer"
+       ],
+       "x": "ex-couple"
+      },
+      {
+       "t": "10) Punching shear check",
+       "p": [
+        51,
+        54
+       ],
+       "topics": [
+        "d4.shear"
+       ],
+       "x": "ex-punch"
+      },
+      {
+       "t": "Reinforcement details",
+       "p": [
+        55,
+        57
+       ],
+       "topics": [
+        "d4.strips"
+       ],
+       "x": "ex-details"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

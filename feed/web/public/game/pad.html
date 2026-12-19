@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Phone gun · Hold the Wall 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; color: #e6edf3; font: 15px/1.35 system-ui, sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body { display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px); box-sizing: border-box; gap: 10px; }
+  #top { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  #top a { color: #8b949e; text-decoration: none; font-size: 20px; padding: 0 6px; }
+  #st { flex: 1; padding: 6px 10px; border-radius: 10px; background: #21262d; }
+  #st.ok { background: #12361f; color: #7ee2a0; }
+  #trig { flex: 1; border-radius: 26px; border: 2px solid #f8514966; background: radial-gradient(circle at 50% 60%, #f851492a, #161b22 70%); display: grid; place-items: center; text-align: center; position: relative; overflow: hidden; }
+  #trig.fire { background: radial-gradient(circle at 50% 60%, #f85149aa, #161b22 75%); }
+  #trig h2 { font-size: 26px; margin: 0; }
+  #trig p { margin: 6px 18px 0; color: #b1bac4; font-size: 13.5px; }
+  #meter { position: absolute; left: 0; bottom: 0; height: 6px; background: #f2c94c; width: 0; transition: width 60ms; }
+  #dot { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #f2c94c; box-shadow: 0 0 10px #f2c94c; left: 50%; top: 50%; opacity: .7; }
+  #guns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  #guns button { padding: 10px 2px 8px; border-radius: 14px; border: 2px solid #30363d; background: #161b22; color: #e6edf3; font: inherit; font-size: 10.5px; }
+  #guns button b { display: block; font-size: 22px; }
+  #guns button.on { border-color: var(--c); box-shadow: 0 0 14px var(--c); }
+  .row { display: flex; gap: 8px; }
+  .row button { flex: 1; padding: 12px; border-radius: 14px; border: 0; background: #2f81f7; color: #fff; font: inherit; font-weight: 700; }
+  .row button.alt { background: #30363d; }
+  details { font-size: 13px; color: #b1bac4; }
+  details label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  details input[type=range] { flex: 1; }
+</style>
+</head>
+<body>
+<div id="top"><a href="/" title="Back">‹</a><div id="st">Connecting to the Mac…</div></div>
+<div id="trig"><div id="dot"></div><div><h2>🔫 TRIGGER</h2><p>Hold the phone like a gun, <b>top edge pointing at the Mac screen</b>.<br>Thumb here to fire, or <b>recoil</b>: flick the top edge up, or give it a sharp shake.</p></div><div id="meter"></div></div>
+<div id="guns"></div>
+<div class="row"><button id="b-centre">🎯 Re-centre</button><button class="alt" id="b-setup">🔫 Set up recoil</button><button class="alt" id="b-start">▶ Start / Again</button></div>
+<details><summary>Feel</summary>
+  <label>Aim range <input type="range" id="r-range" min="8" max="40" step="1"><span id="v-range"></span></label>
+  <label>Steadiness <input type="range" id="r-steady" min="1" max="12" step="0.5"><span id="v-steady"></span></label>
+  <label>Tilt flick needs <input type="range" id="r-flick" min="80" max="600" step="10"><span id="v-flick"></span></label>
+  <label>Shake jolt needs <input type="range" id="r-jolt" min="6" max="40" step="1"><span id="v-jolt"></span></label>
+  <label><input type="checkbox" id="c-flick"> Fire with the tilt flick (recoil up)</label>
+  <label><input type="checkbox" id="c-jolt"> Fire with a shake jolt</label>
+</details>
+<script>
+// The phone as the gun. The motion sensors give the phone's orientation; the direction its TOP EDGE points
+// (whatever way you roll it in your hand) becomes the crosshair: turn right → crosshair right, raise it → up.
+// "Re-centre" makes wherever it points now the middle of the screen. Fire: the trigger zone, or the recoil flick:
+// the top edge jumping up faster than your "flick strength" (deg/s); the shot uses the aim from just before it.
+// Everything goes to the game on the Mac through the feed server (/pad), over the USB cable (adb reverse).
+const GUNS = [["💧", "Weep holes", "#3ea6ff"], ["⛏", "Shear key", "#f2994a"], ["⟶", "Longer heel", "#b37feb"], ["⟵", "Wider toe", "#e3b341"], ["🔺", "Counterfort", "#f85149"]];
+const store = {get: (k, d) => { try { return JSON.parse(localStorage.getItem("pad." + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem("pad." + k, JSON.stringify(v))};
+const cfg = Object.assign({range: 18, flick: 220, jolt: 18, steady: 4, useFlick: true, useJolt: true}, store.get("cfg", {}));
+const $ = (s) => document.querySelector(s), D = Math.PI / 180;
+const st = $("#st"), trig = $("#trig"), meter = $("#meter"), dot = $("#dot");
+
+// ---- link to the Mac ----
+let ws = null, game = 0, rtt = 0, hz = 0, n = 0, hzT = 0;
+function connect() {
+  const host = location.port === "5180" ? location.host : "localhost:5180";
+  ws = new WebSocket(`ws://${host}/pad?role=pad`);
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.t === "peers") { game = d.game; show(); }
+    else if (d.t === "pong") { rtt = Math.round(performance.now() - d.at); show(); }
+    else if (d.t === "gun") markGun(d.i);
+    else if (d.t === "hit") buzz(d.r === "ok" ? 45 : d.r === "immune" ? [25, 50, 25, 50, 25] : 0);
+  };
+  ws.onclose = () => { game = 0; show("Mac not reachable. Is the cable in and the feed server running?"); setTimeout(connect, 1500); };
+}
+const send = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
+function show(msg) {
+  st.classList.toggle("ok", !!game);
+  st.textContent = msg || (game ? `🔌 Game connected · ${rtt} ms · ${hz} Hz` : "Waiting for the game: open Hold the Wall 3D on the Mac (localhost:5180/game/wall3d.html)");
+}
+setInterval(() => send({t: "ping", at: performance.now()}), 1000);
+connect();
+
+// ---- gyro → crosshair, like a mouse: only TURNING the phone moves it, so there is nothing to drift ----
+// The phone's spin (gyro, deg/s) is split, using gravity, into "top edge turns right" and "top edge tilts up",
+// whatever way the phone is rolled in your hand. While you hold still, the gyro's own tiny constant spin (bias)
+// is learnt and taken away; hand tremor is averaged out (soft smoothing), real moves go straight through.
+// At the screen edge the crosshair stops and the phone's "centre" moves with you, like a mouse hitting the edge.
+// RECOIL: tilt flick = the top edge jumping up faster than "flick" deg/s; shake = a jolt above "jolt" m/s².
+// The shot goes where you aimed before the recoil, and the recoil's own motion never moves the crosshair.
+let cur = {x: 0, y: 0}, up = null, bias = {x: 0, y: 0, z: 0}, sensed = false, lastT = 0, sm = [];
+let armed = true, lastFire = 0, big = 0, flickFrom = null, pend = {x: 0, y: 0}, shotInFlick = false, setup = null, trail = [];
+const clamp = (v) => Math.max(-1.15, Math.min(1.15, v));
+addEventListener("devicemotion", (e) => {
+  const r = e.rotationRate, g = e.accelerationIncludingGravity, a = e.acceleration;
+  if (!r || r.alpha == null || !g || g.x == null) return;
+  sensed = true;
+  const now = performance.now(), dt = lastT ? Math.min(0.05, Math.max(0.004, (now - lastT) / 1000)) : 0.016;
+  lastT = now;
+  const gl = Math.hypot(g.x, g.y, g.z) || 1;
+  up = up ? {x: up.x * 0.85 + g.x / gl * 0.15, y: up.y * 0.85 + g.y / gl * 0.15, z: up.z * 0.85 + g.z / gl * 0.15} : {x: g.x / gl, y: g.y / gl, z: g.z / gl};
+  let w = {x: r.beta, y: r.gamma, z: r.alpha};                 // W3C: beta about X, gamma about Y, alpha about Z
+  if (Math.hypot(w.x - bias.x, w.y - bias.y, w.z - bias.z) < 1.5) for (const k of "xyz") bias[k] += (w[k] - bias[k]) * 0.01;
+  w = {x: w.x - bias.x, y: w.y - bias.y, z: w.z - bias.z};
+  const yawR = -(w.x * up.x + w.y * up.y + w.z * up.z);         // + = top edge turns right
+  const rl = Math.hypot(up.z, up.x);                             // right = forward(+Y) × up = (up.z, 0, -up.x)
+  const pitchU = rl > 0.2 ? (w.x * up.z - w.z * up.x) / rl : 0;   // + = top edge tilts up
+  // soft tiered smoothing + a small dead zone
+  sm.push([yawR, pitchU]); if (sm.length > 7) sm.shift();
+  const av = (i) => sm.reduce((s, v) => s + v[i], 0) / sm.length;
+  const soft = (raw, avg) => { const k = Math.max(0, Math.min(1, (Math.abs(raw) - cfg.steady) / (cfg.steady * 3))); const o = raw * k + avg * (1 - k); return Math.abs(o) < cfg.steady * 0.35 ? 0 : o; };
+  const dx = soft(yawR, av(0)) * dt / cfg.range, dy = soft(pitchU, av(1)) * dt / (cfg.range * 0.62);
+  const jolt = a && a.x != null ? Math.hypot(a.x, a.y, a.z) : 0;
+  meter.style.width = `${Math.min(100, Math.max(0, Math.max(pitchU / cfg.flick, cfg.useJolt ? jolt / cfg.jolt : 0) * 100))}%`;
+  if (setup) return setupSample(pitchU, jolt, now);
+  // a recoil starts: freeze the crosshair where it was, hold the motion aside
+  const recoiling = (cfg.useFlick && pitchU > cfg.flick * 0.35) || (cfg.useJolt && jolt > cfg.jolt * 0.5);
+  if (recoiling || (flickFrom && Math.abs(pitchU) > cfg.flick * 0.15)) { big = now; if (!flickFrom) { flickFrom = {...(trail[0] || cur)}; pend = {x: 0, y: 0}; shotInFlick = false; } }
+  if (flickFrom) {
+    pend.x += dx; pend.y += dy;
+    if (armed && ((cfg.useFlick && pitchU > cfg.flick) || (cfg.useJolt && jolt > cfg.jolt))) { shotInFlick = true; shoot(flickFrom.x, flickFrom.y); }
+    if (now - big > 140) {                                       // settled: back to where you were aiming (or, if no shot, it was just a fast aim)
+      cur = shotInFlick ? flickFrom : {x: clamp(flickFrom.x + pend.x), y: clamp(flickFrom.y + pend.y)};
+      flickFrom = null; armed = true;
+    }
+  } else { cur = {x: clamp(cur.x + dx), y: clamp(cur.y + dy)}; }
+  trail.push({...cur}); if (trail.length > 5) trail.shift();     // aim ~80 ms ago, for a jolt that starts before we see it
+  if (!flickFrom) send({t: "aim", x: +cur.x.toFixed(4), y: +cur.y.toFixed(4)});
+  dot.style.left = `${50 + cur.x * 45}%`; dot.style.top = `${50 - cur.y * 45}%`;
+  n++; if (now - hzT > 1000) { hz = n; n = 0; hzT = now; show(); }
+});
+setTimeout(() => { if (!sensed) show("This phone isn't giving gyro data to the page."); }, 2500);
+// recoil setup: do your recoil 3 times; the thresholds become about half of what you did
+function setupSample(p, j, now) {
+  const s = setup;
+  if (p > 60 || j > 8) { s.pk = Math.max(s.pk || 0, p); s.jk = Math.max(s.jk || 0, j); s.t = now; }
+  if (s.pk && now - s.t > 250) {
+    s.got.push([s.pk, s.jk]); s.pk = 0; s.jk = 0; buzz(30);
+    show(`Recoil setup: ${s.got.length}/3`);
+    if (s.got.length >= 3) {
+      const med = (i) => s.got.map((g) => g[i]).sort((x, y) => x - y)[1];
+      cfg.flick = Math.round(Math.max(100, med(0) * 0.5) / 10) * 10; cfg.jolt = Math.round(Math.max(10, med(1) * 0.55));
+      store.set("cfg", cfg); setup = null; syncFeel(); buzz([40, 60, 40]);
+      show(`Recoil set: flick ${cfg.flick}°/s, shake ${cfg.jolt} m/s²`);
+    }
+  }
+}
+function shoot(x, y) {
+  armed = false; lastFire = performance.now();
+  send({t: "fire", x: +x.toFixed(4), y: +y.toFixed(4)});
+  buzz(15); trig.classList.add("fire"); setTimeout(() => trig.classList.remove("fire"), 90);
+}
+function buzz(p) { if (p && navigator.vibrate) navigator.vibrate(p); }
+trig.addEventListener("touchstart", (e) => { e.preventDefault(); shoot(cur.x, cur.y); armed = true; }, {passive: false});
+trig.addEventListener("mousedown", () => { shoot(cur.x, cur.y); armed = true; });
+
+// ---- fixes, buttons, feel ----
+GUNS.forEach(([icon, name, c], i) => {
+  const b = document.createElement("button"); b.style.setProperty("--c", c); b.innerHTML = `<b>${icon}</b>${name}`;
+  b.addEventListener("touchstart", (e) => { e.preventDefault(); markGun(i); send({t: "gun", i}); buzz(10); }, {passive: false});
+  b.onclick = () => { markGun(i); send({t: "gun", i}); };
+  $("#guns").appendChild(b);
+});
+function markGun(i) { [...$("#guns").children].forEach((b, k) => b.classList.toggle("on", k === i)); }
+markGun(0);
+const recentre = () => { cur = {x: 0, y: 0}; flickFrom = null; trail = []; send({t: "aim", x: 0, y: 0}); };
+$("#b-centre").onclick = () => { recentre(); buzz(20); };
+$("#b-start").onclick = () => { recentre(); send({t: "start"}); buzz(20); };
+$("#b-setup").onclick = () => { setup = {got: []}; buzz(20); show("Recoil setup: aim at the screen and do your recoil 3 times (tilt flick or shake)"); };
+const binds = [];
+const bind = (id, key, fmt) => { const r = $(id), v = $(id.replace("r-", "v-")); const set = () => { r.value = cfg[key]; v.textContent = fmt(cfg[key]); }; r.oninput = () => { cfg[key] = +r.value; store.set("cfg", cfg); set(); }; binds.push(set); set(); };
+function syncFeel() { binds.forEach((f) => f()); }
+bind("#r-range", "range", (x) => `±${x}°`);
+bind("#r-steady", "steady", (x) => `${x}°/s`);
+bind("#r-flick", "flick", (x) => `${x}°/s`);
+bind("#r-jolt", "jolt", (x) => `${x} m/s²`);
+for (const [id, key] of [["#c-flick", "useFlick"], ["#c-jolt", "useJolt"]]) { $(id).checked = cfg[key]; $(id).onchange = (e) => { cfg[key] = e.target.checked; store.set("cfg", cfg); }; }
+navigator.wakeLock?.request("screen").catch(() => {});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) navigator.wakeLock?.request("screen").catch(() => {}); });
+</script>
+</body>
+</html>

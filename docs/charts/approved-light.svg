@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="The quick score sees the verdict coming. Share of shorts that were then approved, almost always by the AI that watches them">
+<rect width="760" height="380" rx="12" fill="#ffffff"/>
+<text x="28.0" y="40.0" font-size="21" fill="#191919" text-anchor="start" font-weight="600">The quick score sees the verdict coming</text>
+<text x="28.0" y="66.0" font-size="15" fill="#666666" text-anchor="start" font-weight="400">Share of shorts that were then approved, almost always by the AI that watches them</text>
+<line x1="74" x2="732" y1="310.0" y2="310.0" stroke="#e4e4e4"/>
+<text x="64.0" y="315.0" font-size="14" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="74" x2="732" y1="260.0" y2="260.0" stroke="#e4e4e4"/>
+<text x="64.0" y="265.0" font-size="14" fill="#666666" text-anchor="end" font-weight="400">25%</text>
+<line x1="74" x2="732" y1="210.0" y2="210.0" stroke="#e4e4e4"/>
+<text x="64.0" y="215.0" font-size="14" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<line x1="74" x2="732" y1="160.0" y2="160.0" stroke="#e4e4e4"/>
+<text x="64.0" y="165.0" font-size="14" fill="#666666" text-anchor="end" font-weight="400">75%</text>
+<line x1="74" x2="732" y1="110.0" y2="110.0" stroke="#e4e4e4"/>
+<text x="64.0" y="115.0" font-size="14" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<path d="M109.0,310.0V273.4q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="121.0" y="260.4" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">20%</text>
+<text x="121.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">Under 4</text>
+<path d="M203.0,310.0V281.8q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="215.0" y="268.8" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">16%</text>
+<text x="215.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4 to 6</text>
+<path d="M297.0,310.0V264.6q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="309.0" y="251.6" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">25%</text>
+<text x="309.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">6 to 8</text>
+<path d="M391.0,310.0V243.8q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="403.0" y="230.8" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">35%</text>
+<text x="403.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">8 to 10</text>
+<path d="M485.0,310.0V184.0q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="497.0" y="171.0" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">65%</text>
+<text x="497.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">10 to 12</text>
+<path d="M579.0,310.0V171.0q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="591.0" y="158.0" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">72%</text>
+<text x="591.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">12 to 14</text>
+<path d="M673.0,310.0V156.8q0,-4 4,-4h16.0q4,0 4,4V310.0z" fill="#257de0"/>
+<text x="685.0" y="143.8" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">79%</text>
+<text x="685.0" y="334.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">14 and up</text>
+<text x="403.0" y="360.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">Score before the AI has watched the video</text>
+</svg>

@@ -1,0 +1,60 @@
+{
+  "_note": "Login ID only. The password lives in the macOS Keychain (service darshanums), never here.",
+  "login_id": "YOUR_LMS_LOGIN_ID",
+  "keychain_service": "darshanums",
+  "skip_titles": [
+    "^\\s*(IS|SP)[\\s.:_-]*(SP[\\s.:_-]*)?\\d",
+    "syllabus\\s+orientation"
+  ],
+  "_subjects_note": "A subject's page is found after login by its code or name (match); url is only a fallback. Pages found are kept in data/ums/subject_pages.json.",
+  "ignore_subjects": [
+    "GPSC"
+  ],
+  "subjects": [
+    {
+      "key": "drcs",
+      "name": "DRCS 2301CV601",
+      "dir": "DRCS",
+      "match": [
+        "2301CV601",
+        "design of reinforced concrete"
+      ]
+    },
+    {
+      "key": "ppv",
+      "name": "PPV 2301CV602",
+      "dir": "PPV",
+      "match": [
+        "2301CV602",
+        "professional practice"
+      ]
+    },
+    {
+      "key": "bad",
+      "name": "BAD 2301CV621",
+      "dir": "BAD",
+      "match": [
+        "2301CV621",
+        "basic architect"
+      ]
+    },
+    {
+      "key": "bum",
+      "name": "BUM 2301CV631",
+      "dir": "BUM",
+      "match": [
+        "2301CV631",
+        "building utilit"
+      ]
+    },
+    {
+      "key": "es",
+      "name": "ES 2301MN522",
+      "dir": "ES",
+      "match": [
+        "2301MN522",
+        "entrepreneur"
+      ]
+    }
+  ]
+}

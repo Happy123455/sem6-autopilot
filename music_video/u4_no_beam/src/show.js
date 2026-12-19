@@ -1,0 +1,8 @@
+import * as E from './engine.js'; import { W, H, scene, sun, setPost, ease, seg, lerp } from './engine.js'; import { st, F, reset, faceOut, BT } from './lib.js'; import { caption } from './type.js'; import { L1 } from './scenes1.js'; import { L2 } from './scenes2.js'; import { L3 } from './scenes3.js'; import { L4 } from './scenes4.js'; import { L5 } from './scenes5.js'; import { L6 } from './scenes6.js'; import * as K from './cast.js'; import * as S1 from './sets.js'; import * as S2 from './sets2.js';
+const S = [...L1, ...L2, ...L3, ...L4, ...L5, ...L6].sort((a, b) => a[0] - b[0]);
+const G8 = []; BT.forEach((b, i) => { G8.push(b); if (BT[i + 1]) G8.push((b + BT[i + 1]) / 2); }); const FIX = new Set([11.4, 84.08]); S.forEach((s, i) => { if (!i || FIX.has(s[0])) return; const g = G8.reduce((a, c) => Math.abs(c - s[0]) < Math.abs(a - s[0]) ? c : a); if (Math.abs(g - s[0]) < .13) s[0] = g; });
+export const CUTS = S.map((s) => s[0]);
+export function boot() { for (const o of scene.children) if (!o.isLight && o !== sun.target) o.visible = false; S2.bk.paint(); K.carton.write(); S1.meter.paint(); E.snap(); }
+const BIGS = /^(PUNCH!)$/; const skipCap = (c) => (c.w.length === 1 && BIGS.test(c.w[0].txt)) || ([20, 42, 61].includes(c.li) && /^W/.test(c.w[0].txt));
+function paint(s, t, g) { E.restore(); reset(t); s[2](t); st.post.seed = Math.floor(t * 12); faceOut(t); setPost(st.post); const c = E.draw(); g.globalAlpha = 1; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, H); for (const f of st.ov) { g.save(); f(g, t); g.restore(); } }
+export function frame(t, g) { let i = 0; S.forEach((s, k) => { if (t >= s[0] - 1e-4) i = k; }); paint(S[i], t, g); caption(g, t, skipCap); }

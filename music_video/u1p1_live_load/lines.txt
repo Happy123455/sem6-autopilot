@@ -1,0 +1,76 @@
+0|15.5|in|Ding dong!
+0|15.5|in|Code eight seven five! Read me the list!
+0|15.5|in|Dead load? Part one!
+0|15.5|in|Live load? Part two!
+0|15.5|in|Wind load? Part three!
+0|15.5|in|Earthquake?! Who invited him?
+0|15.5|in|Different list! One eight nine three!
+24|45.5|v1|Hi, I'm the building. Come in, shut the door!
+24|45.5|v1|Brick weighs twenty, plain concrete: twenty four
+24|45.5|v1|Add steel: twenty five. They moved in to stay
+24|45.5|v1|Unit weight times volume, night and day
+24|45.5|v1|Per cubic metre!
+24|45.5|v1|Rooms, the kitchen and the bathroom: two
+24|45.5|v1|Stairs, balcony: three, when the gang squeezes through
+24|45.5|v1|Per square metre!
+24|45.5|v1|Bunty's on my sofa, hasn't moved since June
+24|45.5|v1|Is he dead load? No! He might get up soon
+45.3|55|p1|The wall? Dead! The chair? Live!
+45.3|55|p1|The beam? Dead! The guests? Live!
+45.3|55|p1|The sofa? Live! And Bunty?
+45.3|55|p1|Bunty? He can move! He's live!
+54.4|74|c1|If it can move, it's live!
+54.4|74|c1|If it's fixed, it's dead!
+54.4|74|c1|Add them up, times one point five
+54.4|74|c1|Load it on my head!
+54.4|74|c1|If the wind walks in, it's one point two
+54.4|74|c1|On all three instead!
+54.4|74|c1|Wind with quake? That we don't do!
+54.4|74|c1|'Cause that's what Sir said!
+75.5|95.6|v2|Then Auntie Wind blew in with a form in her hand
+75.5|95.6|v2|Ten metres up is where my basic speeds stand
+75.5|95.6|v2|Vadodara, forty four! Rajkot, thirty nine!
+75.5|95.6|v2|Now answer all my questions. Single file line!
+75.5|95.6|v2|K one: how many years will you last, my dear?
+75.5|95.6|v2|Fifty years!
+75.5|95.6|v2|K two: how tall are you, and who lives near?
+75.5|95.6|v2|K three: are you standing on a hill, my son?
+75.5|95.6|v2|Slope under three degrees? Then K three's one!
+95|105.6|p2|Multiply the lot by my basic speed!
+95|105.6|p2|Point six V squared: now that's pressure indeed!
+95|105.6|p2|Times your shape, times the size of your face
+95|105.6|p2|That's my force, darling. Now brace! Brace! Brace!
+105|125|c2|If it can move, it's live!
+105|125|c2|If it's fixed, it's dead!
+105|125|c2|Add them up, times one point five
+105|125|c2|Load it on my head!
+105|125|c2|If the wind walks in, it's one point two
+105|125|c2|On all three instead!
+105|125|c2|Wind with quake? That we don't do!
+105|125|c2|'Cause that's what Sir said!
+139|167.5|br|Wind pushes one way, nice and slow
+139|167.5|br|Quake goes left, right, left, right: whoa!
+139|167.5|br|Light steel shed? Afraid of the breeze
+139|167.5|br|Heavy concrete? Quakes hit the knees
+139|167.5|br|Wind wants to tip me off the ground
+139|167.5|br|Dead load's the friend who holds me down
+139|167.5|br|So trust him less: just point nine
+139|167.5|br|Wind stays up at one point five
+139|167.5|br|Try every combo, left and right
+139|167.5|br|Design for the worst, then sleep tight!
+168|193|c3|If it can move, it's live!
+168|193|c3|If it's fixed, it's dead!
+168|193|c3|Add them up, times one point five
+168|193|c3|Load it on my head!
+168|193|c3|If the wind walks in, it's one point two
+168|193|c3|On all three instead!
+168|193|c3|Wind with quake? That we don't do!
+168|193|c3|'Cause that's what Sir said!
+191|202|ou|Dead plus live? One point five!
+191|202|ou|Dead plus wind? One point five!
+191|202|ou|Dead, live, wind? One point two!
+191|202|ou|Wind plus quake? We don't do!
+201.5|215|ou|So I cemented the sofa to the floor.
+201.5|215|ou|Sofa? Dead!
+201.5|215|ou|Bunty? Still live!
+201.5|215|ou|Bunty, go home!

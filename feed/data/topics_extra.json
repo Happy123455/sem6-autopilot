@@ -1,0 +1,450 @@
+{
+ "_about": "Topics of BAD, BUM and ES, grown from recorded lectures by server/study.mjs. Edit or delete freely. units / contents: the official units of BUM and ES (from their UMS slides, 15 Dec 2026); a new topic is filed by them. A topic's unit is its 'unit' field: the number in its id is only where it was first filed (never change an id: your answers, cards and shorts hang on it). BAD has no units yet, so its topics go by the date of the lecture.",
+ "units": {
+  "bum1": "Introduction",
+  "bum2": "Electrical services",
+  "bum3": "Plumbing, drainage and fire safety services",
+  "bum4": "Mechanical services",
+  "bum5": "Building security and automation",
+  "es1": "Introduction",
+  "es2": "New venture creation",
+  "es3": "Functional plans",
+  "es4": "Managing marketing and growth of enterprises",
+  "es5": "Customer discovery"
+ },
+ "contents": {
+  "bum1": "concept, types of building services, importance of repairing, maintenance and repair costs",
+  "bum2": "types of wiring, electrical accessories, electrical layout, fuse, circuit breakers, lightning arresters, heavy-load items, lighting",
+  "bum3": "plumbing materials, water storage and distribution, plumbing layout and tests, drainage system components, types and design, fire safety systems",
+  "bum4": "elevators, escalators, inspection criteria, heating, ventilation and air conditioning (HVAC)",
+  "bum5": "CCTV, security systems, sensors, modern automation tools for buildings",
+  "es1": "concept, myths and realities, types and qualities of entrepreneurs, entrepreneurial development models and process, managerial vs entrepreneurial approach, value proposition, business model canvas, role in economic development, success and failure of ventures",
+  "es2": "opportunity evaluation and recognition, sources of new ideas, creative problem solving, environment scanning, competitors and industry analysis, market, technical and financial feasibility, presenting a business plan, setting up enterprises, lean start-up, legal forms of business",
+  "es3": "marketing research and marketing plan for a new venture, product costing and pricing, organisation structure, job design, manpower planning, cash budget, working capital, pro forma statements, break-even and cost-volume-profit analysis, capital budgeting",
+  "es4": "marketing mix of services, branding, new marketing techniques, international trade, strategic growth, valuation, harvest of ventures, business incubation, women entrepreneurs",
+  "es5": "customer feedback, product-market fit, customer discovery and validation, business narrative, complete business plan, start-up team and communication, personal selling, negotiation"
+ },
+ "topics": [
+  {
+   "id": "bum1.building-utility-management-overview",
+   "name": "Building Utility Management Overview",
+   "subject": "bum",
+   "unit": 1,
+   "q": "building utility management systems overview",
+   "k": [
+    "utility management",
+    "building services"
+   ],
+   "from": "Building Utility Management Overview",
+   "at": 1796724369793,
+   "order": 0
+  },
+  {
+   "id": "bum1.hvac-and-fire-protection-systems",
+   "name": "HVAC Systems",
+   "subject": "bum",
+   "unit": 4,
+   "q": "HVAC system in buildings explained",
+   "k": [
+    "hvac",
+    "ventilation",
+    "air conditioning"
+   ],
+   "from": "Building Utility Management Overview",
+   "at": 1796724474060,
+   "order": 0
+  },
+  {
+   "id": "bum1.building-utility-management",
+   "name": "Building utility management",
+   "subject": "bum",
+   "unit": 1,
+   "q": "building utility management systems explained",
+   "k": [
+    "building utilities",
+    "services"
+   ],
+   "from": "Building Utility Management Overview",
+   "at": 1796730147199,
+   "order": 1
+  },
+  {
+   "id": "bum1.building-services-and-utility-maintenanc",
+   "name": "Building services and utility maintenance",
+   "subject": "bum",
+   "unit": 1,
+   "q": "building utility management maintenance and repair",
+   "k": [
+    "building utilities",
+    "maintenance"
+   ],
+   "from": "Building Utility Management Overview",
+   "at": 1796731316359,
+   "order": 2
+  },
+  {
+   "id": "bum1.building-utility-maintenance-and-repair",
+   "name": "Building utility maintenance and repair",
+   "subject": "bum",
+   "unit": 1,
+   "q": "building services maintenance and repair functions",
+   "k": [
+    "building services",
+    "maintenance"
+   ],
+   "from": "Starting Your Own Business",
+   "at": 1796895098298,
+   "order": 3
+  },
+  {
+   "id": "bad1.anthropometrics-and-ergonomics",
+   "name": "Anthropometrics and Ergonomics",
+   "subject": "bad",
+   "unit": 1,
+   "q": "anthropometrics in interior design",
+   "k": [
+    "anthropometrics",
+    "ergonomics"
+   ],
+   "from": "Interior Design Principles and Kitchen Layout",
+   "at": 1796895101867,
+   "order": 0
+  },
+  {
+   "id": "bad1.floor-plans-and-circulation",
+   "name": "Floor Plans and Circulation",
+   "subject": "bad",
+   "unit": 1,
+   "q": "how to draw floor plans circulation",
+   "k": [
+    "floor plans",
+    "circulation"
+   ],
+   "from": "Interior Design Principles and Kitchen Layout",
+   "at": 1796895101867,
+   "order": 1
+  },
+  {
+   "id": "bad1.interior-elevations-and-materials",
+   "name": "Interior Elevations and Materials",
+   "subject": "bad",
+   "unit": 1,
+   "q": "interior elevations drafting tutorial",
+   "k": [
+    "interior elevations",
+    "materials"
+   ],
+   "from": "Interior Design Principles and Kitchen Layout",
+   "at": 1796895101867,
+   "order": 2
+  },
+  {
+   "id": "es1.entrepreneurship-and-innovation-fundamen",
+   "name": "Entrepreneurship and Innovation Fundamentals",
+   "subject": "es",
+   "unit": 1,
+   "q": "entrepreneurship and innovation basics",
+   "k": [
+    "entrepreneurship",
+    "innovation"
+   ],
+   "from": "Introduction to Entrepreneurship",
+   "at": 1796896298657,
+   "order": 0
+  },
+  {
+   "id": "es1.business-model-and-financial-planning",
+   "name": "Business Model and Financial Planning",
+   "subject": "es",
+   "unit": 1,
+   "q": "business model canvas explained",
+   "k": [
+    "business model",
+    "canvas"
+   ],
+   "from": "Introduction to Entrepreneurship",
+   "at": 1796896298657,
+   "order": 1
+  },
+  {
+   "id": "es1.customer-discovery-and-market-targeting",
+   "name": "Customer Discovery and Market Targeting",
+   "subject": "es",
+   "unit": 5,
+   "q": "customer discovery in startups",
+   "k": [
+    "customer",
+    "discovery"
+   ],
+   "from": "Introduction to Entrepreneurship",
+   "at": 1796896298657,
+   "order": 0
+  },
+  {
+   "id": "bad1.landscape-design-and-plantation",
+   "name": "Landscape Design and Plantation",
+   "subject": "bad",
+   "unit": 1,
+   "q": "landscape design plantation trees shrubs architecture",
+   "k": [
+    "landscape design",
+    "plantation",
+    "shrubs"
+   ],
+   "from": "Architectural Design Components",
+   "at": 1796896302308,
+   "order": 3
+  },
+  {
+   "id": "bad1.furniture-arrangement-and-clearance",
+   "name": "Furniture Arrangement and Clearance",
+   "subject": "bad",
+   "unit": 1,
+   "q": "furniture arrangement and clearance interior design",
+   "k": [
+    "furniture arrangement",
+    "clearance",
+    "interior"
+   ],
+   "from": "Spatial Design and Furniture Arrangement",
+   "at": 1796980223613,
+   "order": 4
+  },
+  {
+   "id": "bad1.living-area-acoustics-and-social-zones",
+   "name": "Living Area Acoustics and Social Zones",
+   "subject": "bad",
+   "unit": 1,
+   "q": "living area acoustics interior space",
+   "k": [
+    "acoustics",
+    "living area",
+    "spatial design"
+   ],
+   "from": "Spatial Design and Furniture Arrangement",
+   "at": 1796980223613,
+   "order": 5
+  },
+  {
+   "id": "bad1.drawing-scale-calculation",
+   "name": "Drawing Scale Calculation",
+   "subject": "bad",
+   "unit": 1,
+   "q": "how to calculate drawing scale architectural plan",
+   "k": [
+    "drawing scale",
+    "architectural plan",
+    "scale conversion"
+   ],
+   "from": "Drawing Scale Calculation",
+   "at": 1796980825378,
+   "order": 6
+  },
+  {
+   "id": "es1.entrepreneurial-mindset-and-risk-taking",
+   "name": "Entrepreneurial mindset and risk taking",
+   "subject": "es",
+   "unit": 1,
+   "q": "entrepreneurial mindset and risk taking",
+   "k": [
+    "entrepreneur",
+    "risk"
+   ],
+   "from": "Entrepreneurship and Business Strategies",
+   "at": 1796980830144,
+   "order": 2
+  },
+  {
+   "id": "es1.pricing-strategies-and-value-creation",
+   "name": "Pricing Strategies and Value Creation",
+   "subject": "es",
+   "unit": 3,
+   "q": "Price skimming strategy explained",
+   "k": [
+    "price skimming strategy",
+    "value creation"
+   ],
+   "from": "Entrepreneurship and Business Planning",
+   "at": 1796981531320,
+   "order": 0
+  },
+  {
+   "id": "es1.market-structures-monopoly-and-oligopoly",
+   "name": "Market structures monopoly and oligopoly",
+   "subject": "es",
+   "unit": 2,
+   "q": "Market structures monopoly and oligopoly explained",
+   "k": [
+    "monopoly",
+    "oligopoly",
+    "market structures"
+   ],
+   "from": "Entrepreneurship and Business Strategies",
+   "at": 1796981535432,
+   "order": 0
+  },
+  {
+   "id": "bum1.building-drainage-and-sewage-systems",
+   "name": "Building Drainage and Sewage Systems",
+   "subject": "bum",
+   "unit": 3,
+   "q": "building drainage and sewage disposal",
+   "k": [
+    "drainage",
+    "sewage",
+    "wastewater"
+   ],
+   "from": "Building Services and Electrical Systems",
+   "at": 1797240620351,
+   "order": 0
+  },
+  {
+   "id": "bum1.vertical-transportation-systems",
+   "name": "Vertical Transportation Systems",
+   "subject": "bum",
+   "unit": 4,
+   "q": "building elevators and escalators installation",
+   "k": [
+    "escalators",
+    "elevators",
+    "vertical transportation"
+   ],
+   "from": "Building Services and Electrical Systems",
+   "at": 1797240620351,
+   "order": 1
+  },
+  {
+   "id": "bum1.maintenance-and-repair-costs",
+   "name": "Maintenance and Repair Costs",
+   "subject": "bum",
+   "unit": 1,
+   "q": "building maintenance and repair costs",
+   "k": [
+    "maintenance",
+    "costs",
+    "repair"
+   ],
+   "from": "Maintenance And Repair Costs",
+   "at": 1797326302533,
+   "order": 4
+  },
+  {
+   "id": "bum1.preventive-and-predictive-maintenance",
+   "name": "Preventive and Predictive Maintenance",
+   "subject": "bum",
+   "unit": 1,
+   "q": "preventive breakdown predictive maintenance types",
+   "k": [
+    "preventive",
+    "predictive",
+    "maintenance"
+   ],
+   "from": "Maintenance And Repair Costs",
+   "at": 1797326302533,
+   "order": 5
+  },
+  {
+   "id": "bum3.fire-protection-systems",
+   "name": "Fire Protection Systems",
+   "subject": "bum",
+   "unit": 3,
+   "q": "building fire protection system explained",
+   "k": [
+    "fire protection",
+    "fire fighting",
+    "fire sprinkler",
+    "fire alarm"
+   ],
+   "from": "Building Services and Electrical Systems",
+   "at": 1797352511665,
+   "order": 1
+  },
+  {
+   "id": "es1.types-and-qualities-of-entrepreneurs",
+   "name": "Types and qualities of entrepreneurs",
+   "subject": "es",
+   "unit": 1,
+   "q": "types of entrepreneurs innovative adaptive",
+   "k": [
+    "types",
+    "entrepreneurs",
+    "innovative"
+   ],
+   "from": "Entrepreneurship Myths and Realities",
+   "at": 1797500707720,
+   "order": 3
+  },
+  {
+   "id": "es1.intrapreneurship-and-corporate-innovatio",
+   "name": "Intrapreneurship and corporate innovation",
+   "subject": "es",
+   "unit": 1,
+   "q": "intrapreneurship and corporate innovation explained",
+   "k": [
+    "intrapreneurship",
+    "corporate innovation"
+   ],
+   "from": "Entrepreneurship Myths and Realities",
+   "at": 1797502523737,
+   "order": 4
+  },
+  {
+   "id": "bad1.human-dimensions-in-space-planning",
+   "name": "Human dimensions in space planning",
+   "subject": "bad",
+   "unit": 1,
+   "q": "anthropometrics in interior design",
+   "k": [
+    "anthropometrics",
+    "interior design"
+   ],
+   "from": "Human Dimensions in Space Planning",
+   "at": 1797502529695,
+   "order": 7
+  },
+  {
+   "id": "bad1.architectural-sheet-sizes-and-scales",
+   "name": "Architectural sheet sizes and scales",
+   "subject": "bad",
+   "unit": 1,
+   "q": "architectural drawing scales and sheet sizes",
+   "k": [
+    "drawing scale",
+    "sheet sizes"
+   ],
+   "from": "Architectural Design Project Work",
+   "at": 1797587054898,
+   "order": 8
+  },
+  {
+   "id": "es1.entrepreneurship-development-models",
+   "name": "Entrepreneurship Development Models",
+   "subject": "es",
+   "unit": 1,
+   "q": "Entrepreneurship development models explained",
+   "k": [
+    "entrepreneurship",
+    "development",
+    "models"
+   ],
+   "from": "Entrepreneurship Development Models",
+   "at": 1797587059082,
+   "order": 5
+  },
+  {
+   "id": "es1.entrepreneurship-development-stages",
+   "name": "Entrepreneurship Development Stages",
+   "subject": "es",
+   "unit": 1,
+   "q": "stages of entrepreneurship development",
+   "k": [
+    "stages",
+    "entrepreneurship",
+    "development"
+   ],
+   "from": "Entrepreneurship Development Stages",
+   "at": 1797587660900,
+   "order": 6
+  }
+ ]
+}
