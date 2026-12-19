@@ -114,12 +114,44 @@ sure counts as a safe mark. From that, each unit shows "safe at least X out of 3
 
 | | |
 |:---:|:---:|
-| <img src="docs/media/clip-tank.webp" alt="3D circular water tank cut open to show hoop tension" width="100%"><br>**3D explainers.** One object, it fails, you fix what broke. | <img src="docs/media/clip-fight.webp" alt="Cartoon boxing match between the Wind and a Water Tank" width="100%"><br>**Songs.** A full wind-load sum as a boxing match. |
+| <img src="docs/media/clip-tank.webp" alt="3D circular water tank cut open to show hoop tension" width="100%"><br>**3D explainers.** One object, it fails, you fix what broke. | <img src="docs/media/clip-fight.webp" alt="Cartoon boxing match between the Wind and a Water Tank" width="100%"><br>**Songs.** A full wind-load sum as a boxing match. [How it's made](#5-from-a-boring-sum-to-a-music-video) |
 | <img src="docs/media/clip-crossing.webp" alt="Split screen village: no crossing on the left, culvert on the right" width="100%"><br>**Stories.** Benefit-cost ratio, lived for twenty years. | <img src="docs/media/clip-sum.webp" alt="Wind load sum split into twelve steps that open one at a time" width="100%"><br>**Sums.** Twelve steps, one per screen. |
 | <img src="docs/media/clip-beam.webp" alt="A flat slab character dancing at a concert" width="100%"><br>**Flat slab, the break-up song.** "I Don't Need a Beam." | <img src="docs/media/clip-game.webp" alt="First-person game on top of a retaining wall" width="100%"><br>**A game.** Pick the right fix or the wall goes. Aim with your hand or your phone. |
 
 Explainers are code (React and Three.js, rendered with Remotion) with an offline voice (Kokoro). So is the tour at the top:
 its source is in [`readme-video/`](readme-video).
+
+## 5. From a boring sum to a music video
+
+This is one exam sum: the wind load on a water tank, about a page of numbers. Same steps, same numbers, two ways to revise it:
+
+<img src="docs/media/sum-vs-song.webp" alt="Split screen. Left: the sum written out line by line. Right: the same step in the song, where the Wind boxes the Water Tank" width="100%">
+
+<a href="https://youtu.be/pj79eBruNH8"><img src="docs/media/song-youtube.jpg" alt="Watch Big Head, Skinny Leg on YouTube (4:11)" width="100%"></a>
+
+**[▶ Watch "Big Head, Skinny Leg" on YouTube](https://youtu.be/pj79eBruNH8)** (4:11, sound on)
+
+| In the sum | In the song |
+|---|---|
+| k₁ = 1.06 for 100 years | The Wind turns up on the tank's worst day in a hundred years |
+| k₃ = 1 + C·s = 1.14 | He runs up the hill and gets faster |
+| Areas 68, 14, 40 and 5 m² | Her shadow on a wall, counted in tiles |
+| h/b = 24/4, so use the 4 m width | "The skinny leg! Not the head! That's the trick!" |
+| Four forces | Four punches |
+| Moment = 2263.4 kN·m | "That's all you've got?" |
+
+**How I make one with Claude**
+
+1. **I give Claude the sum.** It works every value out again and finds the steps people get wrong.
+2. **Claude finds the story and writes the lyrics.** The wind pushes a tank, so it became a boxing match. NotebookLM checks the
+   words against the lecture. ([lyrics and the full sum](drafts/DRCS_Unit1_Sum2_song.md))
+3. **I make the song in Suno** from those lyrics and pick the take I like.
+4. **Claude times it.** It splits the vocals from the drums and finds when every word and every hit lands.
+5. **Claude animates it in code** (Three.js): 164 shots, cut to the drums. No video generator.
+   ([source](music_video/u1_sum2_tank), [storyboard](music_video/u1_sum2_tank/storyboard.md))
+6. **Claude checks the frames, renders the video and uploads it to YouTube.**
+
+The sum was taught on a Wednesday morning. The video was on YouTube the next morning.
 
 ## The apps
 

@@ -4,7 +4,7 @@
   "use strict";
   var LIST = [
     {s: "drcs", u: 1, id: "VIDEO_ID_11", title: "Dead Load, Live Load", sub: "The loads on a building, sung by the building itself", len: "3:44", img: "song-drcs-u1.jpg", node: "Loads on a building"},
-    {s: "drcs", u: 1, id: "VIDEO_ID_11", title: "Big Head, Skinny Leg", sub: "Sum 2 as a boxing match: the Wind against the Water Tank", len: "4:11", img: "song-drcs-u1-sum2.jpg", node: "Example 2 · Elevated water tank on a hill"},
+    {s: "drcs", u: 1, id: "pj79eBruNH8", title: "Big Head, Skinny Leg", sub: "Sum 2 as a boxing match: the Wind against the Water Tank", len: "4:11", img: "song-drcs-u1-sum2.jpg", node: "Example 2 · Elevated water tank on a hill"},
     {s: "drcs", u: 4, id: "VIDEO_ID_11", title: "I Don't Need a Beam", sub: "The slab breaks up with the beam and moves in with her columns", len: "3:47", img: "song-drcs-u4.jpg", node: "What a flat slab is"}
   ];
   var css = document.createElement("style");
